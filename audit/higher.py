@@ -1,0 +1,185 @@
+"""Degree-three and degree-four graphs. Exact ideals in characteristic zero.
+
+The independent Lean tests use square roots of fibre values and interpolation.
+Here the chart normalizes just one nonzero mark and uses elimination instead.
+"""
+from pathlib import Path
+from itertools import combinations,product
+from collections import Counter
+from sympy import Matrix, S, expand, groebner, QQ_I, symbols, resultant
+from curves import A,B,bracket
+from orbits import P
+
+def cases(n):
+    for o in product(range(n%2,n+1,2),repeat=5):
+        if not n+4<=sum(o)<=9: continue
+        for m in (4,5):
+            for active in combinations(range(5),m):
+                for t in product(range(5),repeat=m):
+                    if sum(i==j for i,j in zip(active,t))+m<sum(o)+1: continue
+                    if any(t.count(j)>o[j] for j in range(5)): continue
+                    yield o,tuple(zip(active,t))
+
+def reps(n):
+    allcases=set(cases(n))
+    while allcases:
+        o,h=min(allcases)
+        orbit={(tuple(v for _,v in sorted(zip(p,o))),
+                tuple(sorted((p[i],p[j]) for i,j in h))) for p in P}
+        assert orbit<=allcases
+        allcases-=orbit
+        yield o,h,len(orbit)
+
+t,Z=symbols('t Z')
+def evaluate(c,p):
+    x,y=p
+    return expand(sum(a*x**(len(c)-1-k)*y**k for k,a in enumerate(c)))
+
+def remove(c,p):
+    u,v=p
+    if not v:
+        assert c[0]==0
+        return c[1:]
+    r=[c[0]]
+    for z in c[1:-1]: r.append(expand(z+u*r[-1]))
+    assert expand(c[-1]+u*r[-1])==0
+    return r
+
+def disc(c):
+    if len(c)==3:
+        a,b,d=c
+        return expand(b*b-4*a*d)
+    if len(c)==4:
+        a,b,d,e=c
+        return expand(b*b*d*d-4*a*d**3-4*b**3*e-27*a*a*e*e+18*a*b*d*e)
+    raise ValueError(c)
+
+def hpoly(p,q,j):
+    v,w=B[j]
+    return [expand(w*x-v*y) for x,y in zip(p,q)]
+
+def hits(p,q,h):
+    return [evaluate(p if j==4 else q,A[i]) for i,j in h]
+
+def cubic(o,h):
+    rows=[]
+    for i,j in h:
+        x,y=A[i];v,w=B[j]
+        L=[x**(3-k)*y**k for k in range(4)]
+        rows.append([w*z for z in L]+[-v*z for z in L])
+    ker=Matrix(rows).nullspace()
+    var=symbols('X:'+str(len(ker)))
+    coeff=list((Matrix.hstack(*ker)*Matrix(var)).applyfunc(expand))
+    U=hits(coeff[:4],coeff[4:],h)
+    if any(u==0 for u in U):
+        return 'fixed'
+    b=next(i for i in var if U[0].coeff(i))
+    val=expand((1-U[0].subs(b,0))/U[0].coeff(b))
+    vr=tuple(v for v in var if v!=b)
+    p,q=([expand(e.subs(b,val)) for e in group] for group in (coeff[:4],coeff[4:]))
+    nz=hits(p,q,h)
+    test=[]
+    for j,z in enumerate(o):
+        if z==3: continue
+        c=hpoly(p,q,j)
+        for i,l in h:
+            if j==l: c=remove(c,A[i])
+        test.append(disc(c))
+    return solve(vr,p,q,test,nz)
+
+def solve(vr,p,q,test,nz,domain=QQ_I):
+    if any(u==0 for u in nz): return 'fixed'
+    gb=groebner(test,*vr,domain=domain,order='grevlex')
+    if gb.contains(S.One):return 'empty'
+    for u in nz:
+        if gb.reduce(u)[1]==0: return 'mark'
+    # Affine resultant specialization is safe. A coprime homogeneous pair
+    # has at least one nonzero leading coefficient on the finite chart.
+    if gb.reduce(resultant(evaluate(p,(t,1)),evaluate(q,(t,1)),t))[1]==0:
+        return 'resultant'
+    nzp=S.One
+    for f in nz:
+        nzp=gb.reduce(expand(nzp*f))[1]
+        if nzp==0:return 'product'
+    gb=groebner([*gb,1-Z*nzp],Z,*vr,domain=domain,order='grevlex')
+    if gb.contains(S.One):return 'saturated'
+    raise ArithmeticError("unresolved graph configuration")
+
+def bracketform(i):
+    u,v=A[i]
+    return [v,-u]
+def polymul(p,q):
+    r=[S.Zero]*(len(p)+len(q)-1)
+    for i,x in enumerate(p):
+        for j,y in enumerate(q):
+            r[i+j]+=x*y
+    return list(map(expand,r))
+
+def lagrange(ind,vals):
+    result=[S.Zero]*len(ind)
+    for i,x in zip(ind,vals):
+        pol=[S.One]
+        for j in ind:
+            if i!=j:
+                pol=polymul(pol,bracketform(j))
+        scale=expand(x/evaluate(pol,A[i]))
+        result=[expand(l+scale*r) for l,r in zip(result,pol)]
+    return result
+
+def coor(g,l,a,b):
+    return expand(g*bracket(B[l],B[b])/bracket(B[a],B[b]))
+
+def constraints(g,h,j,a,b):
+    return [expand(coor(u,j,a,b)+coor(v,j,b,a)) for u,v in zip(g,h)]
+
+def quartic(o,h):
+    j=o.index(0)
+    k=next(x for x in range(5) if x!=j)
+    X,Y=symbols("X Y")
+    R=lagrange((0,1,2),(S.One,X,Y))
+    values=[evaluate(R,s) for s in A]
+    v=[expand(values[i]**2*bracket(B[l],B[k])/bracket(B[l],B[j])) for i,l in h]
+    p=polymul(R,R)
+    q=lagrange(tuple(range(5)),v)
+    test=[]
+    for l in range(5):
+        if l==j: continue
+        F=constraints(p,q,l,j,k)
+        for u,z in h:
+            if z==l:F=remove(F,A[u])
+        test.append(disc(F))
+    return solve((X,Y),p,q,test,values)
+
+def masks(n):
+    return [(([],[i for i in range(5) if o[i]==n%2],list(h)),m) for o,h,m in reps(n)]
+
+def render():
+    out=["import D19.SquareCounts","", "/-! The cubic and quartic incidence patterns. Regenerated by audit/higher.py. -/", "namespace D19.Higher","open Conics",""]
+    for deg,name in ((3,'cubic'),(4,'quartic')):
+        out.append(f'def {name}Reps : List (Mask × ℕ) := [')
+        rows=masks(deg)
+        for i,((u,j,h),m) in enumerate(rows):
+            out.append(f"  (({u}, {j}, {h}), {m})"+("," if i+1<len(rows) else "]"))
+        out.append("")
+    out.append("end D19.Higher")
+    return '\n'.join(out)+'\n'
+
+
+if __name__=="__main__":
+    if not __debug__:
+        raise SystemExit("Assertions must be enabled")
+    dst=Path(__file__).resolve().parents[1]/"D19"/"HigherMasks.lean"
+    assert render()==dst.read_text(encoding='utf8')
+    for n,test,counts in ((3,cubic,(200,40)),(4,quartic,(20,4)),(5,None,(15,5))):
+        samples=list(reps(n))
+        assert (sum(s for _,_,s in samples),len(samples))==counts
+        print("degree",n,"patterns and orbits",counts)
+        if test:
+            tally=Counter()
+            for o,h,m in samples:
+                tally[test(o,h)]+=m
+            print("excluded",sorted(tally.items()))
+            assert sum(tally.values())==counts[0]
+        else:
+            assert all(h==tuple((i,i) for i in range(5)) and o.count(1)>=3 for o,h,_ in samples)
+            print("All matches fixed, at least three single odd fibres. Use quintic.py.")

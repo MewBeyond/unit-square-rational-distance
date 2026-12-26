@@ -1,0 +1,230 @@
+\section{Canonical sextics and a genus-four pencil}
+\label{sec:six}
+In this section a sextic is an integral curve of degree six on
+$Y_\Sq$, not a sextic in the $(x,y)$-plane. The two degree conventions
+differ already in \eqref{eq:sextic}.
+
+\begin{prop}\label{prop:six}
+There are 128 geometric sextics of genus two and 32 of genus three.
+Every other sextic has genus four and belongs to one of sixteen
+residual pencils. None of the sextics of genus two or three contains
+an affine signed rational point. In particular the low-genus counts
+of Proposition~\ref{prop:four} are unchanged through degree six.
+\end{prop}
+
+\subsection{One projection of degree two}
+We first give a classification with no bound on the other degree.
+It will also explain one group of 32 curves in the proposition.
+
+\begin{lemma}\label{lem:two}
+Suppose an integral curve on $S$ has $a_D=2$, $b_D=b>2$.
+Then $b=2n$ and its image in the grid is a graph of degree $n$.
+With $s=2u/(1+i)-1$, $t=2v/(1-i)-1$, the graphs are
+\[
+               t=1/R_\mu(s),\qquad
+            \mu=A+Bi,\quad A\text{ odd},\quad B\text{ even},
+       \qquad n=A^2+B^2>1 ,
+\]
+where $\mu$ is taken up to sign. Here $R_\mu$ is induced on the
+quotient line by multiplication by $\mu$ on the elliptic double
+cover branched at $-1,-i,i,1$, with origin over $-1$.
+Each graph gives eight components of genus $(n-1)/2$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:degreecong}, $b\equiv2\bmod8$. If the sign stabilizer
+were trivial, use the fixed-divisor argument of \eqref{eq:inertia}.
+Write $N=\sum n_j$, $s'=\sum t_j^2$ and $s'_j$ for the partial squares
+as before. The general form of that argument gives
+\[
+             2+b-b/2+2s'_j\le n_j+s',\qquad N\le10 .
+\]
+On the other hand $N\ge J\ge b+4-4g$ by \eqref{eq:hits}. Each simple
+visit contributes at least one to the intersection with the exceptional
+divisor, by the node charts. Thus \eqref{eq:picard} gives $s'\le b/2+2$.
+Summing the five inequalities yields
+$5(2+b/2)\le N+3s'\le10+3(b/2+2)$, or $b\le6$, impossible.
+The stabilizer therefore has order two, since its order divides two.
+The image is a graph of degree $n=b/2\equiv1\bmod4$.
+
+Let $h$ be the generator of this stabilizer. Each nonzero parity vector
+on the graph equals $h$. It is a single label or a sum of two distinct
+labels. These fifteen possibilities are distinct. If it is a pair
+sum, odd visits to any of the five target marks occur only at source
+marks. Odd degree gives at least one per target, so there is exactly
+one per target. Each fibre uses at least $(n-1)/2$ units of ramification.
+Five such fibres exceed the available $2(n-1)$.
+
+Thus $h=v_j$. For the four labels $k\ne j$, an odd visit to $k$
+is forced at the same source mark and nowhere else. Equality holds
+in the ramification budget for these four fibres. Each has one simple
+point and $(n-1)/2$ double points, with no ramification elsewhere.
+Pulling back the double cover branched at those four target values
+gives, after normalization, the double cover branched at exactly the
+four corresponding source values. The resulting degree-$n$ map of
+elliptic curves is an isogeny after choosing corresponding branch
+origins, and it respects the four labels on two-torsion.
+
+If $j$ is finite, both curves have $j$-invariant 128 and no complex
+multiplication by Section~\ref{sec:pic}. An odd-degree isogeny is then
+an isomorphism composed with odd integer multiplication, trivial on
+two-torsion in the latter factor. This would give a label-preserving
+isomorphism of the marked quotient lines. Their ordered cross ratios
+are nonreal conjugates, which excludes it.
+
+For $j=4$ the identification of the marked quotients is $t=1/s$.
+The elliptic curve has the square lattice and endomorphism ring
+$\Z[i]$. With the target identified by this map, the endomorphism
+acts trivially on two-torsion exactly when $\mu\equiv1\bmod 2\Z[i]$.
+Conversely each such endomorphism gives the required four marked
+fibres, by descent through inversion and étaleness of the isogeny.
+The induced maps coincide only for $\mu$ and $-\mu$, since two
+lifts to a double cover differ generically by its deck group.
+
+We check the omitted label carefully. The involution $s\mapsto-s$
+on the quotient is induced by translation by a nonzero two-torsion
+point $T_0$. Indeed the double transposition on the four branch
+points is one of the three induced by such translations, and three
+values determine a fractional linear map. A point $P$ over infinity
+therefore satisfies $2P=T_0$. The automorphism inducing $s\mapsto1/s$
+fixes the branch origin and is multiplication by $i$ up to sign.
+It commutes on the quotient with $s\mapsto-s$, so $iT_0=T_0$
+by the same faithful permutation action. For $\mu\equiv1\bmod2$
+this gives $\mu P\in\{P,-P\}$, hence $R_\mu(\infty)=\infty$.
+Thus $t(\infty)=0$, and the omitted source mark and the $n$ simple
+preimages of the omitted target mark are distinct. They give
+$n+1$ branch points with vector $v_4$. Formula~\eqref{eq:rh} proves
+the component count and genus.
+\end{proof}
+
+For degree six the unequal degrees are $(2,10)$ and $(10,2)$, so
+$n=5$. There are two graphs per direction, explicitly
+\begin{equation}\label{eq:five}
+           t=\frac{\kappa s^4+1}{s(s^4+\kappa)},\qquad
+                  \kappa=-1\pm2i ,
+\end{equation}
+or their transposes. To verify these representatives, numerator and
+denominator are coprime. For $\kappa=-1+2i$ their difference in the
+order denominator minus numerator is
+$(s-1)(s^2+(1-i)s+1)^2$. Rotation by $i$ gives the remaining three
+fibres, and conjugation gives the second parameter. This supplies
+both graphs, as the norm-five possibilities modulo sign are $1\pm2i$.
+We obtain $2\cdot2\cdot8=32$ sextics of genus two.
+
+If $(x,y)$ is real then $t=\bar s$. For $q=s\bar s\ge0$ we get
+$(q-\kappa)s^4=1-q\kappa$. Taking norms gives
+\[
+          (q-1)(q+1)(q^4+2q^3+6q^2+2q+1)=0 .
+\]
+Hence $q=1$ and $s^4=1$. These are the vertices, already excluded
+for rational distances.
+
+\subsection{Equal projection degrees}
+Let $a_D=b_D=6$. We explain a small enumeration which uses only the
+integral lattice and intersection with rational conics. In
+\eqref{eq:translate} the right side of the conic equation now starts
+with three. Thus the necessary inequalities are
+\begin{equation}\label{eq:cuts}
+ |t_0|+|t_3|+|t_4|\le3,\qquad
+ |t_1|+|t_2|+|t_4|\le3,\qquad |t_5|\le3 .
+\end{equation}
+Together with \eqref{eq:tcong} these give 412 integer tuples. Retaining
+the lexicographically smallest tuple under the sixteen sign translations
+leaves 44. For each use the tail $(3,3,t)$ to obtain 512 possible node
+parities, by the same elimination as in Section~\ref{sec:canonical}.
+For a parity word $w$ and an incidence word $m_R$ of a rational conic
+test all 24 inequalities
+\[
+       \#\{\text{common set bits of }w,m_R\}\le 3-t\cdot t(R).
+\]
+Indeed $q_E$ is nonnegative and at least its parity. Here is the
+entire list after this test, with the same hexadecimal convention:
+\[
+\begin{array}{c|c|c}
+ t & w & R\text{ with }t(R)=-t,\ m_R=w\\ \hline
+ (-1,0,0,-1,-1,0)&\mathtt{8241000009}&R_{0,0}\\
+ (0,-1,-1,0,-1,0)&\mathtt{2800484800}&R_{1,7}
+\end{array}
+\]
+In particular the canonical image of $D$ passes through the six nodes
+on a diagonal conic $R$. Hyperplanes containing the plane of $R$
+form a pencil. Their restrictions to the normalization of $D$ are
+sections of a degree-six bundle vanishing at six distinct points.
+Such sections span at most a line. Hence a hyperplane of the pencil
+contains $D$ and its residual intersection after $R$ has exactly
+degree six.
+
+By signs and square symmetries take $R=R_{0,0}$. Use
+$A=a+d,\ B=a-d,\ C=b+c,\ D'=b-c$. The pencil through the conic is
+\[
+                       \sqrt2\,T=A+\lambda D' .
+\]
+The missing member $D'=0$ lies over a diagonal. At a finite parameter
+we have the smooth quadric $A^2+B^2=C^2+D'^2$ and the equation
+\[
+             (A^2-L)(B^2-L)+C^2D'^2=0,\qquad
+                    L=2T^2=(A+\lambda D')^2 .
+\]
+The conic is $D'=0$. In the remaining chart set $D'=1$, $A=z$.
+Then
+\begin{align}
+ W&=\lambda^2+2\lambda z-1,\qquad
+ P=(\lambda+z-1)(\lambda+z+1)(W+2),\notag\\
+ Q&=\lambda(2z+\lambda)(\lambda^2+2\lambda z+2z^2-1), \notag\\
+               W B^2&=P,\qquad W C^2=Q,\qquad P-Q=(1-z^2)W .
+                  \label{eq:genusfour}
+\end{align}
+The quadric relation must be retained where $W=0$.
+For $\lambda=0$ the quartic is $C^2D'^2=0$ on the quadric.
+At $\lambda=\pm1$ the residual contains the conic $A=0$, since $W,P,Q$
+all vanish at $z=0$. These parameters give no integral sextic.
+
+For $\lambda\ne0,\pm1$ the conic $D'=0$ occurs just once. Indeed
+the coefficient of $D'$ after eliminating $B^2$ on the quadric is
+$2\lambda A(2A^2-C^2)$ there. There is no other vertical component:
+$W=0$ gives $Q=2z^2\ne0$. Thus it suffices to study the two square
+classes $P/W,Q/W$ on the $z$-line. Their pole at infinity is even
+and the common finite pole is simple. Direct factorization gives
+\begin{align*}
+ \operatorname{disc}_z(P)&=4(\lambda^2-2\lambda-1)^2
+                                 (\lambda^2+2\lambda-1)^2,\\
+ \operatorname{disc}_z(Q)&=-16\lambda^4(\lambda^2-2)^3,\\
+ \operatorname{Res}_z(Q,P)&=4\lambda^3(\lambda^2-4)(\lambda^2-1)^4 .
+\end{align*}
+When $\lambda^2=2$, $2Q=\lambda(2z+\lambda)^3$. When a discriminant
+factor of $P$ vanishes the last linear factor has merged with one
+other. For $\lambda=\pm2$ the two cubics share one root, seen also
+by testing $z=\pm1$ in \eqref{eq:genusfour}. In all cases each
+numerator has an odd zero away from the other, so the extension has
+degree four, proving integrality of the residual. Riemann--Hurwitz
+gives the table
+\[
+\begin{array}{l|cc}
+ \text{Parameter}&\text{Branch points}&\text{Genus}\\ \hline
+ \lambda^2=2\text{ or }(\lambda\pm1)^2=2 &5&2\\
+ \lambda^2=4&6&3\\
+ \text{All remaining finite }\lambda\ne0,\pm1&7&4
+\end{array}
+\]
+An integral sextic in a smooth quadric surface spans its ambient
+hyperplane, since a plane cuts that quadric in degree two. Thus its
+hyperplane and residual conic are unique. All sixteen diagonal conics
+are equivalent by signs and square symmetries. This proves the counts
+$32+16\cdot6=128$ and $16\cdot2=32$.
+
+\lead{Which pencil members can contain a rational lift}
+Take $T=1$. A signed rational point cannot have $D'=0$ or $A=0$
+by the two diagonal exclusions. The parameters $\pm2$ contradict
+$\sqrt2=A+\lambda D'$. A parameter $\pm\sqrt2$ would require $A=0$.
+The four other special parameters have form $\pm1\pm\sqrt2$, forcing
+$A^2=D'^2$. Then $B^2=C^2$ by the quadric, so $a^2=b^2$ or $a^2=c^2$.
+This is a midline, excluded as well. The symmetry reductions preserve
+rationality. This finishes Proposition~\ref{prop:six}.
+
+There is also a small uniform bound on each parameter for the signed
+problem over $\Q$. With the representative conic fixed, a rational
+lift requires $\lambda=(\sqrt2-A)/D'\in\Q(\sqrt2)\setminus\Q$.
+The two rational coefficients of $\lambda$ determine $D'$ and $A$.
+At the resulting $z=A/D'$ the denominator $W$ cannot vanish, so
+\eqref{eq:genusfour} gives at most four choices of $B,C$ after scaling
+back. This bound controls rational signed points with the given
+parameter. The bound leaves the parameter unrestricted.

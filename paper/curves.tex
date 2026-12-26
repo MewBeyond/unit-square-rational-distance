@@ -1,0 +1,445 @@
+\section{Counting curves above plane trajectories}
+\label{sec:counting}
+In this section a lift means the closure of a component over the generic
+point, followed by strict transform. Exceptional curves are counted
+separately. All component counts are geometric.
+
+\subsection{The branch test}
+Let $\Gamma$ be the normalization of an integral base image, with genus
+$h$. Suppose that it is not a branch line. On its function field put
+\[
+ f_j=(u-\alpha_j)(v-\beta_j),\qquad
+ k=\dim_{\F_2}\langle[f_0],\ldots,[f_{r-1}]\rangle,\qquad
+ [f_j]\in\kk(\Gamma)^*/\kk(\Gamma)^{*2},
+\]
+where brackets denote square classes. At each point $P$ of
+$\Gamma$ form the vector of the valuations of the $f_j$ modulo two.
+Let $b$ be the number of nonzero vectors, counted by points. Then
+\begin{equation}\label{eq:rh}
+ \#\text{components}=2^{r-k},\quad
+ \deg(C/\Gamma)=2^k,\quad
+ 4(g(C)-1)=2^k\big(4(h-1)+b\big).
+\end{equation}
+The generic algebra splits by Kummer theory. Every nontrivial inertia
+group on the normalization has order two, since local units have square
+roots. This proves the formula by Riemann--Hurwitz. In particular
+\begin{equation}\label{eq:test}
+      g(C)\le1\quad\Longleftrightarrow\quad
+      (h=0,\ b\le4)\quad\text{or}\quad(h=1,\ b=0).
+\end{equation}
+For $h=0$ the rank of the valuation vectors equals $k$ because
+$\operatorname{Pic}^0(\Pp^1)=0$. We do not use this rank identity
+for $h=1$, when unramified quadratic classes can occur.
+
+\lead{Fibres of the rulings}
+Over a nonmarked value of $u$, the other factor curve $D_\beta$ occurs.
+Its genus is five for the square. At a marked value the reduced strict
+transform is a single copy of $D_\beta/\langle v_j\rangle$.
+The residual degree is $2^{r-1}$ over the other line, with the other
+$r$ labels branched. Its genus is $1+2^{r-3}(r-4)$.
+One can see connectedness from the images of those labels, which span
+the quotient. The same argument applies with the factors exchanged.
+For the square there are eight zero-distance curves and two such curves
+at infinity, all of genus one. Each pair over the same label is separated
+at the nodes by the exceptional curves. The fibre as a divisor can have
+multiplicities, irrelevant to this reduced count.
+
+\subsection{All graphs of isomorphisms}
+A nonisotropic line, or an irreducible circle in the affine plane, gives
+a graph $v=M(u)$ with $M\in\operatorname{PGL}_2$. Conversely a graph
+gives a line or a conic through both circular points. Label the two sets
+by $0,1,2,3,4$, in vertex order with $4$ for infinity. For a graph write
+$m$ for the number of matches $M(\alpha_j)=\beta_l$ with arbitrary
+labels, and $f$ for those with $j=l$. A match of different labels
+contributes $v_j+v_l$, a fixed label contributes zero, and an unmatched
+label contributes its own vector. Hence
+\[
+ b=10-m-f,\qquad g\le1\quad\Longleftrightarrow\quad m+f\ge6.
+\]
+In particular $m\ge3$. There are only $\binom53\cdot5\cdot4\cdot3=600$
+ordered prescriptions of images for increasingly ordered triples.
+For homogeneous points write $[p,q]=p_0q_1-p_1q_0$. The transformation
+taking $(p,q,r)$ to $(0,1,\infty)$ sends $s$ to
+\[
+            \big[[s,p][q,r]:[s,r][q,p]\big].
+\]
+Cross multiplication on the two sides tests each of the two remaining
+images over the Gaussian integers. The prescriptions yield $408$ distinct
+maps. Deduplicating by the entire partial matching is valid because any
+three successes determine the map. Encoding inertia by $1,2,4,8,15$
+in binary, one obtains the following complete table for $b\le4$.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Base image & Maps & $m$ & $f$ & $b$ & $k$ & $g$ & Lifts per map\\
+\midrule
+Diagonals &2&5&3&2&1&0&8\\
+Circumcircle &1&4&4&2&1&0&8\\
+Side lines &4&3&3&4&2&1&4\\
+Midlines &2&5&1&4&2&1&4\\
+Unit circles about vertices &4&4&2&4&2&1&4\\
+Nonreal circles &8&4&2&4&3&1&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the diagonals are $x=y,x+y=1$, the midlines $x=1/2,y=1/2$,
+the side lines $x,y\in\{0,1\}$ with one coordinate prescribed.
+The circumcircle is $x^2+y^2=x+y$. Representatives for the last row are
+\begin{equation}\label{eq:nonreal}
+                x^2-x+y^2+(-2\pm i)y=0
+\end{equation}
+and their square symmetries. The table accounts for $24$ rational
+and $56$ genus-one curves. For example on the diagonal $x=y$,
+$a^2=2x^2$, $d^2=2(x-1)^2$ and $b^2=c^2$. The two remaining branch
+points give one quadratic field and eight components. On $y=0$
+the two varying nonsquare classes are $x^2+1$ and $(x-1)^2+1$.
+
+\subsection{A restriction beyond the table}
+For a graph $v=\varphi(u)$ of degree $n\ge1$, take the five target
+fibres. Let $o$ count points of odd multiplicity in these fibres,
+$m$ their overlaps with source marks, and $f$ the equal-label overlaps.
+An entry of multiplicity $e$ costs at most $2(e-1)$ in passing from
+total multiplicity to the odd count. Consequently
+\[
+ o\ge5n-2(2n-2)=n+4,\qquad b=5+o-m-f\ge n-1 .
+\]
+Thus any low-genus graph has $n\le5$. The next section rules out degree
+two in full, including graphs whose plane degree exceeds two.
+
+\section{All remaining conics}
+\label{sec:conics}
+Every integral plane conic is smooth over the algebraic closure. In
+isotropic coordinates its affine equation has the form
+\begin{equation}\label{eq:primal}
+        A u^2+Buv+C v^2+Du+Ev+F=0 .
+\end{equation}
+If $A=C=0$ it was counted above. If just one vanishes we have a graph
+of degree two over one of the rulings. If $AC\ne0$ both coordinate
+maps have degree two and the conic avoids the two circular points.
+We give the finite computations and their verification criteria so
+that the exhaustion can be checked independently.
+
+\subsection{Degree-two graphs}
+Write $\varphi=P/Q$ for binary quadratics without a common projective
+root. Let $s$ count the target marks that are branch values. Then
+$s\le2$, $o=10-2s$, and $f\le5-s$. The inequality $b\le4$ leaves
+\[
+       (s,m,f)=(1,5,4)\qquad\text{or}\qquad
+       s=2,\quad m\in\{4,5\},\quad m+f\ge7.
+\]
+Choose the $s$ target marks and assign $m$ distinct source marks to
+the other targets with capacity two. For an assignment $j\mapsto l$
+impose the linear equation $[\,(P,Q)(\alpha_j),\beta_l\,]=0$ on the
+six coefficients. For each marked branch value $[w:z]$ impose
+$\operatorname{disc}(zP-wQ)=0$. All evaluations are homogeneous,
+including the mark at infinity.
+
+There are $20$ assignments for $(s,m)=(1,5)$, since the four available
+labels must be fixed and the remaining image has four choices. For
+$(2,4)$ there are $10\cdot2\cdot3=60$. For $(2,5)$, per pair of branch
+values, fixing all three remaining labels gives six assignments.
+Fixing exactly two gives $3\cdot2\cdot3=18$, for a total of $240$
+over all pairs. In the last two cases no assignment has a nonzero
+solution. In the first case $16$ have no solution and the remaining
+four force a common root of $P,Q$. These tests also cover the graphs
+in the opposite direction by conjugation and exchange of coordinates.
+
+\subsection{Two maps of degree two}
+Suppose $AC\ne0$. Count $a$ tangent lines among $u=\alpha_j$ and
+$c$ among $v=\beta_j$, now for the four finite labels only.
+Both numbers are at most two. At every point over the line at infinity
+$u$ and $v$ have equal pole order. These poles therefore cancel in
+the parity test. Each tangent finite label contributes nothing and
+each other label gives two simple hits.
+Let $H$ consist of ordered pairs $(j,l)$ whose two nontangent lines
+meet on the conic. Write $D_0$ for the number of diagonal pairs and
+$O_0$ for the rest. Then
+\begin{equation}\label{eq:budget}
+ b=2(8-a-c)-2D_0-O_0,\qquad
+ |H|\le 2\min(4-a,4-c).
+\end{equation}
+Each row and column has capacity two and $D_0\le\min(4-a,4-c)$.
+If $b\le4$, either $1\le a,c\le2$ or $a=c=0$ and $D_0=O_0=4$.
+To see this with $a=0$, use $12-2c\le |H|+D_0\le3(4-c)$,
+and interchange the coordinates for $c=0$. The last case is essential.
+A conic through all four vertices can have equation
+$\lambda(x^2-x)+\mu(y^2-y)=0$ without being a circle.
+
+\lead{Exhaustion of incidence patterns}
+Select tangent labels on each side. In the remaining rectangle enumerate
+subsets $H$ satisfying the two capacities and \eqref{eq:budget} with $b\le4$.
+The counts before testing any equations are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$(a,c)$ & $(0,0)$ & $(1,1)$ & $(1,2)$ & $(2,1)$ & $(2,2)$\\
+\midrule
+Patterns & 9 & 92 & 48 & 48 & 138\\
+Surviving patterns & 0 & 0 & 0 & 0 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $(0,0)$ the four off-diagonal hits form a derangement. For $(1,1)$
+and equal omitted labels, five hits require the diagonal and two off-diagonal
+positions with no shared row or column, giving nine choices. Six hits omit
+a nonidentity permutation, giving five choices. For distinct omitted
+labels both available diagonal entries are required among six hits, giving
+three choices. Thus $4(9+5)+12\cdot3=92$. For a $3$ by $2$ rectangle
+both columns must contain their diagonal and one other hit, giving
+$12\cdot4$ choices. For a $2$ by $2$ rectangle the two active sets
+overlap in two, one or zero labels, giving respectively
+$6\cdot6$, $24\cdot4$, $6\cdot1$ choices.
+
+\lead{Primal elimination}
+For all cases except $(2,2)$, impose the rows
+$(u^2,uv,v^2,u,v,1)$ at the hits. At a prescribed first-coordinate
+tangency $u=\alpha$ impose
+\[
+       (B\alpha+E)^2-4C(A\alpha^2+D\alpha+F)=0
+\]
+and likewise with the two coordinates exchanged. The nine derangements
+give eight matrices of rank six and one of rank five. The latter forces
+$(x-y)(x+y-1)=0$. For $(1,1)$ the exact computation discards $20$
+patterns by three collinear points, $28$ by full rank and $44$ by the
+quadratics. For each asymmetric type all $48$ fail the quadratic test.
+
+Here is the precise finite test used both for these equations and for
+the degree-two graphs. A triple of collinear hits forces a line component.
+Otherwise the linear kernel has dimension at most two in every tested
+case. If it is one-dimensional, evaluate the quadratics on a generator
+and check the conic determinant or the binary resultant for degeneracy.
+If it is two-dimensional, substitute a basis with homogeneous coefficients
+$s,t$. Multiply every resulting quadratic by $s,t$ and test the rank
+of the rows in $s^3,s^2t,st^2,t^3$. Rank four excludes a common
+projective root, since evaluation would annihilate all four monomials.
+The independent polynomial check takes a univariate gcd and also tests
+the omitted point of the parameter line.
+
+\subsection{Four tangencies and the extra ten conics}
+Denote the tangent values by $a_1,a_2$ on the first factor and $c_1,c_2$
+on the second. Write $p=(a_1+a_2)/2$, $q=(c_1+c_2)/2$.
+The line at infinity cannot be tangent, since either degree-two map
+already has two ramification points above finite values. Normalize the
+dual conic matrix to have last entry one. Evaluating it on the four
+tangent lines forces
+\begin{equation}\label{eq:dual}
+ M(\lambda)=
+ \begin{pmatrix}
+ a_1a_2&\lambda&p\\
+ \lambda&c_1c_2&q\\
+ p&q&1
+ \end{pmatrix}.
+\end{equation}
+The primal matrix is its adjugate. A hit $(u,v)$ imposes
+\[
+    (\lambda-uq-vp+uv)^2=(u-a_1)(u-a_2)(v-c_1)(v-c_2).
+\]
+Of $138$ patterns, $132$ fail the binary cubic rank test just described.
+The survivors have the same two tangent labels on both sides and exactly
+the two complementary diagonal hits. There are two orbits. In the table
+$T'=2\lambda$ and the determinant is shown up to a nonzero scalar.
+\begin{center}
+\small
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Tangent labels & Orbit size & Equation & Determinant & Conics\\
+\midrule
+$\{0,1\}$ & 4 & $(T')^2+4T'-4=0$ & $T'(1-T')$ & 8\\
+$\{0,3\}$ & 2 & $(T')^2-4=0$ & $T'(2-T')$ & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+In Cartesian coordinates the first orbit consists of the two conics
+\begin{equation}\label{eq:adjacent}
+ y^2-1-2\lambda(x^2-x+y^2-1)=0,\qquad \lambda=-1\pm\sqrt2 ,
+\end{equation}
+and their square images. The second consists of
+\begin{equation}\label{eq:ellipse}
+ (x+y-1)^2+2(x-y)^2=2
+\end{equation}
+and its quarter-turn. Substitution in the primal conic checks the indicated
+hits. Each of the two nontangent labels gives two remaining odd points,
+and the labels are independent. Thus $b=4$, $k=2$ and each of the ten
+conics lifts to four genus-one curves.
+
+\lead{Independent finite certificates}
+The companion script tests all $320+197+138=655$ patterns directly.
+The Lean calculation uses respectively $46,23,17$ representatives.
+The eight permutations of the square act on labels. A reflection
+exchanges the two factors, and conjugating coefficients with $i\mapsto-i$
+restores their order. For ordinary conics, conjugating and exchanging
+coordinates also permits transposition of the incidence sets with
+labels fixed. The generated patterns pass the capacity and branch tests,
+and the numbers of distinct patterns equal the counts above.
+This reduces the computation over $\Z[i]$ to small matrices with
+fraction-free elimination. If $r(v)\ne0$ for a linear constraint $r$,
+replace each remaining basis vector $w$ by $r(v)w-r(w)v$.
+This gives a basis for the new kernel over $\Q(i)$. The cubic tests
+exclude roots over the algebraic closure, irrespective of rationality.
+
+\subsection{The list on the resolution}
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Origin of the strict transform or exceptional curve & $g=0$ & $g=1$\\
+\midrule
+Exceptional over affine nodes &32&0\\
+Boundary conics over the eight sign nodes &8&0\\
+Exceptional over $I_\pm$ &0&2\\
+Zero-distance lines &0&8\\
+Graphs of isomorphisms &24&56\\
+Other conics &0&40\\
+\midrule
+Total &64&106\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first three rows refer to the resolution. On $X_\Sq$ itself
+omit the first and third rows. On $Y_\Sq$ omit the first two.
+The line at infinity has already been counted. A finite isotropic line
+is a ruling, dealt with above. This proves exhaustion for all integral
+plane images of degree one or two. Let $U_\Sq$ be the complement of
+the curves in this table on $\St_\Sq$. Any further curve of genus at
+most one meeting $U_\Sq$ has nonconstant projections, satisfies
+\eqref{eq:hits} and \eqref{eq:test}, and has plane degree at least three.
+In particular no complete low-genus curve lies entirely in $U_\Sq$.
+The last statement allows a curve meeting both the open and the boundary.
+
+
+\section{The rational points on the listed curves}
+\label{sec:arith}
+We now work over $\Q$. No vertex is a solution, because its opposite
+distance is $\sqrt2$. This deals with zero distances and with exceptional
+curves over vertices. All points over the line at infinity are outside
+the affine problem. The remaining arguments take place in the plane,
+so they also exclude singular rational points of the listed lifts.
+
+\subsection{Straight lines}
+On $x=y$ both $2x^2$ and $2(x-1)^2$ would have to be squares.
+This is impossible. The other diagonal follows by reflection.
+On $y=0$ two of the conditions require
+\[
+ w^2=t^2+1,\qquad z^2=(t-m)^2+1
+\]
+with $t=x$ and $m=1$. On $y=1/2$ use $t=2x$ and $m=2$, doubling
+the appropriate roots. We give a common descent for both cases.
+
+Choose $w>0$ and $z<0$. Put $u=t+w$, $v=t-m+z$, $n=u/v$.
+Then $u>0>v$ and elimination of $t$ gives
+\[
+ n(n-1)v^2-2mnv+n-1=0 .
+\]
+Thus $X=-n>0$, $Y=n((n-1)v-m)$ give a point on
+\begin{equation}\label{eq:elliptic}
+ E_m:\quad Y^2=X^3+aX^2+X,\qquad a=m^2+2.
+\end{equation}
+We give an elementary descent. It requires no rank calculation.
+
+\begin{lemma}\label{lem:class}
+For $A,B\in\Z$, $B>0$, if $x>0$ and $y^2=x(x^2+Ax+B)$ over $\Q$,
+then $x=g s^2$ for a positive divisor $g$ of $B$ and $s\in\Q$.
+\end{lemma}
+\begin{proof}
+Write $x=n/d$ in lowest terms, $n,d>0$. Put $F=n^2+And+Bd^2$.
+Then $(yd^2)^2=nd F$ and $V=|y|d^2$ is an integer.
+Writing $nd=D S$, $V=D U$ with $D=\gcd(nd,V)$ gives
+$SF=DU^2$ and $\gcd(S,U)=1$. Thus $D=gS$,
+$nd=gS^2$ and $F=gU^2$. Since $g$ divides $nd$ and $F$, it divides
+both $n^3$ and $Bd^3$. Hence $g\mid B$ and $s=S/d$ works.
+\end{proof}
+
+\begin{prop}\label{prop:descent}
+For $m=1,2$ there is no rational point with $X>0$ on
+\eqref{eq:elliptic}. In particular there are no rational-distance points
+on the side lines or midlines, including their extensions.
+\end{prop}
+\begin{proof}
+By the lemma with $B=1$, write $X=w^2$, now using $w>0$ for the new
+parameter. Set $u=|Y|/w>0$. This gives
+\begin{equation}\label{eq:quartic}
+                        u^2=w^4+a w^2+1.
+\end{equation}
+Choose a solution $w=p/q>0$, $u>0$ minimizing $\max(p,q)$ among
+positive integer presentations. Inversion $(w,u)\mapsto(1/w,u/w^2)$
+preserves this minimum. Write
+\[
+ R_\pm=a+2w^2\pm2u,\qquad B=a^2-4\in\{5,32\}.
+\]
+Their product is $B$, both are positive and
+$(2wR_+)^2=R_+(R_+^2-2aR_++B)$.
+For each positive divisor $g$ of $B$, either $g$ or $B/g$ is a
+square. The lemma therefore shows that at least one of $R_\pm$
+is a square. If $R_-$ is a square we may invert, since
+\[
+          w^2 R_-(w,u) R_+(1/w,u/w^2)
+                  =(a-2)(u-w^2+1)^2,\qquad a-2=m^2 .
+\]
+Consequently assume $R_+=L^2$, $L>0$.
+
+Put $Z=w^2+u+wL>1$. The other sign gives
+$Z^{-1}=w^2+u-wL$, so $Z+Z^{-1}=L^2-a$ and
+$(ZL)^2=Z(Z^2+aZ+1)$. By the lemma $Z=z^2$ with $z>1$.
+Now $v=zL$ satisfies
+\[
+              v^2=z^4+az^2+1,\qquad 2wzv=z^4-1 .
+\]
+In lowest terms write $z=r/s$ with $r>s>0$. Then $V=s^2 v$ is integral,
+$\max(p,q)\le r$ by minimality, and
+\[
+ V^2=r^4+ar^2s^2+s^4,\qquad
+ \Delta=r^4-s^4,\qquad 2prsV=\Delta q .
+\]
+To bound cancellation, use the identity
+\[
+       B r^4s^4=V^2(V^2-2r^4-2s^4)+\Delta^2 .
+\]
+Multiplying by $2prs$ shows $\Delta\mid 2Bp(rs)^5$.
+Since $\gcd(\Delta,rs)=1$ we have
+$r^3\le\Delta\le2Bp\le64r$, so $r\le8$.
+In the $56$ cases $a=3,6$, $1\le s<r\le8$, none of the values
+$r^4+ar^2s^2+s^4$ is a square. This last step can be checked by
+comparing against $V^2$ for $0\le V<182$, as
+$8^4+6\cdot8^4+8^4<182^2$. The check is included in the Lean proof.
+\end{proof}
+
+\subsection{Circles and the additional conics}
+On the circumcircle,
+$a^2=x+y,\ d^2=2-x-y,\ b^2=1-x+y$. Then
+$(ad)^2=(x-y)^2$ forces one of $(a\pm d)^2$ to equal $2b^2$.
+Thus $b=0$, already excluded. On the unit circle about the origin,
+$b^2=2-2x$ and $c^2=2-2y$. With $w=2y/b$ we have $w^2=4-b^2$
+and $(b-w)^2=2c^2$, again impossible. The imaginary part in
+\eqref{eq:nonreal} forces $y=0$, so that case is excluded too.
+
+For \eqref{eq:adjacent}, irrationality of $\lambda$ gives $y^2=1$
+and $x^2-x=0$, on side lines. For \eqref{eq:ellipse} write
+$x=A/T,\ y=B/T$ with $A,B,T$ primitive integers and $T>0$.
+A rational square root of an integer is integral, so all four scaled
+distance equations hold over $\Z$. The sum of two odd squares is
+$2$ modulo $4$. If $T$ is odd one pair among
+$\{A,A-T\}\times\{B,B-T\}$ is odd in both entries. Thus $T$ is even,
+and exactly one of $A,B$ is odd by primitivity. But
+\[
+                 (A+B-T)^2+2(A-B)^2=2T^2
+\]
+makes $A+B-T$ even, a contradiction. This proves the arithmetic
+assertion for the conic list.
+
+\begin{cor}\label{cor:conics}
+Every fixed geometrically integral line or conic defined over $\Q$
+contains only finitely many rational-distance points for the square.
+The height bounds in Sections~\ref{sec:uniform} and \ref{sec:numeric}
+apply uniformly to them.
+\end{cor}
+\begin{proof}
+Such a point has no zero distance. The cover is therefore étale there
+and the inverse image of the smooth affine base curve is smooth at the
+lift. A unique geometric component passes through it and is fixed by
+Galois. Its geometric genus is at least two by Theorem 2. Apply
+Faltings [F] on its normalization for the qualitative conclusion.
+There are at most sixteen components. The height assertions follow
+from the estimates below. This reduction does not enumerate all points
+of the surface by a finite family of lines or conics.
+\end{proof}

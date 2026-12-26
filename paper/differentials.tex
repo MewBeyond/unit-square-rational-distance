@@ -1,0 +1,262 @@
+\section{Quasi-hyperbolicity and contact orders}
+\label{sec:aqh}
+A surface here is algebraically quasi-hyperbolic if it has only finitely
+many integral curves of geometric genus zero or one over an algebraic
+closure. We distinguish three ways of obtaining finiteness.
+
+\subsection{What the numerical tests prove}
+For $n=2^{r-2}$ the formulas above give
+\begin{align}
+ K^2-c_2 &= n(r^2-9r+6),\\
+ 9(K^2-c_2)+8\ell &=n(9r^2-65r+70).
+\end{align}
+For integers $r\ge4$ these become positive precisely at $r\ge9$ and
+$r\ge6$, respectively. One can check the preceding small integers and
+expand about the first positive integer. In the first range Bogomolov's
+theorem [B] applies. In the second range [BTV, Theorem 1.4 and
+Proposition 3.7] gives positive cubic growth for the symmetric
+differentials of the resolution, hence big cotangent bundle and
+quasi-hyperbolicity by the symmetric differential criterion [B, BTV].
+The leading coefficient in the lower bound is the second expression
+divided by $54$. Only nodal models are used in applying [BTV].
+
+\lead{The first BTV bound for the square}
+Write $\Omega=\Omega^1_{\St_\Sq}$. The symmetric Riemann--Roch term is
+\[
+ \chi(\sym^m\Omega)=
+ \frac{(2m^3-m+1)K^2+(-2m^3-6m^2-3m+1)c_2}{12}.
+\]
+For $m\ge3$, [BTV, (1.1)] adds $40$ local terms $\chi^1_m$. Using
+[BTV, (3.8)], the resulting lower bound for $h^0(\sym^m\Omega)$ is
+\begin{equation}\label{eq:negative}
+ -\frac{92}{27}m^3-\frac{128}{9}m^2+
+ \begin{cases}
+ -10m/3+6 & m\equiv0\pmod3,\\
+ -10m/3+242/27 & m\equiv1\pmod3,\\
+ -110m/9-38/27 & m\equiv2\pmod3 .
+ \end{cases}
+\end{equation}
+It is negative throughout this range.
+
+\lead{The reflexive bound}
+There is a separate lower bound [BTV, (1.2)] of the form
+$R_m-40\chi^0_m$, with $R_m$ the dimension of the reflexive symmetric
+sections on $Y_\Sq$. It is important to check this bound as well.
+Let $t_j(g)$ be the trace of $g\in G_4$ on $H^0(D_\alpha,K^j)$.
+The same traces occur for $D_\beta$. The product calculation gives
+\begin{equation}\label{eq:trace}
+ R_m=\frac1{16}\sum_{g\in G_4}\sum_{j=0}^m t_j(g)t_{m-j}(g).
+\end{equation}
+Indeed the quotient is free outside finitely many points. Sections
+extend on the smooth product across those points, and the cotangent
+bundle splits there. The trace table is
+\[
+\begin{array}{c|ccc}
+ &j=0&j=1&j\ge2\\ \hline
+ 1 & 1&5&8j-4\\
+ \text{five inertia elements} &1&-3&4(-1)^j\\
+ \text{ten other elements} &1&1&0 .
+\end{array}
+\]
+This follows from Riemann--Roch and the holomorphic Lefschetz formula.
+A nonidentity inertia element fixes eight points, each with tangent
+eigenvalue $-1$. For $j=1$ one adds back the trace one on $H^1(K)$.
+
+For instance the generating series of \eqref{eq:trace} is exactly
+\[
+ \sum_{m\ge0}R_m z^m=
+ \frac{1}{16}\left(
+ \frac{(1+z)^6}{(1-z)^4}
+ +5\frac{(1-z)^4}{(1+z)^2}+10(1+z)^2\right).
+\]
+The coefficients through degree six are $1,0,9,0,40,32,120$.
+For $m\ge2$, bounding the identity terms by $8j$ for $j\ge1$ gives
+\[
+ R_m\le \tfrac23(m^3-m)+m+\tfrac{90}{16}(m+1),\qquad
+ \chi^0_m\ge(11m^3+33m^2-9m-35)/108 .
+\]
+The latter inequality follows in all six residues from [BTV, Proposition
+3.3]. Forty times this lower estimate exceeds the upper estimate for
+$R_m$, as is seen by expanding their difference in $m-2$. At $m=1$
+the lower bound is zero.
+
+\subsection{Vanishing in every positive order for four centres}
+The preceding lower bounds alone do not decide whether sections exist.
+We now determine the actual answer. The key point is to use the
+coefficient of the highest power of the differential on one factor.
+This choice permits cancellations among all other coefficients.
+
+\begin{prop}\label{prop:vanish}
+For any four distinct rational centres, including collinear ones,
+\[
+ H^0(\St_4,\sym^m\Omega^1_{\St_4})=0\qquad(m>0).
+\]
+\end{prop}
+\begin{proof}
+Work on the product $D_\alpha\times D_\beta$ of the genus-five curves.
+Pull back a hypothetical nonzero section away from the fixed pairs and
+extend across those finitely many points. The pullback is nonzero by
+separability. The cotangent splitting gives components
+\[
+ f_i\in H^0(D_\alpha\times D_\beta,
+              K_{D_\alpha}^{m-i}\boxtimes K_{D_\beta}^i),\quad 0\le i\le m.
+\]
+Let $B$ be the largest $i$ with $f_i\ne0$. Fix a pair of ramification
+points over the same label. Use local parameters $s,t$ in which the
+two maps to their lines have local coordinate functions $s^2,t^2$.
+The section is written $\sum f_i(s,t)(\dd s)^{m-i}(\dd t)^i$,
+where $f_i(s,t)=\sum c_{i,a,b}s^a t^b$ in the local frames.
+
+\lead{The local restriction}
+Every nonzero $c_{B,a,b}$ satisfies
+\begin{equation}\label{eq:weight}
+                             3a+b\ge m.
+\end{equation}
+To prove this use the resolution chart $X=s^2,\ w=t/s$. For each
+degree $d=a+b$ and $n=b+i$ group the terms into
+\[
+          P_{d,n}(z)=\sum_{a+b=d,\ b+i=n}c_{i,a,b} z^i .
+\]
+Since $\dd t=w\,\dd s+s\,\dd w$ and $\dd s=\dd X/(2s)$, the contribution
+of the block to the coefficient of $(\dd X)^{m-h}(\dd w)^h$ is
+\[
+       2^{h-m}s^{d+2h-m}w^{n-h}\,[Z^h]P_{d,n}(1+Z).
+\]
+For fixed $h$ the exponents distinguish the blocks. Simultaneous sign
+invariance makes $d-m$ even for a nonzero block. Regularity on this
+chart forces the displayed coefficient to vanish when $d+2h<m$.
+
+Take $d=a+b,\ n=b+B$ with $c_{B,a,b}\ne0$.
+The polynomial $P_{d,n}$ has degree $B$. It is divisible by
+$z^{\max(0,B-a)}$ since $n-i\le d$ for every term. It is also divisible
+by $(z-1)^{\max(0,\lceil(m-d)/2\rceil)}$ by the preceding calculation.
+The factors are coprime, so their exponents sum to at most $B$.
+This proves \eqref{eq:weight}.
+
+\lead{Divisor degrees on the two factors}
+For each of the $40$ ramification points $P$ of the first factor,
+write $a_P$ for the multiplicity of the vertical fibre over $P$ in
+$\operatorname{div}(f_B)$. Its first nonzero transverse coefficient
+is a nonzero section of $K_{D_\beta}^B$, up to a constant one-dimensional
+factor. Indeed, divide locally by $s^{a_P}$ and restrict to the fibre.
+At every one of the eight points $Q$ over the corresponding label on
+the second factor its order $b_{PQ}$ satisfies $3a_P+b_{PQ}\ge m$.
+Consequently
+\[
+        8m\le24a_P+\sum_Q b_{PQ}\le24a_P+8B.
+\]
+Intersecting with a general horizontal fibre also gives
+$\sum_P a_P\le8(m-B)$. Thus $40(m-B)\le24(m-B)$, so $B=m$.
+In this case $f_B$ is pulled back from $D_\beta$, as regular functions
+on $D_\alpha$ are constant. All $a_P=0$. The form on $D_\beta$ must
+vanish to order at least $m$ at all $40$ ramification points. Its
+degree is only $8m$, a contradiction.
+\end{proof}
+
+\lead{An independent intersection check for the square}
+One can instead use the circumcircle graph
+$2uv=(1-i)u+(1+i)v$. Let $F$ denote its full pullback to the product.
+We may choose a simultaneous eigensection for the deck transformations:
+the action of $G_4\times G_4$ descends through the diagonal quotient
+and lifts to the resolution by blowing up the nodes. The coefficient
+$f_B$ is then an eigensection too. The divisor $F$ is generically
+reduced and its components form a single orbit, by transitivity on
+the geometric generic fibre. Remove $kF$ from $\operatorname{div}(f_B)$
+so that the residual divisor $R$ contains no component of $F$.
+
+The graph passes through the four finite equal-label pairs. Above them
+are $4\cdot8^2=256$ points where $F$ has local equation
+$A s^2+B' t^2+C s^2t^2=0$ with $AB'\ne0$. Its initial term in
+weights $(3,1)$ is $B't^2$. Weighted order adds under multiplication
+of power series, so \eqref{eq:weight} gives ordinary multiplicity
+$\mu\ge(m-2k)/3$ for $R$ at each point. Intersecting with $F$, of
+bidegree $(16,16)$, gives
+\[
+       128m-512k=R\cdot F\ \ge\ \sum 2\mu\
+                      \ge\ \frac{512}{3}(m-2k).
+\]
+This is impossible for $m>0$. The removal of common components is
+essential in this argument.
+
+\subsection{The additional geometric input}
+We use [V, Proposition 14.2] with empty boundary. For a smooth
+projective integral variety of general type in characteristic zero
+embedded by $H$, it supplies $d_0\ge1$ and $\beta>0$. For a normalized
+integral curve $C$ whose image is contained in no hypersurface of degree
+at most $d_0$ cutting the variety properly, its conclusion gives
+\[
+                        2g(C)-2\ge\beta\deg_C H .
+\]
+In this use only the geometric proposition on Witt jets is needed.
+It is independent of the curve-height input [C]. We use a very ample
+bundle on the resolution, since its canonical bundle contracts curves.
+For $g\le1$ the displayed inequality is impossible. On a surface a
+proper cutting hypersurface of degree at most $d_0$ bounds the degree of
+each curve component by $d_0H^2$.
+
+\begin{lemma}\label{lem:rigid}
+For fixed degree bound, a smooth projective surface of general type in
+characteristic zero has finitely many curves of geometric genus at most one.
+\end{lemma}
+\begin{proof}
+Use Chow varieties of bounded degree. The integral locus can be
+stratified into finitely many locally closed sets on which the geometric
+genus is constant. Indeed, on an integral parameter space normalize
+the generic curve, spread the finite birational map and shrink until
+the source is a smooth proper family of geometrically integral curves.
+Repeat on the complement. This uses reduced incidence families and
+characteristic zero.
+
+An infinite set would give a positive-dimensional stratum and hence
+a nonconstant one-parameter family of distinct such curves. Resolve
+a projective completion of its family of normalizations over a smooth
+base curve, obtaining a surface $Z$ with a generically finite dominant
+map to the original surface. The map is separable, so $K_Z$ is big by
+ramification. A general smooth fibre $F$ has $F^2=0$ and
+$K_Z F=2g(F)-2\le0$. A big divisor has positive intersection with a
+moving general fibre, by the ample plus effective decomposition of a
+multiple. This is a contradiction.
+\end{proof}
+Combining the lemma with the geometric input handles $r=4,5$ and completes
+Theorem 1. Alternatively [V, Theorem 14.1] gives a proper closed
+geometric exceptional locus directly. We do not attribute either
+conclusion for the square to the negative lower bound \eqref{eq:negative}.
+
+\subsection{Explicit twisted symmetric differentials}
+On each base line mark the $r+1$ labels, including infinity, with reduced
+divisor $D$. The natural quadratic differential with allowed simple
+poles is the identity section of
+$K_{\Pp^1}^{\otimes2}(D)\otimes\Oo(3-r)$ after fixing an isomorphism
+$K_{\Pp^1}^{\otimes2}(D)\simeq\Oo(r-3)$. In the finite chart on the
+first line its expression, in a trivialization, is
+\[
+          \frac{(\dd u)^2}{\prod_j(u-\alpha_j)} .
+\]
+The twist supplies the missing bookkeeping at infinity.
+Pull back this tensor on the smooth locus of the grid cover.
+Simple ramification cancels each possible pole away from the nodes.
+Along an exceptional curve it can have a pole, as one sees by putting
+$U=t$ in the node chart. This is the local extension issue appearing
+in [BTV, GFU].
+
+Let $C$ be the normalization of a curve on $\St_r$ with both projections
+nonconstant, of degrees $a,b$. At a point over a marked first coordinate
+of local degree $e$, the tensor on $C$ has order $2(e-1)-e=e-2$.
+At an unmarked value the order is $2(e-1)$. Separability makes the
+tensor nonzero. Its divisor has degree $4g-4-(r-3)a$.
+Thus the number of simple visits above first-coordinate marks is at
+least $(r-3)a+4-4g$. Each simple visit forces the second coordinate to
+have odd order at the \emph{same} label. Indeed the vectors recording
+the parities on the two lines must sum to zero in \eqref{eq:kummer}.
+The list of nonzero inertia labels has no repetitions.
+
+Let $J$ count points of $C$ over equal-label crossings, with at least
+one projection simple. Repeating on the second line proves
+\begin{equation}\label{eq:hits}
+       J\ \ge\ (r-3)\max(a,b)+4-4g .
+\end{equation}
+These are distinct points on the normalization. Several can map to
+the same node. In particular any further rational or genus-one curve
+meeting the open set described below must visit the exceptional locus.
+This argument needs no assertion of global regularity of the tensors
+on the resolution.

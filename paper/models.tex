@@ -1,0 +1,395 @@
+\section{The two projective models}
+\label{sec:models}
+
+Write $P_0,P_1,P_2,P_3=(0,0),(1,0),(0,1),(1,1)$ in that order.
+An affine lift records numbers $a,b,c,d$ whose squares are the four
+squared distances. Changing their signs does not change the problem.
+For any real lift the identities
+\[
+    2x=a^2-b^2+1,\qquad 2y=a^2-c^2+1
+\]
+give rational coordinates if the distances are rational. Conversely the
+absolute values of the signed distances of a rational lift solve the
+distance conditions. We consider the whole affine plane, as in [G, D19].
+For prior exclusions on edges and symmetry lines see also [J].
+The lattice and curve questions invite comparison with the cuboid
+surface [ST, FS]. Its equations and singularities differ from those
+of the present surface.
+
+\subsection{Equations and elimination}
+In $\Pp^6_{[X:Y:a:b:c:d:T]}$ let $X_\Sq$ be the intersection
+\begin{equation}\label{eq:raw}
+\begin{aligned}
+ a^2&=X^2+Y^2,          & b^2&=(X-T)^2+Y^2,\\
+ c^2&=X^2+(Y-T)^2,      & d^2&=(X-T)^2+(Y-T)^2.
+\end{aligned}
+\end{equation}
+Set $A=a^2-b^2+T^2$, $B=a^2-c^2+T^2$. Then $A=2TX$ and
+$B=2TY$. Forgetting $X,Y$ gives the model $Y_\Sq$ in
+$\Pp^4_{[a:b:c:d:T]}$ defined by
+\begin{equation}\label{eq:canonical}
+ G=a^2-b^2-c^2+d^2=0,\qquad F=A^2+B^2-4a^2T^2=0 .
+\end{equation}
+The inverse on $T\ne0$ uses $X=A/(2T)$ and $Y=B/(2T)$. On the first
+model the rotation $(X,Y)\mapsto(T-Y,X)$ sends the distance tuple to
+$(c,a,d,b)$, and the reflection exchanging $X,Y$ sends it to $(a,c,b,d)$.
+These operations satisfy the dihedral relations and permute the four
+independent sign changes. These generate the full group on the resolution, as we prove after
+computing the geometric genus.
+
+For distinct rational centres $P_j=(p_j,q_j)$ put
+\[
+ u=x+iy,\quad v=x-iy,\qquad
+ \alpha_j=p_j+iq_j,\quad \beta_j=p_j-iq_j,\quad i^2=-1 .
+\]
+Over $\kk$ the affine scheme is
+\begin{equation}\label{eq:kummer}
+ z_j^2=(u-\alpha_j)(v-\beta_j),\qquad 0\le j<r .
+\end{equation}
+Both lists of labels are injective. Valuation at $u=\alpha_j$
+detects the $j$th square class alone, so the extension has degree $2^r$.
+Monicity gives a free algebra over the coordinate ring of the plane,
+which embeds in the generic field. The identical argument on the affine
+cone over \eqref{eq:raw} proves that the four quadrics cut out the
+integral projective closure of the affine locus. In
+\eqref{eq:canonical} the squaring map to $[a^2:b^2:c^2:d^2:T^2]$
+is finite. The equations on these coordinates give a smooth quadric in
+a hyperplane, as shown below. No surface component can be supported at
+$T=0$. A complete intersection is unmixed, hence this generically reduced
+irreducible scheme is integral as well.
+
+\subsection{The affine Jacobian}
+A row relation for \eqref{eq:kummer} has coefficients $\lambda_j$ with
+\[
+ \lambda_j z_j=0,\qquad
+ \sum_j\lambda_j(v-\beta_j)=\sum_j\lambda_j(u-\alpha_j)=0 .
+\]
+Only rows with $u=\alpha_j$ or $v=\beta_j$ can contribute. There is at
+most one of each kind. When two different indices occur, their nonzero
+base entries are in different columns. Thus dependence holds exactly at
+$(\alpha_j,\beta_j)$. The other roots are units and give independent
+choices of sign. In completed local coordinates each point has equation
+$z^2=UV$, an $A_1$ singularity. The affine count is $r2^{r-1}$, or $32$
+for the square. This argument works at complex points with two vanishing
+roots as well as at the real centres.
+
+\subsection{Infinity on the four quadrics}
+At $T=0$ we have $a^2=b^2=c^2=d^2=X^2+Y^2$. For nonzero common value
+the four distance columns give full rank. For common value zero we
+obtain exactly
+\[
+ I_\pm=[1:\pm i:0:0:0:0:0].
+\]
+The $Y,T$ minor of the first two rows is nonzero and the full rank is
+two. In particular the tangent space has dimension four, precluding an
+ordinary double point. The boundary consists of eight conics
+$[X:Y:a:\pm a:\pm a:\pm a:0]$, $a^2=X^2+Y^2$.
+
+Put $X=1$ and $Y=e+\eta$ with $e=\pm i$. Eliminate $\eta,T$ using
+the first two equations. Both start in degree two in $a,b,c,d$.
+Blowing up the origin amounts in each chart to replacing the four roots
+by $s(a,b,c,d)$ with one entry in parentheses equal to one. Write
+$\eta=s^2 W$, $T=s^2 L$. For the vertex $(p,q)$ the divided equation is
+\[
+ z^2+2pL-2e(W-qL)-s^2\big((pL)^2+(W-qL)^2\big)=0 .
+\]
+At $s=0$, the first two rows give $2eW=a^2$, $2L=a^2-b^2$.
+The remaining two rows are equivalent to
+\begin{equation}\label{eq:exceptional}
+ G=0,\qquad e(a^2-b^2)-(a^2-c^2)=0 \quad\text{in }\Pp^3 .
+\end{equation}
+The ratios of the diagonal coefficients are $e-1,e,-1,0$.
+A dependent row pair would force support in a single coordinate, which
+is impossible on $G=0$. The intersection is smooth and connected by
+complete-intersection connectedness. Hence the divided equations are
+smooth along $s=0$ and transverse to it. In particular these charts
+are the strict transform.
+
+By adjunction the exceptional curve is elliptic of degree four. Its normal
+bundle is $\Oo(-1)$, so its square is $-4$. These are simple elliptic
+singularities of degree four, outside the ADE list. By the Jacobian test
+and Serre's criterion the original surface is normal. At each affine
+node the ordinary blow-up gives a smooth conic with normal bundle of
+degree $-2$, also seen from the two charts $(U,V,z)=(t,tw^2,tw)$ and
+its transpose. We have now resolved all singularities.
+
+\subsection{Infinity on the eliminated model}
+Set $T=0$, $U=a^2-b^2$, $V=a^2-c^2$. The row of $G$ is nonzero.
+Proportionality of the two Jacobian rows is equivalent to the existence
+of $\lambda$ satisfying
+\[
+ a(U+V-\lambda)=b(U-\lambda)=c(V-\lambda)=d\lambda=0 .
+\]
+Since $U^2+V^2=0$, a nonzero $U$ forces $V,U+V,U-V$ nonzero.
+If $d\ne0$ this forces $a=b=c=0$. If $d=0$ then $U=c^2$ and $V=b^2$,
+forcing $U=V$. Both cases contradict the equations. Thus $U=V=0$ and
+the singular points are $[1:\pm1:\pm1:\pm1:0]$. At each of them solve
+for $d$ and use $U,V,T$ with $a=1$. The second equation has quadratic
+part $U^2+V^2-4T^2$, which is nondegenerate. All eight points are nodes.
+
+\lead{Matching the two resolutions}
+Projection to the root coordinates and $T$ is resolved by the blow-ups
+at $I_\pm$. On the exceptional curves it is the embedding
+\eqref{eq:exceptional} in the hyperplane at infinity. The two images
+meet at the eight sign points. The strict transforms of the eight
+boundary conics are contracted, one to each of those nodes. Each
+conic meets each elliptic exceptional curve once, with multiplicity
+one since $a$ is a parameter at $I_\pm$ on the conic.
+If $H$ is the pullback of a hyperplane of $X_\Sq$ and $E_\pm$ are
+these elliptic curves, adjunction and the crepant node resolutions give
+\begin{equation}\label{eq:twoK}
+ K_{\St_\Sq}=H-E_+-E_-=\pi^*\Oo_{Y_\Sq}(1).
+\end{equation}
+Indeed $K_{X_\Sq}=\Oo(1)$ and $K_{\St_\Sq}E_\pm=4$ give the two
+discrepancies $-1$. The projected linear system has precisely these two
+simple base points. Each contracted conic has canonical degree $2-1-1=0$
+and square $-2$ by adjunction. This proves that the smooth model is the
+minimal resolution of both surfaces. In particular its canonical class
+is nef, with square $16-4-4=8$, and is big. A smooth rational curve of
+square $-1$ would have canonical degree $-1$, which is impossible.
+
+\section{The grid and the invariants}
+\label{sec:grid}
+Let $Q$ be the smooth quadric $NW=L^2+M^2$ in $\Pp^3$.
+The functions $x=L/W,\ y=M/W$ identify its affine chart with the plane.
+Over $\kk$ it is $\Pp^1_u\times\Pp^1_v$. Its hyperplane bundle has
+bidegree $(1,1)$. The $r+1$ tangent sections
+\[
+ N-2p_jL-2q_jM+(p_j^2+q_j^2)W,\qquad W
+\]
+cut out the pairs $u=\alpha_j$, $v=\beta_j$ and the pair at infinity.
+For noncollinear centres the linear forms span the four-dimensional dual
+space. Set them equal projectively to $z_j^2$ and $T^2$ respectively.
+The $r-3$ independent linear relations on their values give quadrics,
+and the equation of $Q$ gives one quartic in $\Pp^r$. For the square
+$N=a^2$, $L=A/2$, $M=B/2$, $W=T^2$, giving precisely
+\eqref{eq:canonical}. These formulas also identify the projection to
+$Q$ without making a choice of sign.
+
+\subsection{A normal cover for every tuple}
+Let $Y_r$ be the normalization of $Q$ in \eqref{eq:kummer} and let
+$\St_r$ be its minimal resolution. These definitions also work for
+collinear centres, where the signed-distance-only projection need not
+remember a point of the plane. Put $G_r=\F_2^r$ and label both families
+of lines by the same list of inertia vectors
+\[
+ v_0=e_0,\ldots,v_{r-1}=e_{r-1},\qquad v_\infty=\sum_j e_j .
+\]
+An odd pole in every radicand accounts for the last label. The only
+relation is the sum of all labels. At a single branch line the local
+cover extracts one square root. At a crossing of different labels
+the two square roots are independent, giving $2^{r-2}$ smooth points.
+Equal labels instead give $2^{r-1}$ points with local equation $z^2=UV$.
+Indeed the unramified units have square roots in the completed local
+base ring. The same description follows on the complete intersection
+by dividing by any nonvanishing root and using ratios of the tangent
+sections. Thus for noncollinear centres that intersection is normal and
+is $Y_r$. Its only singularities are
+\begin{equation}\label{eq:nodes}
+                  \ell=(r+1)2^{r-1}\quad\text{nodes}.
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}[x=0.60cm,y=0.60cm,font=\small]
+  \foreach \j/\lab in {0/0,1/1,2/2,3/3,4/\infty}{
+    \draw[muted!42] (\j,-.3)--(\j,4.3) (-.3,\j)--(4.3,\j);
+    \node[muted] at (\j,4.8) {$\lab$};
+    \node[muted] at (-.82,4-\j) {$\lab$};
+  }
+  \foreach \j in {0,...,4}{\foreach \k in {0,...,4}{
+    \ifnum\j=\k \fill[rust] (\j,4-\k) circle(3.3pt);
+      \else \fill[sea] (\j,4-\k) circle(1.9pt);\fi}}
+  \node[anchor=west,font=\small\sffamily\bfseries,text=ink] at (5.6,4.35)
+    {Five pairs of branch lines on the square};
+  \fill[rust] (5.95,3.15) circle(3.3pt);
+  \node[anchor=west] at (6.4,3.15) {Equal labels give eight nodes per crossing.};
+  \fill[sea] (5.95,2.0) circle(1.9pt);
+  \node[anchor=west] at (6.4,2.0) {Different labels give four smooth points.};
+  \node[anchor=west,text=muted] at (5.6,.62)
+    {$4\cdot8$ affine nodes and $1\cdot8$ at infinity.};
+\end{tikzpicture}
+\end{center}
+
+\lead{The product description}
+Let $D_\alpha$ be the normalization of the line in the field obtained by
+adjoining all $\sqrt{u-\alpha_j}$, and define $D_\beta$ similarly.
+Each is a connected $G_r$-cover, with genus
+$1+2^{r-2}(r-3)$ by Riemann--Hurwitz. The diagonal quotient
+\[
+                  (D_\alpha\times D_\beta)/G_r
+\]
+has precisely the function field \eqref{eq:kummer}, since the products
+of the corresponding roots are invariant and give the required degree.
+It is normal and finite over $Q$, hence is $Y_r$. The inertia groups on
+the two factors intersect nontrivially only at equal labels, where the
+local action is simultaneous negation. This realizes the product
+construction suggested in [CTZ, \S 7]. In particular the two factor
+curves for four centres both have genus five. This genus need not equal
+the genus of an ordinary Cartesian slice.
+
+\lead{Comparison with the fundamental group argument}
+The double cover description over a three-centre K3 model in
+[CTZ, \S 7] accounts for general type. The product described just after the proof of
+their Proposition 7.2 has precisely the two genus-five factors above.
+For clarity one can see simple connectedness directly for all the
+resolved grids. Work over $\C$ and identify the two orbifold groups by
+the ordering of the labels. Both have presentation
+\[
+ \Pi=\langle x_0,\ldots,x_r\mid x_i^2=1,\ x_0\cdots x_r=1\rangle ,
+ \qquad \Pi^{\rm ab}=G_r .
+\]
+Indeed the quotient line has $r+1$ marked points of order two,
+and the cover sends the loops to the prescribed inertia vectors.
+By uniformization the product of the two universal discs maps onto
+$Y_r$ with group
+$H=\{(a,b)\in\Pi^2:\bar a=\bar b\in G_r\}$.
+The action is free outside a locally finite set of points. Removing
+these points leaves the product simply connected by real codimension
+four. Thus $H$ is the fundamental group of the smooth locus.
+
+Passing to the resolution kills the local stabilizers by van Kampen:
+a punctured node has link $\mathbb{RP}^3$ and its replacement retracts
+to $\Pp^1$. In particular the killed subgroup contains
+$(g x_i g^{-1},x_i)$ for every $g,i$, since both entries fix points
+above the same label. For fixed $g$ these pairs generate
+$(g x g^{-1},x)$ for all $x$. Taking $g=1$ kills the diagonal, so
+all $([g,x],1)$ are killed as well. If $(a,b)\in H$ then $ab^{-1}$
+is in the commutator subgroup. Hence $(a,b)=(ab^{-1},1)(b,b)$ is
+killed, proving the assertion.
+
+\subsection{Two independent calculations}
+Let $f:\St_r\to Q$ be the resolved map. The ramification formula in
+codimension one and crepancy give
+\[
+  2K_{\St_r}\sim f^*\Oo_Q(r-3,r-3),\qquad
+  K_{\St_r}^2=2^{r-1}(r-3)^2 .
+\]
+Here and below a bundle in a divisor identity denotes its class.
+The class is nef and big for $r\ge4$, hence the surface is minimal of
+general type. Let $s=r+1$ and $n=2^{r-2}$. Stratifying the base into
+the complement of the grid, open branch lines, unequal crossings and
+equal crossings gives, using the Euler characteristic with compact support,
+\begin{align}
+ c_2&=4n(2-s)^2+2s(2-s)\cdot2n+s(s-1)n+s\cdot2n\cdot2 \notag\\
+    &=n(r^2-3r+12). \label{eq:euler}
+\end{align}
+The last factor two is the Euler characteristic of the exceptional
+projective line. Pullback of a regular one-form from the resolution
+to the product is injective, with extension across the finitely many
+missing points by regularity in codimension one on the smooth product.
+An invariant one-form on either factor descends to a regular one-form
+on its quotient line. Locally, invariance under $w\mapsto-w$ makes the
+coefficient of $\dd w$ odd, proving regular descent. Thus $q=0$.
+Noether's formula and duality yield
+\begin{equation}\label{eq:chi}
+       \chi(\Oo_{\St_r})=\frac{n}{4}(r^2-5r+10),\qquad
+       p_g=\chi(\Oo_{\St_r})-1 .
+\end{equation}
+
+\subsection{All automorphisms of the resolved square}
+\label{sec:aut}
+\begin{prop}\label{prop:aut}
+The geometric automorphism group of $\St_\Sq$ is
+$(\Z/2)^4\rtimes D_4$ of order $128$, where $D_4$ has order eight
+and permutes the four coordinates as the symmetries of the square.
+Every element is defined over $\Q$.
+\end{prop}
+\begin{proof}
+By \eqref{eq:twoK} and $p_g=5$ the complete canonical map is the
+morphism onto $Y_\Sq$ in $\Pp^4$. Its five sections are independent
+since the ideal of this complete intersection has no linear form.
+Thus every automorphism acts projectively on the canonical model and
+the action is faithful by birationality.
+
+The unique quadric through that model is $G=0$, so its vertex
+$[0:0:0:0:1]$ is fixed. After projective rescaling, the action is
+$z\mapsto Mz,\ T\mapsto T+L(z)$ for $z=(a,b,c,d)$, with $M$
+invertible and $L$ linear. Modulo $G$, the equation $2F=0$
+has the symmetric expression
+\[
+  4T^4-2(a^2+b^2+c^2+d^2)T^2+(a^2-d^2)^2+(b^2-c^2)^2=0 .
+\]
+Its transform is a scalar multiple modulo $G$, by the homogeneous
+ideal. The coefficient of $T^4$ makes the scalar one. The coefficient
+of $T^3$ gives $16L=0$, because a nonzero linear polynomial cannot be
+a multiple of $G$. The coefficient of $T^2$ shows that $M$ preserves
+the sum of squares on $G=0$.
+
+In particular $M$ sends the eight projective nodes at infinity to
+themselves as a set. Every vector of four signs thus goes to a multiple
+of a sign vector, and the sum of squares forces that multiple to be
+$\pm1$. If $m$ is a row of $M$, the square of its dot product with
+any sign vector is one. At the all-positive vector compare the values
+with those after flipping coordinates $j,k$ separately and together.
+The mixed difference gives $8m_jm_k=0$ for $j\ne k$.
+Hence each row has a single nonzero entry, equal to $\pm1$.
+Preserving $G$ up to scale forces the permutation to preserve or
+interchange the two opposite pairs $\{a,d\},\{b,c\}$. These eight
+permutations are exactly $D_4$. Conversely these permutations and all
+independent sign changes preserve the equations and lift through
+the node blow-ups. They act faithfully, since a projective linear
+map fixing every point of an integral spanning variety is scalar
+by its eigenspace decomposition. All of them are rational.
+\end{proof}
+
+\lead{A canonical form and the original projective degree}
+Let $V_\infty,W_\infty$ be the strict transforms of the two reduced
+rulings at infinity upstairs, and $E_\infty$ the sum of the node
+fibres over their crossing. Set $A=V_\infty+W_\infty+E_\infty$.
+The hyperplane $W=0$ of $Q$ pulls back to $2A$. The rational form
+\[
+              \omega=\frac{\dd x\wedge\dd y}{\prod_{j=0}^{r-1} z_j}
+\]
+has divisor $(r-3)A$. At finite marks the ramification cancels the
+vanishing denominator. At a finite node the determinant of the chart
+$(t,tw^2)$ is $2tw$, cancelling the factor $tw$ of its root.
+At a general point of either infinite ruling the numerator has order
+$-3$ and each root has order $-1$. At the infinite crossing put
+$1/u=t$, $1/v=tw^2$. The numerator is a constant times
+$t^{-3}w^{-3}\dd t\wedge\dd w$ and each root is a unit times
+$(tw)^{-1}$. These local checks also prove the formula in the
+collinear case.
+
+The functions $1,z_j$ generate $\Oo(A)$. Along an infinite ruling
+one can choose a label away from any transverse finite mark, and
+over the infinite crossing all the rescaled roots are units.
+Moreover $1,x,y,z_j$ are sections of $\Oo(2A)$. Hence for any
+integral affine curve the degree of its closure in the original
+projective coordinates $[1:x:y:z_0:\cdots:z_{r-1}]$ is at most
+$H C$ on the resolution, with $H=f^*\Oo_Q(1,1)$. This comparison
+uses the normalization to subtract any base divisor. It also shows
+that all $\omega^2$, $x\omega^2$, $y\omega^2$ and $z_j\omega^2$
+are regular bicanonical forms, since $r\ge4$.
+
+For an independent check, in the noncollinear case perturb the defining
+complete intersection to a smooth one. An ordinary surface node has
+Milnor fibre of Euler characteristic two, equal to that of the resolved
+fibre. The canonical square is unchanged by crepancy and adjunction.
+The smooth total Chern class through degree two is
+\[
+ \frac{(1+H)^{r+1}}{(1+2H)^{r-3}(1+4H)}
+   =1+(3-r)H+\tfrac12(r^2-3r+12)H^2,\qquad \int H^2=2^{r-1}.
+\]
+For $r=4$ this gives $1-H+8H^2$. By comparison the smooth four-quadric
+intersection has class $1-H+5H^2$ and degree $16$. Its $(K^2,c_2)=(16,80)$
+would ignore both elliptic singularities. In fact the latter have local
+geometric genus one each, since on successive thickenings the positive
+powers of the conormal bundle have vanishing $H^1$. The holomorphic
+Euler characteristic therefore drops from $8$ to $6$, in agreement
+with \eqref{eq:chi}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$r$&$\ell$&$K^2$&$c_2$&$\chi$&$p_g$&$K^2-c_2$&$9(K^2-c_2)+8\ell$\\
+\midrule
+4&40&8&64&6&5&$-56$&$-184$\\
+5&96&64&176&20&19&$-112$&$-240$\\
+6&224&288&480&64&63&$-192$&64\\
+7&512&1024&1280&192&191&$-256$&1792\\
+8&1152&3200&3328&544&543&$-128$&8064\\
+9&2560&9216&8448&1472&1471&768&27392\\
+\bottomrule
+\end{tabular}
+\end{center}

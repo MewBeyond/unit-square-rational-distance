@@ -1,0 +1,530 @@
+\section{A uniform bound for the sum of degrees}
+\label{sec:jet}
+It is possible to make the geometric argument quantitative. Two features
+of a grid are useful. Its cotangent bundle admits an explicit flag after
+one more blow-up at each node fibre. Also, one can reduce a whole finite
+collection of curves together. A single section and two generic
+fibres then bound the sum of their degrees. We give the details because a bound on
+one component would give a weaker conclusion.
+
+The argument applies over any algebraically closed field of
+characteristic zero whenever both label lists are injective.
+This includes geometric generic tuples over the open
+$(p_i-p_j)^2+(q_i-q_j)^2\ne0$ for all $i\ne j$.
+Let $F_u,F_v$ be the two fibre classes and put $H=F_u+F_v$.
+This divisor is nef and big. Its curves of degree zero are exactly the
+node fibres. Define integers by
+\begin{equation}\label{eq:jetnumbers}
+   M=10^4,\qquad L_*=2\,500\,000,\qquad d_*=10^{597} .
+\end{equation}
+
+\begin{prop}\label{prop:total}
+Use the geometric Witt-jet lemmas of [V, Sections 12, 14] and
+[C, Section 2.3 and Lemma 3.4]. For every tuple as in Theorem 1 the
+integral curves $C$ on the resolution satisfying
+\[
+ H C>0,\qquad L_*(2g(C)-2)<H C
+\]
+form a finite set with
+\begin{equation}\label{eq:sumdegree}
+                  \sum_C H C\ \le\ 2^{r+1}d_* .
+\end{equation}
+In particular all low-genus curves together have canonical degree
+at most $(r-3)2^r d_*$. For the square this is $16d_*$.
+\end{prop}
+
+\subsection{The four-centre flag}
+First let $r=4$ with arbitrary distinct centres. Write $S=\St_4$ and
+$E$ for the sum of the forty node fibres. We have $H\equiv2K_S$,
+$H^2=32$, and $E^2=-80$. At a mark $j$ write $V_j$ for the reduced
+proper transform of the vertical branch line upstairs. Its double is
+linearly equivalent to $F_u$ less the sum of the node fibres at $j$.
+The saturated first projection differential in $\Omega^1_S$ gives a line
+\[
+    L=-2F_u+\sum_j V_j,\qquad 2L\sim F_u-E .
+\]
+In fact, in the chart $U=t w^2,\ V=t$ the differential of $U$
+has the factor $w$, followed by $w\,\dd t+2t\,\dd w$. The residual
+pair of coefficients has ideal $(w,t)$. In the other chart $U=t$
+there is no zero. At unequal crossings one divides $\dd(s^2)$ by
+$s$ to get a unit multiple of $\dd s$. This accounts for all zeros.
+
+Blow up the forty residual points, writing $\rho:S'\to S$ and $B$
+for the sum of the new exceptional curves. The residual pair now
+generates $\Oo(-B)$, giving a subbundle $L_1=\rho^*L+B$ of
+$\rho^*\Omega^1_S$. Write $K_0=\rho^* K_S$. The quotient is
+$L_2=K_0-L_1$. Thus, with $\Delta=L_1-L_2$,
+\[
+ L_i^2=-60,\quad L_1 L_2=64,\quad K_0 L_i=4,\quad
+ \Delta^2=-248,\quad K_0\Delta=0,\quad B\Delta=-80 .
+\]
+For example $L^2=-20$ follows by intersecting $F_u-E$ with itself,
+and $K_S L=4$ by $K_S F_u=8$. These formulas hold on good geometric
+reductions, with $K_{S'}=K_0+B$ and $\chi(\Oo_{S'})=6$.
+
+\lead{Symbols on a good reduction}
+Work in characteristic $p$ sufficiently large, with a lift to Witt
+vectors of length $83$. Use the bundle $J_t$ of polynomials in positive
+Witt slots of energy at most $t$ from [V, Lemma 12.4], with
+\[
+       m=82,\qquad \lambda=10^{10}p^m,\qquad t=M\lambda .
+\]
+It is important here that slot $j$ has energy $jp^j$, and weight $p^j$.
+The filtration of $\rho^*(J_t\otimes\Oo_S(-\lambda H))$ refined
+using our flag has one line for each vector of nonnegative exponents
+$e=(e_{ij})$, $1\le i\le2$, $1\le j\le m$, of energy at most $t$.
+Indeed its level-$j$ symbols are symmetric powers of the $j$-fold
+Frobenius pullback of $\Omega^1_S$, as in [V, (14.3)]. With
+$w_i=\sum_j p^j e_{ij}$, $x=w_1+w_2$, $y=w_1-w_2$, the line is
+\[
+ Q_e=w_1L_1+w_2L_2-\lambda\rho^*H
+   \equiv \big((x-4\lambda)K_0+y\Delta\big)/2 .
+\]
+Riemann--Roch and duality give
+\begin{align}
+ \chi(Q_e)&=6+(x-4\lambda)^2-31y^2-2(x-4\lambda)+20y,\label{eq:qerr}\\
+ h^2(Q_e)&\le(\lambda+1)(16+32\lambda+1)\le98\lambda^2 .\label{eq:h2}
+\end{align}
+For the second line restrict $K_{S'}-Q_e$ successively to a smooth
+integral member of $|\rho^* H|$. One may pull back a general graph
+of a projectivity avoiding all crossings. Its branch vectors include
+all the labels, so the pullback is connected and smooth, also avoiding
+the blow-up centres. The starting degree is $16+32\lambda-8x$.
+Each subtraction lowers it by $32$, so after $\lambda+1$ subtractions
+nefness rules out sections. On the curve use $h^0\le\max(0,\deg+1)$.
+
+\subsection{An integer simplex calculation}
+We prove that the sum of $\chi-h^2$ over the flag lines is positive.
+Here is a finite calculation, including the rounding at the highest
+Witt levels. Put $q_{ij}=jp^j$ and
+\[
+ s=\sum_{ij}q_{ij}\le6806 p^{82},\qquad
+ T=t+s,\qquad s/T\le10^{-10},\qquad k=2m+1=165 .
+\]
+Choose a weak composition $a$ of $T$ into $k$ parts uniformly at random.
+It has coordinates $a_{ij}$ and one slack coordinate $a_0$. Write
+\[
+  X=\sum_{ij} a_{ij}/j,\qquad
+  Y=\sum_j(a_{1j}-a_{2j})/j,\qquad P(X,Y)=X^2-31Y^2 .
+\]
+
+For distinct indices $i,j$ among all $k$ parts, moving one unit
+from $i$ to $j$ gives, for every function $f$ with $f(0)=0$,
+\[
+   \mathbb E f(a_i)
+      =\mathbb E\big[(f(a_i+1)-f(a_i))a_j\big].
+\]
+Indeed the sum of $f(a_i)(a_j+1)$ equals the sum of $f(a_i+1)a_j$,
+including the zero end terms. Take $f(u)=u$ and $u(u-1)$, and sum
+over the other coordinate using $\sum a_i=T$. This gives
+\[
+  \mathbb E(a_i a_j)=
+   \frac{T(T-1)+\mathbf 1_{i=j}\,T(T+k)}{k(k+1)}
+\]
+now allowing $i=j$. Taking $f(u)=\min(u,s)$ gives
+$\mathbb E[\mathbf 1_{a_0<s}a_j]\le s$ for each $j$, also true for
+$j=0$. Consequently $\Pr(a_0<s)\le ks/T$.
+
+
+Put $U=\sum_{j=1}^{82}1/j$, $V=\sum_{j=1}^{82}1/j^2$.
+The sums of the integer parts of $10^6/j$ and of
+$\lfloor10^6/j^2\rfloor+1$ are $4989990$ and $1632861$ respectively,
+so $4.989<U<5$ and $V<1.633$. Applying the moment formula to the two
+coefficient vectors gives
+\begin{align*}
+ k(k+1)\mathbb E P(X,Y)
+ &= T(T-1)(4U^2-60V)-60V(k+1)T,\\
+ \mathbb E P(X,Y)&\ge56\cdot10^{-6}T^2,\qquad
+   \mathbb E X=2UT/k\le0.061T .
+\end{align*}
+Indeed $(4U^2-60V)/(165\cdot166)>57\cdot10^{-6}$ and $T\ge10^{14}$.
+
+Round each coordinate down by putting $e_{ij}=\lfloor a_{ij}/q_{ij}\rfloor$.
+Keep it when the energy of $e$ is at most $t$. Each admissible $e$
+occurs equally often, namely $\prod q_{ij}$ times. Every choice of
+remainders fits under $T$, and then the slack coordinate is forced.
+A discarded vector has $a_0<s$. For a kept vector the four quantities
+$X,Y,x,y$ have absolute value at most $T$, and
+$|X-x|,|Y-y|\le s$. Thus
+\[
+ |P(X,Y)-P(x,y)|\le64sT,\qquad
+ 64sT+8\lambda s+22T+98\lambda^2\le 2\cdot10^{-6}T^2.
+\]
+By \eqref{eq:qerr}--\eqref{eq:h2}, $\chi(Q_e)-h^2(Q_e)$ is at least
+$P(X,Y)-8\lambda X-2\cdot10^{-6}T^2$ on the kept vectors. If we assign value zero to
+discarded vectors the extra loss in the mean is at most
+$T^2\Pr(a_0<s)<10^{-6}T^2$. The term $8\lambda\mathbb E X$
+costs at most $48.8\cdot10^{-6}T^2$. The resulting mean is positive.
+
+The Euler characteristic is additive and $h^2$ is subadditive along
+the filtration. Hence we have a nonzero section upstairs. Using
+$\rho_*\Oo_{S'}=\Oo_S$ and the projection formula yields
+\begin{equation}\label{eq:wsection}
+                0\ne\sigma\in H^0(S_p,J_t\otimes\Oo_{S_p}(-\lambda H)).
+\end{equation}
+This step uses neither regular symmetric forms in characteristic zero
+nor a limiting choice of the integers in \eqref{eq:jetnumbers}.
+
+
+\subsection{Differentiating in the two rulings}
+We use the grid map $h:S\to Q$ itself. The divisor $R$ of
+$\det\dd h$ satisfies
+\[
+      R\sim K_S+2H,\qquad 2R\sim 5H .
+\]
+Indeed the pullback of the ten marked rulings is exactly $2R$. At an
+unequal crossing the map is given by two independent squarings. At an
+equal crossing the local chart $(tw^2,t)$ has determinant $-2tw$,
+including one zero on the contracted curve. The other chart interchanges
+the coordinates. Away from the marked rulings $h$ is finite étale.
+
+Let $x_0$ be the product of the two denominators of the affine
+coordinates $u,v$, so it is a section of $\Oo_Q(1,1)$.
+Translate in $u,v$ by two Witt vectors of increments and lift formally
+on the étale chart. Let $\mathcal D^\alpha\sigma$ denote the coefficient
+of the monomial in the increments with multi-index $\alpha$, returning
+the value to the original line. The level-$j$ pair of exponents has
+total degree $|\alpha_j|$. Put
+\[
+  w(\alpha)=\sum_{j=0}^{82} p^j|\alpha_j|,\qquad
+  b(\alpha)=\sum_{j=0}^{82}(83-j)p^j|\alpha_j|\le83 w(\alpha).
+\]
+The two pole estimates we need are
+\begin{align}
+ \mathcal D^\alpha\sigma
+   &\in H^0(S_p,J_t\otimes\Oo(-\lambda H+b(\alpha)R)),\label{eq:pole1}\\
+ x_0^\lambda\mathcal D^\alpha\sigma
+   &\text{ has coefficients with poles at most }(2t+b(\alpha))R
+       \label{eq:pole2}
+\end{align}
+in positive projected slots. Its energy in these slots is at most $t$.
+
+Here are the modifications of [V, Lemma 14.3] that justify these
+statements for the product target and the contracted divisors.
+Take empty log boundary. On each factor the matrix
+$(a_0,a_1)\mapsto(a_0,a_1+\delta a_0)$
+acts on homogeneous Witt coordinates. The two matrices preserve
+$x_0$ at level zero and identify the twisting lines. In any regular
+target chart they give integral displacement series with zero constant
+term in the increments. The energy assertion follows from Witt addition.
+At a prime divisor of the source, use adapted étale coordinates and
+the lifted Jacobian with determinant $d$ at an integral jet whose
+generic base is off $R$. In the fraction field $d$ is a Witt unit.
+The inverse series in the two displacements has degree-$\nu$ part
+with denominator dividing $d^{2\nu-1}$. In the recursion a product of
+$k\ge2$ previously inverted parts of total degree $\nu$ costs at most
+$2\nu-k$ powers before the final inverse matrix. Thus this computation
+also applies above a contracted curve.
+
+More explicitly, put $a=d_0$ for the base of $d$. Scaling the input
+slot $j$ by $a^{(83-j)p^j}$ supplies the Teichmüller factor
+$[a]^{83\nu-l}$ for $\nu$ pure inputs with slot sum $l$. Their product
+vanishes if $l>82$. Otherwise it is killed by $([a]-d)^{83-l}$,
+so $83\nu-l\ge 2\nu-1+82-l$ suffices to clear the denominator.
+Applying this calculation to the universal integral jet at the prime,
+as in [V, (14.5)], proves \eqref{eq:pole1}. For \eqref{eq:pole2} first
+clear the $b(\alpha)R$ pole locally in an adapted frame. Hold the base
+fixed and prescribe independent positive slots on both lines. Formula
+(14.6) of [V] applies separately on each factor. For a pair of base
+coordinates $(a_0,a_1)$ use
+\[
+   \big([a_0], [a_0](a_1/a_0,\xi_1,\ldots,\xi_{82})\big).
+\]
+Even at a pole of the affine coordinate these entries are integral,
+with one unit, since slot $j>0$ in the second entry is
+$a_0^{p^j}\xi_j$. The target displacement starts at level one.
+Through level $j$ only inverse terms with $\nu\le j$ occur, and
+$[a]^{2\nu-1+j-\nu}$ clears each by the same nilpotence calculation.
+Thus a source slot has pole at most $(2j-1)p^j R$. Sum over factors
+of a monomial and undo the initial clearing. Both asserted bounds
+extend from prime divisors by normality.
+
+Write $W=6t/12\,500\,000$. For all $w(\alpha)\le W$ we have
+\begin{equation}\label{eq:jetcost}
+ \lambda-\tfrac52 b(\alpha)\ \ge\ t/L_*,
+ \qquad 40(2t+b(\alpha))\le81t .
+\end{equation}
+
+\subsection{Simultaneous specialization and a generic fibre}
+Choose any finite set of distinct curves in Proposition~\ref{prop:total}.
+Spread out their images, their smooth normalizations and their maps,
+and the preceding surface data over a common integral finitely generated
+base. Shrink to preserve the genera, degrees, smoothness of the sources,
+geometric integrality and distinctness of the images and the
+birationality of each normalization map onto its image. For the latter
+one can spread inverse isomorphisms on dense opens. The base can be
+taken smooth over an open of $\operatorname{Spec}\Z$, as in [V,
+Section 14.5]. Thus we can use a common geometric fibre at an arbitrarily
+large prime, lifting all maps together to the length-$83$ Witt vectors.
+Take $p$ larger than the nonzero projection degrees in our finite list.
+
+On the jets of each smooth normalization in this reduction,
+every section \eqref{eq:pole1} of weight at most $W$ pulls back to
+zero. Indeed the first filtration step containing a nonzero pullback
+would give a nonzero symbol. The curve cotangent bundle has rank one.
+Writing $n_j$ for the level degrees and using $2R\sim5H$ gives
+\[
+       q(2g-2)\ \ge\ (\lambda-\tfrac52 b(\alpha))H C,
+       \qquad 0\le q=\sum_j p^j n_j\le\sum_j jp^j n_j\le t .
+\]
+This contradicts \eqref{eq:jetcost} and the strict inequality in
+Proposition~\ref{prop:total}, also when $g=0,1$.
+
+Set aside the reduced inverse images of the ten marked rulings. Their
+strict transforms have total $H$-degree $10\cdot8$. Count the two
+projection degrees of all remaining curves separately. Prescribe a
+general \emph{entire} Witt vector $U$ on the first factor, over the
+algebraic closure of the residue field. The fibre $Y$ over $U_0$ is a
+smooth connected curve of genus five. Its degree-sixteen map to the
+$v$-line has ramification index two over each of the five marks and
+is étale elsewhere. Also $\deg R|_Y=40$. Write $Y^\circ$ for the
+complement of these ramification points. With the first vector fixed,
+$x_0^\lambda\sigma$ becomes a regular function
+\[
+      F\ne0\quad\text{on}\quad Z=Y^\circ\times\mathbb A^{82},
+       \qquad (y,Z_1,\ldots,Z_{82})\longmapsto
+                   (v(y),Z_1,\ldots,Z_{82})\in W_{83}.
+\]
+Here the displayed map gives the étale coordinates on $Z$, the last
+$82$ being the free positive slots of the second vector. Nonvanishing
+as a function holds for general $U$ by dominance on the étale jet
+chart and nonvanishing of \eqref{eq:wsection}. For example project the
+nonvanishing open onto the first Witt vector, a dominant constructible
+image containing an open.
+
+Every nonconstant first projection in the list is separable. Its
+intersections with $Y$ occur at distinct smooth points, disjoint from
+one another and from the ramification, for general $U_0$. Constant
+projections are missed. Formal étaleness at each intersection on the
+normalization gives a unique jet there with first vector $U$.
+Consequently every counted intersection gives a different base point
+$y$ admitting a jet at which all invariant derivatives of $F$ of
+weight at most $W$ vanish. Indeed the derivatives for the second
+vector are precisely the restrictions of
+$x_0^\lambda\mathcal D^\alpha\sigma$ with all first-vector
+increments omitted.
+
+\subsection{Counting the base points of large index}
+For $1\le c\le83$ set
+\[
+   T_c=\frac t{12\,500\,000}\left(\frac56\right)^{83-c},
+   \qquad B_c=\sum_{a=1}^c T_a,\qquad B_0=0 .
+\]
+Thus $B_{83}<W$. Let $I_c$ on $Z$ be generated by all invariant
+derivatives of $F$ of weight at most $B_c$, so $I_0=(F)$. We use
+the formal translation through the étale coordinate $v$. In particular
+the increments $\Delta_j$ have weights $p^j$ including weight one
+at the base. They are added by the Witt law. In contrast, the energy
+in the positive \emph{arguments} of each generator is bounded by $t$,
+with slot costs $jp^j$.
+
+\lead{Verticality}
+Every irreducible component of $V(I_1)$ lies over one point of
+$Y^\circ$. To see this, norm $F$ along $v$, keeping the positive
+slots as indeterminates. The result is nonzero, of weight at most
+$16t$ in those slots. Its coefficient poles are bounded by
+$v_*(2tR|_Y)$ of degree $80t$. Indeed for the valuation given by the
+minimum over coefficients the norm has order the sum of the orders
+on the sheets, with residue degrees. Equivalently one can multiply
+the conjugate polynomials on a splitting field and use the valuation
+inequality on each coefficient. Clear the finite poles by a polynomial
+of that finite divisor degree. The remaining degree in $v$ is at most
+$80t$, including the original order allowed at infinity. This gives
+a scalar polynomial of weighted degree at most $96t$ on one Witt
+vector. At every projected point in question its index is greater
+than $T_1$. The local étale splitting makes one factor have this
+index and the other factors are regular. The clearing factor is a
+unit there. Now $t=10^{14}p^{82}$ and $T_1/p^{82}$ is a fixed
+positive number. By [C, Lemma 3.4] only finitely many base values of
+$v$ can occur for sufficiently large $p$. This proves verticality,
+since $v$ is finite. We use no numerical estimate from the recursion
+in that lemma.
+
+\lead{Selecting a common component}
+For a point $z$ of $V(I_{83})$, take the first $c\ge1$ for which
+the local codimension of $V(I_c)$ at $z$ is at most $c$. Such a
+$c$ exists by dimension. The codimension at the preceding step
+is at least $c$, since $F\ne0$. The supports are nested, so both
+codimensions are $c$. A component of maximal local dimension through
+$z$ at step $c$ is also a component at step $c-1$. Call it $D$.
+It lies over a single $y$ by verticality. Along $D$ every generator
+of $I_{c-1}$ has index greater than $T_c$. Indeed extracting a
+coefficient of weight $w$ can lower index by at most $w$, by
+associativity and homogeneity of Witt addition [C, Section 2.3].
+The same identity holds on our chart by uniqueness of the formal
+étale lift.
+
+\lead{Length in the normal directions}
+At the generic point of $D$, take the first independent coordinate
+differentials successively on $D$, in the order
+$v,Z_1,\ldots,Z_{82}$. Their indices form a set $K$ of size $83-c$.
+Its complement $J$ contains $0$. The projection to the $K$ coordinates
+is generically finite separable, by independence of the differentials
+over a perfect ground field. Put
+\[
+     P_J=\prod_{j\in J}p^j,\qquad
+     A_J=\prod_{j\in J\setminus\{0\}}j .
+\]
+The completed local ring of $Z$ at the generic point of $D$ may be
+written as $k(D)[[\Delta_j:j\in J]]$ by translating the generic point
+using only these increments. For detail, take the formal map from
+$D$ with the $J$ increments adjoined, defined by Witt addition and
+the étale lift. The linearization in the increments is lower triangular
+with diagonal one in the full ordered set of slots. A nonzero linear
+combination of the $J$ columns first has a nonzero entry in $J$.
+Every nonzero tangent vector of the generically smooth $D$ first
+has one in $K$, by the greedy choice. Thus the increments map
+isomorphically to the normal space. The homomorphism of completed
+local rings induces the identity on residue fields and an isomorphism
+on cotangent spaces. It is an isomorphism by regularity, or by passing
+to the associated graded polynomial rings.
+
+Write $\ell_D$ for the length of the quotient by $I_{c-1}$ at this
+generic point. Its generators have only monomials of weight greater
+than $T_c$ in this expansion. Since the weights are positive, the
+monomials of weight at most $T_c$ remain linearly independent.
+Consequently
+\begin{equation}\label{eq:lengthlower}
+   \ell_D\ \ge\ \#\{a\in\Z_{\ge0}^J:\ \textstyle\sum p^j a_j\le T_c\}
+           \ \ge\ \frac{T_c^c}{c!\,P_J}.
+\end{equation}
+For the second inequality write $n=\lfloor T_c\rfloor$.
+There are $\binom{n+c}{c}$ nonnegative vectors of ordinary sum at
+most $n$. Divide each coordinate by $p^j$ and keep the quotient.
+The fibres have size at most $P_J$ and
+$c!\binom{n+c}c\ge(n+1)^c$.
+
+\lead{An intersection bound with multiplicities}
+Group the selected components by $c,J$. Pass to the generic fibre
+of the projection to $K$ and extend to an algebraic closure. Each
+selected $D$ gives at least one isolated point of $I_{c-1}$ there
+with the same local length. Indeed localization at the generic base
+retains the generic local ring of this component, and the finite
+residue field extension is separable. After scalar extension each
+residue factor contributes the full length. Distinct components give
+disjoint points.
+
+Substitute $Z_j=L_j^{jp^j}$ for $j\in J\setminus\{0\}$.
+This finite free substitution has rank $P_J A_J$ and multiplies
+total isolated lengths by this number, including the inseparable
+multiplicity. All generators now have degree at most $t$ in the
+$L_j$. With $b_0=\lfloor83W\rfloor$, \eqref{eq:pole2} homogenizes
+them to sections of the same line bundle on $Y\times\Pp^{c-1}$,
+\[
+  \Oo_Y((2t+b_0)R|_Y)\boxtimes\Oo_{\Pp^{c-1}}(t).
+\]
+The degree on $Y$ is $40(2t+b_0)\le81t$. Hence
+\begin{equation}\label{eq:lengthupper}
+      P_J A_J\sum_D \ell_D\le c\cdot81t\cdot t^{c-1}.
+\end{equation}
+
+Here the top intersection bounds isolated lengths even in the
+presence of excess components. Choose $c$ general linear combinations
+of the generators, intersecting successively and dropping any
+positive-dimensional components contained in the base locus. Such
+components cannot contain an isolated base point. The remaining
+components are cut properly at the next step. The lost contributions
+to the degree are nonnegative by nefness. At each isolated base point
+the $c$ equations form a system of parameters in a regular local
+ring. Their intersection multiplicity equals the colength and
+dominates the colength of the full ideal. This proves
+\eqref{eq:lengthupper}, including the case $c=1$.
+
+\lead{Summation}
+Since $A_J\ge(c-1)!$, combining \eqref{eq:lengthlower} and
+\eqref{eq:lengthupper} bounds the number of components in the group by
+$81c^2(t/T_c)^c$. Each contributes just one base point.
+There are $\binom{82}{c-1}$ possible $J$. Thus the number of distinct
+points on the prescribed fibre is at most
+\[
+  S_0=\sum_{c=1}^{83}\binom{82}{c-1}
+   \left\lfloor
+      \frac{81c^2(12\,500\,000\cdot6^{83-c})^c}
+           {(5^{83-c})^c}
+   \right\rfloor .
+\]
+Direct integer summation gives
+$14\cdot10^{597}<S_0<15\cdot10^{597}$. Interchanging the factors and
+adding back the marked rulings gives
+\[
+           \sum_C H C\le 2 S_0+80\le32d_* .
+\]
+The bound holds for every finite collection chosen initially.
+Positive integral degrees imply finiteness.
+
+\lead{Passing from four to more centres}
+For $r>4$ forget all but four signed distances on the normal covers.
+This is a finite map of degree $2^{r-4}$ over $Q$. Work on the normal
+covers for this step, using the strict transforms to read $H$ and
+geometric genus. A curve of positive $H$-degree maps onto a curve of
+positive $H$-degree. If the map of their normalizations has degree $b$,
+the former $H$-degree is $b$ times the latter, and Riemann--Hurwitz
+gives $2g-2\ge b(2g'-2)$. Thus strict violation passes to the image.
+The sum of the residue degrees over one image curve is at most
+$2^{r-4}$ by the valuation degree formula. This proves
+\eqref{eq:sumdegree}. The canonical assertion follows from
+$2K\equiv(r-3)H$, including the curves contracted to nodes.
+\hfill$\square$
+
+\begin{cor}\label{cor:gridbound}
+For any number $r\ge4$ of centres, let $\Gamma$ run through the distinct
+curve images on $Q$ of curves of genus at most one on $\St_r$.
+Then
+\[
+           \sum_\Gamma \deg_{(1,1)}\Gamma \ \le\ 2d_*+5 .
+\]
+Every individual low-genus curve on $\St_r$ has $H$-degree at most
+$8(2d_*+5)$. Both bounds are independent of $r$ and of the centres.
+\end{cor}
+\begin{proof}
+Use any four-centre quotient as above. Every non-branch image has
+total inverse degree $16$ on that quotient. Its components all have
+genus at most one by transitivity of the sign group. Each marked
+ruling has total inverse degree eight, with degree one on $Q$,
+and there are just ten. Dividing $32d_*$ by sixteen and allowing
+for half the degree of each of these ten gives the first assertion.
+The degree of any individual component over its image is the order
+of an elementary abelian $2$-group acting faithfully on its
+normalization. In genus zero the branch count is at most four, giving
+rank at most three. In genus one the translations have rank at most
+two and the quotient by translations embeds in the automorphisms
+fixing the origin, of $2$-rank at most one.
+Thus in either case the degree is at most eight.
+\end{proof}
+
+
+\lead{Size and use of the bound}
+The exponent in \eqref{eq:jetnumbers} gives a finite search space
+far too large for direct enumeration. In principle one can find
+the complete low-genus locus by stratifying bounded-degree Chow spaces
+on $Q$, taking inverse images on the finite cover and testing the
+genus of their components as in Lemma~\ref{lem:rigid}. For clarity,
+the component choices can be made on finite extensions of the generic
+parameter field and spread over finite covers of the strata. The
+images of the resulting constructible sets are constructible. There
+are only finitely many successful base curves. The node fibres are
+added separately. We do not identify this entire locus with the
+explicit list below.
+
+\begin{cor}\label{cor:universalslope}
+For every $r\ge4$ and every integral curve of geometric genus $g\ge2$
+on the resolution,
+\[
+                        H C \le 4d_*(2g-2).
+\]
+The constant is independent of both the tuple and its length.
+\end{cor}
+\begin{proof}
+We can suppose $H C>L_*(2g-2)$, since $4d_*>L_*$.
+Write $\Gamma$ for the image on $Q$ and $e$ for the covering degree.
+If $\Gamma$ is a marked ruling its degree is one. Otherwise all
+the components over it are sign translates and satisfy the same
+strict inequality. Their total $H$-degree is
+$2^r\deg_{(1,1)}\Gamma$. Thus $\deg_{(1,1)}\Gamma\le 2d_*$
+by \eqref{eq:sumdegree}. The map of normalized curves is a Galois
+cover with elementary abelian $2$-group, also on a marked ruling
+where one divides out the common inertia. If $h$ is the base genus and
+$b$ the number of branch points, then $4(g-1)=e(4h-4+b)$.
+The last factor is a positive integer, so $e\le4(g-1)$.
+Multiply by the degree of $\Gamma$.
+\end{proof}

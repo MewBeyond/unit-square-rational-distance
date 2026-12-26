@@ -1,0 +1,154 @@
+\section{An effective alternative with moving centres}
+\label{sec:moving}
+One can retain linear dependence on the heights of the centres even
+after omitting only the curves with infinitely many points over the
+field in question. This statement requires the higher-dimensional
+input [V, Theorem A].
+
+For an ordered tuple $\lambda$ of distinct rational centres write
+$X^{\rm aff}_\lambda$ for the surface in the original affine signed
+coordinates. Define
+\[
+ \mathcal I_{\lambda,K}=
+  \bigcup_{\substack{C\subset X^{\rm aff}_\lambda\text{ integral over }K\\
+                   \dim C=1,\ \# C(K)=\infty}} C .
+\]
+Every such curve is geometrically integral by density. Its normalization
+has genus at most one by [F]. Theorem 1 makes this a finite union, which
+can depend on $K$. Distinguish it from the union of \emph{all}
+geometric curves of genus at most one.
+
+\begin{prop}\label{prop:moving}
+In addition to the geometric inputs in Proposition~\ref{prop:total},
+assume [V, Theorem A] and the torsion bound [P]. For $r\ge4$ and
+$d_0\ge1$ there is a computable positive integer $C(r,d_0)$ such that
+for all the tuples above and $[K:\Q]\le d_0$,
+\begin{equation}\label{eq:moving}
+ \boxed{\quad h_{\rm aff}(P)\le
+ C(r,d_0)\left(1+\sum_j h_j\right)+(8d_*+2)\delta_K
+ \quad}
+\end{equation}
+for every $P\in X^{\rm aff}_\lambda(K)$ outside $\mathcal I_{\lambda,K}$.
+The multiplier of $\delta_K$ is independent of $r$ and $d_0$.
+\end{prop}
+\begin{proof}
+Use the universal incidence of centres and signed points over $\Q$,
+with the $r$ parameter planes embedded by Segre. Restrict the centres
+to the open of distinct labels of Section~\ref{sec:jet}.
+Work in the original projective point coordinates, retaining the
+affine chart. Write $h=h_{\rm aff}(P)$ and $t=\sum h_j$.
+
+Consider the recursion of Proposition~\ref{prop:effective} on this
+incidence. At each stage we bound only the points in the assertion.
+It is unnecessary to recognize that arithmetic subset algorithmically.
+For an integral closure $Z$ of a piece over its parameter image closure
+$T$, the generic relative dimension is zero, one or two. We explain
+the dense open step. All complements are treated by induction on the
+dimension of the total space. In relative dimension zero use the same
+polynomial bounds $h\le et+c$.
+
+\lead{Positive relative dimension and general type}
+Write $H'$ for the point hyperplane pulled back to a smooth projective
+resolution $X$ of $Z$. In relative dimension two the geometric generic
+fibre is birational to the grid for that generic tuple. Indeed it is
+dense in the integral affine surface by dimension. On its smooth
+projective model the bundle $2K-H'$ has a nonzero section. To see this,
+use the forms $\omega^2,x\omega^2,y\omega^2,z_j\omega^2$ constructed in
+Section~\ref{sec:grid}. They remain regular on any smooth projective
+model by birational invariance of pluricanonical forms, or by pulling
+to a common resolution and extending across codimension two.
+Divide the first form by the coordinate section for the affine chart.
+The quotient is regular because its products with all point coordinate
+sections are exactly these regular forms and those sections have no
+common zero.
+
+In relative dimension one the components of the geometric generic
+fibre are conjugate and have a common geometric genus $g$. Suppose
+$g\ge2$. On a normalized component Corollary~\ref{cor:universalslope}
+and the degree comparison of Section~\ref{sec:grid} give
+\[
+                    \deg H'\le4d_*(2g-2).
+\]
+Take $l=4d_*+1$. The degree of $lK-H'$ is at least $2g-2\ge g$,
+so it has sections by Riemann--Roch. Nonzero generic sections in
+these two cases exist over the generic field by flat base change.
+Here the restriction of $K_X$ is the canonical class of the smooth
+generic fibre.
+
+Apply \eqref{eq:section} and [V, Theorem A] as in
+Proposition~\ref{prop:effective}, using $l=2$ in relative dimension
+two. Outside a computable proper closed subset,
+\[
+         h\le(2b+1)t+2c+2l+2l\delta_K,\qquad l\le4d_*+1 .
+\]
+In particular the coefficient of $\delta_K$ does not grow with
+the number of recursion steps. Each point uses the estimate on
+one stratum.
+
+\lead{A low-genus generic fibre}
+After a finite extension of the generic parameter field, spread the
+individual geometric components and their normalizations over a finite
+cover of an open of $T$. As in Proposition~\ref{prop:chow} shrink
+to obtain smooth proper normalization families. Remove the locus of
+singular points and intersections of distinct components, which is
+of smaller dimension. On this open a $K$-point belongs to a unique
+component of its fibre. Galois invariance defines this component over
+$K$, and its normalized point $Q$ is $K$-rational. The auxiliary finite
+parameter cover is used only to construct geometric loci. There is no
+need to lift the arithmetic point to it over $K$.
+
+If $g=0$, the normalization with $Q$ is a projective line. Its image
+has infinitely many affine $K$-points, so there is nothing to bound
+on this open. For $g=1$ write $L$ for the point hyperplane bundle
+on the normalization and $e=\deg L>0$. Set
+\[
+               R=130\cdot 5^{d_0}(3d_0)^6,\qquad N=R! .
+\]
+By [P, Corollary 1.8] every prime power which is the order of a
+rational torsion point on an elliptic curve over such a field is at
+most $R$. Every torsion point is thus killed by $N$. If the component
+has only finitely many $K$-points then its normalization does too.
+Using $Q$ as origin shows that its Jacobian has finite $K$-points,
+so
+\begin{equation}\label{eq:torsionpacket}
+                         N(eQ-L)\sim0 .
+\end{equation}
+
+This last condition cuts out a finite geometric set on each such
+normalization. Over an algebraic closure it is a fibre of multiplication
+by $Ne$ on a genus-one curve with an origin and has $(Ne)^2$ points.
+It can be imposed without choosing any origin in the family.
+Indeed $H^0(L^N)$ has dimension $Ne$. Evaluation through order $Ne-1$
+at $Q$ has a kernel exactly when $L^N(-NeQ)$ has a nonzero section,
+equivalently when this degree-zero bundle is trivial. The determinant
+of that evaluation gives a closed condition, using cohomology and base
+change for the positive-degree bundle and the relative diagonal for
+the jets. These are ordinary jets on a smooth curve. Project this locus
+back to the original incidence. Its closure is of strictly smaller
+dimension since its fibres are finite over the open of parameters.
+Recurse there along with all earlier complements. Points excluded by
+the rank-zero test lie on an infinite curve. We never have to decide
+which individual elliptic curves have positive rank.
+
+\lead{Effectivity}
+All additional steps use finite algebraic data. The generic components
+can be found over finite extensions by absolute decomposition.
+The order of the jet test, though large, is given above. One can also
+construct its equation on finitely many charts by spreading a basis
+of sections from the generic curve, with any missing fibres treated
+by induction. No new discriminant enters when computing the projected
+closed conditions, since only the original pairs are used for height
+estimates. Taking maxima for the constant and parameter coefficient
+through the finite recursion proves \eqref{eq:moving}.
+\end{proof}
+
+\lead{What can be concluded}
+For fixed $K$ and centres this gives an effective finite search
+containing every signed point off $\mathcal I_{\lambda,K}$. A search may
+also return points of the union. The projection to the affine plane
+is finite and its fibres are single sign orbits. Thus on the plane one
+can equivalently omit the images of the infinite curves.
+For the rational square the discriminant term vanishes and all centre
+heights are zero. The remaining constant is computable under the stated
+inputs. We have not evaluated it. Neither its existence nor the bound
+on the degrees of the infinite curves proves that the union is empty.

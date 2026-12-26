@@ -1,0 +1,111 @@
+\section{A height bound in terms of the denominator radical}
+\label{sec:radical}
+The two-end classification gives an arithmetic consequence for the
+\emph{whole} affine square with a truncated denominator term. The proof
+uses the surface case of [V]. For a signed $K$-point put
+\[
+   R_K(x,y)=
+   \frac1{[K:\Q]}\sum_{\min(v_{\mathfrak p}(x),v_{\mathfrak p}(y))<0}
+                     \log\#\kappa(\mathfrak p),
+\]
+where the sum runs over finite primes.
+
+\begin{prop}\label{prop:radical}
+Assume [V, Theorem A] and the geometric inputs in
+Proposition~\ref{prop:total}. Outside the forty curves of
+Proposition~\ref{prop:ends}, for $[K:\Q]\le d_0$ one has
+\begin{equation}\label{eq:radical}
+     h_{\rm aff}(P)\ \le\ C(d_0)+4d_*
+                 \big(\delta_K+R_K(x,y)\big)
+\end{equation}
+with a computable constant. In particular, for \emph{every}
+rational-distance point of the square, with $b$ the least positive
+common denominator of $x,y$,
+\[
+          \log b\le h_{\rm aff}(P)
+             \le C(1)+4\cdot10^{597}\log\operatorname{rad}(b).
+\]
+Thus for any fixed finite set of allowed denominator primes the
+rational solutions form an effectively finite set.
+\end{prop}
+\begin{proof}
+We first record a strict degree comparison for every integral curve
+of the affine signed square outside the list. Use $D$ for the reduced
+divisor of ends on its smooth completion, $s=\#D$, $g$ for the
+geometric genus and $L$ for the hyperplane bundle in the original
+projective coordinates. Put $M=4d_*$. We claim
+\begin{equation}\label{eq:logdegree}
+               \deg L < M(2g-2+s).
+\end{equation}
+For $g\ge2$ this follows from $\deg L\le H C$,
+Corollary~\ref{cor:universalslope} and $s\ge1$.
+For $g\le1$ let $e$ denote the degree onto the grid image $\Gamma$.
+The degree of this image is at most $2d_*-5$. Indeed this holds for
+a ruling. For a non-marked image, all its inverse components are of
+low genus and cost $16\deg_{(1,1)}\Gamma$ in \eqref{eq:sumdegree},
+besides the eighty units already used by the ten marked rulings.
+
+Over every end of the normalized grid image there are $e$ or $e/2$
+ends on the signed curve since cyclic inertia in an elementary
+abelian two-group has order at most two. This includes covers of
+rulings, using the faithful group there. If $g=1$, we have $e\le2s$.
+For $g=0$, Proposition~\ref{prop:ends} gives $s\ge3$, and
+$e\in\{1,2,4\}$ by \eqref{eq:rh}. In the last case $s$ is even, so
+$e\le2(s-2)$ in all three cases. Consequently
+\[
+       \deg L\le H C=e\deg_{(1,1)}\Gamma
+              \le 2(2g-2+s)(2d_*-5),
+\]
+as desired.
+
+\lead{Cancelling the height of the big bundle}
+On the resolved surface take $L$ to be the pullback from $X_\Sq$
+and $D$ the reduced inverse of $T=0$. This is a normal crossings
+divisor by the node charts. It consists of the two elliptic exceptional
+curves and the eight boundary conics. By \eqref{eq:twoK},
+$K_S+D$ is $L$ plus the sum of those conics. Thus
+$A=M(K_S+D)-L$ is big. On each curve in \eqref{eq:logdegree} the
+same choice $A=M(K+D)-L$ has positive degree.
+
+On either smooth projective input over $\Q$, present the heights with
+$h_A=M h_{K+D}-h_L$ exactly, using the tensor products of generating
+systems and the maximum norm. Use [V, Theorem A] with tolerance $1/M$
+and prescribed constant one. Outside the resulting computable proper
+closed set, substitution gives
+\[
+             h_L(P)\le M(1+\delta_K+R_K(x,y)).
+\]
+Here the discriminant of the field of the point is bounded after
+normalization by $\delta_K$ by the tower formula. For the contact test
+use the equation $T=0$ on the original projective image. Its pullback
+has precisely the required generic support. This is legitimate even
+with multiplicities, since the count is truncated. A projective graph
+model retains the morphism to the original coordinates. With locally
+primitive coordinates a contact occurs exactly at a denominator prime
+of $x,y$, since all four signed roots are integral when $x,y$ are.
+Passing to $K$ preserves the inequality for the normalized count
+by the local degree formula. Omitting finitely many primes can only
+decrease that count.
+
+Record the finitely many affine singular points separately and apply
+this first to the surface. Of the finitely many remaining curve
+components discard the boundary, the forty specified curves when they
+occur and curves contracted to points, recording the images in the
+last case. Apply the curve argument to the normalizations of the other
+integral components over $\Q$. Outside the singular points the lifts
+to the normalization do not enlarge the field. Input varieties in
+[V] may be integral without being geometrically integral. The degree
+test holds on each geometric component. The singular points, the
+zero-dimensional pieces and the new exceptional sets all have finite
+image. Their equations give computable upper bounds for the heights
+there. Taking a maximum proves \eqref{eq:radical}.
+
+Over $\Q$ the forty curves have no affine signed rational points.
+The denominator of the full affine tuple is $b$ since multiplying
+each distance by $b$ gives a rational square root of an integer.
+The primitive projective height is therefore at least $\log b$.
+For fixed allowed primes, the radical term is bounded and a height
+search is finite. With arbitrary denominator primes the term remains
+unbounded. This estimate leaves both existence and unrestricted
+finiteness in D19 undecided.
+\end{proof}

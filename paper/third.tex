@@ -1,0 +1,236 @@
+\section{The arithmetic third projection degree}
+\label{sec:third}
+We can now remove two more families of plane images. The following
+condition concerns degree on the \emph{grid}, and can include plane
+quintics and sextics.
+
+\begin{prop}\label{prop:third}
+Let a geometrically integral curve over $\Q$ in the plane have
+projection degrees at most three in the grid. If it contains a smooth
+affine rational-distance point for the square, all geometric components
+of its lift have genus at least two. In particular each fixed such
+curve contains only finitely many solutions.
+\end{prop}
+\begin{proof}
+The two degrees are equal by conjugation. For degrees at most two
+use Theorem 2's geometric list and its point exclusions. For degree
+three the plane degree $d$ is at most six. The results through plane
+degree four settle $d\le4$. Suppose $d=5,6$ and the lift has low
+genus. As in Section~\ref{sec:four} the covering degree $e$ is at most
+four, at most two if the base normalization has genus one. The
+canonical degree $3e$ is divisible by four by descent, so $e=4$ and
+the normalization is a rational line over $\Q$. There are two
+distinct nonempty slots, the genus upstairs is one and the two-label
+and odd-degree vertex tests of Section~\ref{sec:four} apply without
+change. Those tests use the slot count and the rational point, not
+the plane degree.
+
+\lead{Which fibres must be unramified?}
+Use the notation $p_j,d_j,c_j,m_j$ of Section~\ref{sec:four} with
+$m_4=6-d$. In particular $p_j\in\{1,3\}$. Call a mark \emph{full}
+if $p_j=3$. At least two marks are full. Indeed if four are not full,
+each contributes ramification at least one. These four exhaust
+Riemann--Hurwitz and all have simple ramification. The unique double
+point in each such fibre on the normalization is defined over
+$\Q(i)$. If the four values are finite use the harmonic obstruction
+of Section~\ref{sec:cubics}. Otherwise the three finite values form
+a right isosceles triangle. Normalize the four to $0,1,\infty,i$,
+using the right angle for zero and ordering the legs suitably.
+The same calculation for the normalized cubic map as before gives
+\[
+        c^4+(2-8i)c^3-36ic^2-54ic-27i=0 .
+\]
+This monic polynomial has no root in $\Q(i)$. Modulo $11$ none
+of the $121$ elements $x+iy$ is a root. The residue ring is a
+field, so this also excludes a primitive solution with denominator
+divisible by $11$, by homogenization.
+
+\lead{The slots}
+For $d=5$ the parity of $m_4$ gives $c_4$ even. A two-label slot
+involving infinity is excluded, so neither slot involves infinity.
+For $d=6$ there is one singleton at infinity. Thus in either degree
+infinity is not full. Here is the complete list up to symmetry, with
+a two-digit string denoting a pair of labels.
+\[
+\begin{array}{c|c|c|c}
+ &d&\text{slots}&\text{finite vertices of odd multiplicity}\\\hline
+ A&5&0,\ 1&2,3\\
+ B&5&01,\ 23&\text{none}\\
+ C&5&03,\ 12&\text{none}\\
+ D&6&4,\ 03&1,2
+\end{array}
+\]
+Indeed a finite two-label slot without infinity in the other slot
+requires its complementary pair. For two finite singletons the
+omitted vertices would fail \eqref{eq:vertexspan} if the singletons
+were opposite. With a singleton at infinity the other slot must be
+an opposite pair as for plane degree four.
+
+A full mark in a slot requires $m_j\ge2$, hence $m_j=2$ by parity
+and the projection degree. A full finite mark outside the slots
+requires $m_j=3$. The total genus defect on $Q$ is four, so a triple
+vertex leaves room for only one double vertex. In B and C there
+are at most three double vertices by intersection with the
+circumcircle of bidegree $(1,1)$. In C two opposite double vertices
+are impossible. Their diagonal would also contain the two exchanged
+cells of the other pair, requiring six intersections in the plane.
+
+\subsection{Two special configurations}
+\lead{A with vertices 0 and 1 full}
+Here $m_0=m_1=2,\ m_2=m_3=m_4=1$. At the last three marks the
+unique matched odd visits are rational, since they are invariant
+under Galois. Each is simple for both maps by reality and multiplicity
+one. Use them in order as $0,1,\infty$ on the source. Write $W=u-i$.
+The three fibres therefore give
+\[
+ W=\frac{r^2 t(t-a)^2}{(t-b)^2},\qquad
+ W-1=\frac{r^2(t-1)(t-c)^2}{(t-b)^2},\qquad r=b/c\in\Q(i)^* .
+\]
+Indeed the double points are defined over $\Q(i)$ and the leading
+constant is $(b/c)^2$ by evaluation at zero. Comparison gives
+$r^2(1-2a+2c)=1$ and $1-b=\pm r(1-a)$. The plus sign gives $r=1$
+and cancellation. The minus sign gives
+\[
+   4r^2a=3r^2+2r-1,\qquad 4r^2 c=(r+1)^2,\qquad
+   4r b=(r+1)^2 .
+\]
+Thus $W=z$ has cubic equation
+\[
+ P_{r,z}(t)=t(4r^2t-3r^2-2r+1)^2-z(4rt-(r+1)^2)^2=0 .
+\]
+For $z=-i,1-i$, the two matched visits force $P_{r,z}$ and
+$P_{\bar r,\bar z}$ to share at least two roots. We give the exact
+elimination, using $R$ as a variable for $\bar r$. Make a matrix with
+rows the coefficients of
+\[
+      P_{r,z},\quad P_{R,\bar z},\quad tP_{r,z},\quad tP_{R,\bar z}
+\]
+in descending powers four through zero. Its maximal minors vanish
+by a linear syzygy from the common factor. For each of columns
+zero and four in turn, omit that column and take the resultant in
+$R$ of the two resulting determinants for the two values of $z$.
+Multiply each resultant by its coefficient conjugate. The resulting
+integer polynomials have degrees $256,250$ in that order. Their
+primitive gcd up to sign is
+\[
+                   r^8(r^2-1)^8(3r^2+1)^2.
+\]
+For reproduction, the determinants have bidegree at most $(8,8)$.
+The norm of each resultant therefore has degree at most $256$.
+Evaluate at integers $0$ through $256$ by replacing the Sylvester
+matrix $A+iB$ by the integer block matrix with rows of blocks
+$(A,-B),(B,A)$. Interpolate using forward differences. The test in
+\code{third.py} does this without floating point. The parameters
+$\pm1$ give cancellation, and $3r^2+1$ has no Gaussian rational
+root. This excludes the configuration.
+
+\lead{D with vertices 0 and 3 full}
+Now $m_1=m_2=1$. Use the two rational matched visits there as
+zero and infinity on the source. The function
+$W=(u-1)/(u-i)$ is $c t(t-a)^2/(t-b)^2$ with $abc\ne0$.
+Its values at the two full labels are $-i,i$. Their preimages form
+a set of six distinct points invariant under conjugation. In fact
+each of the two fibres has two matched points and one point with
+the other label, so the conjugate map has exactly the same union.
+The monic polynomial
+\[
+  t^2(t-a)^4+c^{-2}(t-b)^4
+\]
+has real coefficients. Its next three coefficients are
+$-4a,\ 6a^2+c^{-2},\ -4a^3-4bc^{-2}$. Hence $a,b,c^2$ are real.
+The conjugate of $W$ is then $\pm W$, putting the image on a
+graph of bidegree $(1,1)$, a contradiction.
+
+\subsection{Interpolation in the remaining cases}
+Use the $s,t$ coordinates of Section~\ref{sec:six}, with finite
+marks $\alpha=(-1,-i,i,1)$ and $\beta=\bar\alpha$ in these coordinates.
+Let $F(s,t)$ be the equation of bidegree $(3,3)$ with coefficients
+$x_{ij}+i y_{ij}$ for $s^it^j$ below the diagonal of the coefficient
+matrix, conjugate coefficients above and $x_{ii}$ on the diagonal.
+Here the imaginary unit in a coefficient is distinguished from the
+index by context. All $x,y$ parameters are rational.
+
+Impose at least the indicated vertex multiplicities and the two
+ordered cells of every two-label slot. At infinity require $x_{33}=0$
+in plane degree five. Normalize the value at the mark in the fourth
+column to one, using $x_{33}$ at infinity.
+\[
+\begin{array}{c|c|c|c|c}
+ &\text{multiplicities}&\text{full labels used}&\text{scale mark}
+       &\text{free coefficients}\\\hline
+ A1&0213&1,3&0& U\\
+ A2&0231&1,2&0& U\\
+ B1&2200&0,1&2& U\\
+ B2&2020&0,2&1& V\\
+ B3&2002&0,3&1& V\\
+ C &2200&0,1&2& V\\
+ D &2130&0,2&4& W
+\end{array}
+\]
+The four-digit entries are in vertex order. The table exhausts the
+remaining possibilities. In A or D the triple and double vertices
+use all four units of genus defect. In B, if three double vertices
+occur, the two full labels may or may not belong to the same pair.
+When they do, put them at $0,1$ and the missing vertex at 2.
+When they do not, the scaling mark can be chosen from the other
+two labels, which are exchanged by a symmetry preserving the full
+pair as a set. In C there are only two double vertices. For D the two
+independent interchanges within the opposite pairs allow the given
+choice.
+
+For each vertical restriction, remove the linear factor at the matched
+label if the index is absent from both slots. For a two-label slot
+remove the linear factor at the partner. In homogeneous fibre
+coordinates the residual quadratic must have zero discriminant by
+parity of the visits. At a singleton the cubic itself must have
+zero discriminant since it has just one root of odd multiplicity
+after combining the matched visits in one cell. At infinity the same
+rules use the leading coefficient in $s$ and remove a root at infinity
+by dropping the zero leading term in $t$ where appropriate.
+
+Here are detailed output checks on the real and imaginary parts of
+these discriminants. Linear elimination uses the coefficient vectors
+\[
+ U=(x_{31},x_{32},y_{31},y_{32}),\qquad
+ V=(x_{32},y_{30},y_{31},y_{32}),\qquad W=(x_{32},y_{30},y_{31}).
+\]
+Use a graded reverse lexicographic basis in the displayed order.
+The last row D gives the unit ideal. In C, writing $d'=y_{32}$, the
+ideal contains
+\[
+ (256d'^2-32d'-1)(256d'^2+32d'-1)
+          (65536d'^4+1536d'^2+1).
+\]
+There is no rational root, by positivity and the quadratic
+discriminant $2048$. For the other rows write the free entries
+as $(a,b,c,d')$. In the next table an entry in the middle column
+can be set to zero since its square reduces to zero after the
+previous entries have been imposed.
+\[
+\begin{array}{c|c|c}
+ &\text{successive equations}&(a,b,c,d')\\\hline
+ A1&c,\ b+d'&(a,-4a^2,0,4a^2)\\
+ A2&b+d',\ c+a&(a,-4a^2,-a,4a^2)\\
+ B1&c&(a,-2a^2,0,-2a^2)\\
+ B2&\text{see below}&(2c^2,1/16,c,2c^2)\\
+ B3&\text{none needed}&(2c^2,-1/8,c,2c^2)
+\end{array}
+\]
+For B2 the ideal contains
+\[
+ a-d',\quad c^2-8bd',\quad (16b-1)c,\quad
+ (16b-1)(16b-32d'+1),\quad (16b-1)d'(32d'-1).
+\]
+Since $a=d'$ we need $d'\ne0$ for degree five. Besides $b=1/16$,
+the only possibility is $(1/32,0,0,1/32)$. Substitution gives order
+exactly three at $s=-1$ of the discriminant in $t$. This is impossible
+at a full fibre. All three branches on the normalization are then
+unramified, so the squared product of branch differences has even order
+in a chart containing the three roots.
+
+After substitution of the last column the A equations are divisible
+by $s+it-1-i$, the B equations by $s-it$. The listed reductions
+are checked by \code{audit/third.py}. Thus no integral image remains.
+Finiteness follows from [F] on the normalization and the finite set
+of singular points.
+\end{proof}

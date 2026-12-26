@@ -1,0 +1,370 @@
+\section{Arithmetic on every plane quintic}
+\label{sec:five}
+\begin{prop}\label{prop:five}
+Let $B$ be a geometrically integral plane quintic over $\Q$ containing
+a smooth affine rational-distance point for the square. Every geometric
+component of its signed lift has genus at least two.
+\end{prop}
+
+All components descend to $\Q$ as in Section~\ref{sec:four}.
+Assume a component has genus at most one. For projection degrees
+at most three apply Proposition~\ref{prop:third}. For degree four
+the covering degree is at most four. If it equals four use
+Proposition~\ref{prop:fivegrid}. If it equals two use the more precise
+assertion of Proposition~\ref{prop:eight}. In covering degree one
+the canonical degree is four, so Proposition~\ref{prop:four} excludes
+the affine signed point.
+
+Hence both projection degrees are five. The canonical degree $5e$
+is divisible by four. As in Section~\ref{sec:four}, this forces
+covering degree four, a line as base normalization and two distinct
+slots. The pole divisors of the two projections coincide, since
+the plane degree is five. There are no unmatched visits at infinity.
+The same two tests as in Section~\ref{sec:third} give precisely the
+three possibilities A, B and C there for the finite slots. Throughout
+this section $k=\Q(i)$. All plane coordinate changes used below
+are similarities over $\Q$ or passage to $s=x+iy,\ t=x-iy$.
+We specify the rescalings when the individual square classes matter.
+
+\subsection{Two pairs}
+\lead{Opposite pairs (C)}
+Use the normalized coordinates with marks the fourth roots of unity.
+Write $F$ for the conjugate-transpose symmetric equation and $A\ne0$
+for its coefficient of $t^5$. Each restriction is
+\[
+                    F(\alpha,t)=A(t+\bar\alpha)Q_\alpha(t)^2
+\]
+with $Q_\alpha$ monic quadratic over $k$. This follows from
+the single mismatch with the opposite label and even matched count.
+Some diagonal entry $F(\alpha,\bar\alpha)$ is nonzero. In fact if both
+vertices on either diagonal occur, their even multiplicities cost at
+least four intersections. The two mismatches of the other pair on
+that diagonal cost two more. A nonzero diagonal entry implies that
+$A/\bar A$ is a square in $k$. At adjacent labels $\alpha,\beta$,
+a nonzero $F(\alpha,\bar\beta)$ would give
+\[
+           A/\bar A\equiv\frac{\alpha+\beta}{\bar\alpha+\bar\beta}
+               =\alpha\beta=\pm i\pmod{k^{*2}} ,
+\]
+impossible. All eight ordered adjacent cells are singular since the
+restrictions in both directions vanish to even order. This exceeds
+the plane genus defect six.
+
+\lead{Adjacent pairs (B)}
+For this case only, put the vertices at $(\pm1,\pm1)$, with each
+horizontal pair a slot. We use $s=x+iy,t=x-iy$ in these coordinates.
+The marks are the four roots of $s^4+4=0$. At the mark $\alpha$
+the root of odd order on the vertical fibre is $-\alpha$. Thus
+$F(\alpha,t)=A(t+\alpha)Q_\alpha(t)^2$ with monic quadratics as
+before. At least one of the twelve grid cells with $s+t\ne0$
+has nonzero value since a quadratic has at most two distinct roots.
+Conjugate symmetry there gives $A/\bar A$ a square. If this ratio
+equals $w^2$, then $w\bar w=1$ and $w=L/\bar L$ with $L=1+w$
+or $L=i$ for $w=-1$. Rational scaling therefore gives $A=L^2$.
+
+The quadratics $LQ_\alpha$ interpolate to a single quadratic $Q(s,t)$
+of total degree at most two. Indeed the coefficient of $t^4$ in $F$
+has degree at most one in $s$, determining the linear coefficient
+of $LQ_\alpha$ as an affine function of $\alpha$. The coefficient of
+$t^3$ has degree at most two and then determines its constant term as
+a quadratic function. Write $Q=U(x,y)+iV(x,y)$ with rational $U,V$.
+At every one of the twelve grid cells just used we have $UV=0$,
+by comparing $(s+t)(U+iV)^2$ and $(s+t)(U-iV)^2$.
+Neither factor vanishes identically. Otherwise $F-(s+t)Q^2$ would
+be divisible by both $s^4+4$ and $t^4+4$ and so would be zero,
+contradicting integrality.
+
+The twelve cells form three groups of four on
+$y=0,\ y=x,\ y=-x$. Suppose neither conic contains one of these
+lines. On each line each conic must contain exactly two points.
+On $y=\pm x$ the abscissas are $1,-1,i,-i$. The two taken by a
+rational conic must be an opposite pair, so its linear part vanishes
+on both lines. But on $y=0$ the abscissas are $\pm1\pm i$, and
+no opposite pair is closed under conjugation. This is impossible.
+Once one line is a factor, on each remaining line the corresponding
+conic already has a zero at the origin in addition to the grid.
+Thus all three lines divide the product. One conic is a constant
+times two of these lines and the other is the remaining line times
+an affine linear form.
+
+There must be a matched odd visit to a finite vertex. If there is
+none, the sets of odd visits to the four finite marks are identical
+for $s$ and $t$, consisting of just the four mismatches. On the
+rational normalization the two double covers associated to
+$s^4+4,t^4+4$ therefore give the same geometric elliptic curve.
+The induced maps to the two elliptic double covers of the target
+lines have degree five. Use the same branch point as source origin
+and its images as origins. The two isogenies have the same kernel.
+Indeed the preimages of the two points over infinity form the same
+set by equality of pole divisors. This set has at most ten points
+and is stable by both kernels. Two different kernels would give
+orbits of size twenty-five. The quotient isomorphism then respects
+negation, so $s,t$ differ by a fractional linear transformation,
+contrary to birationality onto the plane curve.
+
+\lead{Two families from one double vertex}
+Move a vertex with a matched visit to $(1,1)$. We may take the
+conic consisting of two fixed lines first, rescaling it to have
+coefficient one. In fact the equation up to scale is
+\begin{equation}\label{eq:pairfive}
+       2x(U^2-V^2\ell^2)-(x^4-6x^2y^2+y^4+4)\ell=0,
+       \qquad UV=y(x^2-y^2),
+\end{equation}
+where $V$ is now the remaining line. To check this, use
+$s^4-t^4=8ixUV$ in the restriction at $s^4=-4$.
+Swapping the conics only changes a sign of $\ell$ after rescaling.
+Agreement on all four rows and conjugate symmetry imply agreement
+everywhere by the total degree. At $(1,1)$ both original conics
+must vanish, since the second term in \eqref{eq:pairfive} vanishes
+there and the product of the conics is zero. Thus $\ell=a(x-1)+b(y-1)$
+and
+\[
+          (U,V)=(x^2-y^2,y)\quad\text{or}\quad(y(x-y),x+y).
+\]
+Set $p=a+b$. We have $p\ne0$ by integrality, since otherwise $x-y$
+divides \eqref{eq:pairfive}. Substitute $x=1+zu,\ y=1+zv$. Half the
+coefficient at $z^2$ is
+\[
+        c^2(u-v)^2-d^2(au+bv)^2+4(au+bv)(u+v),
+               \qquad(c,d)=(2,1),(1,2)
+\]
+respectively. It cannot vanish identically. Completing the square
+would express the rank-two form $c^2(u-v)^2+4(u+v)^2/d^2$ as one
+square. The vertex indeed has multiplicity two.
+
+After division by $z^2$ take the cubic discriminant as in
+Section~\ref{sec:fivegrid}. It is a binary form of degree fourteen,
+\[
+             H=(u^2+v^2)(au+bv)T,\qquad \deg T=11 .
+\]
+The following table gives the parameters for the same checks as
+for the decic in that section. Set $r=(a-1)^2+(b-1)^2$.
+\[
+\begin{array}{c|cc}
+ & q & h\\ \hline
+ 1&(a-2)^2+b^2&ab\\
+ 2&a^2+(b-1)^2&5a^2+4ab+b^2
+\end{array}
+\]
+Up to nonzero constants, with $M,N$ both irreducible of degree sixteen,
+\begin{align*}
+  \operatorname{Res}(T,u^2+v^2)&\rel q^3r^3,&
+  \operatorname{Res}(T,au+bv)&\rel p^9h,\\
+                    \disc(T)&\rel p^{12}q^6 MN^3 .
+\end{align*}
+In each row $M$ has just the rational affine singularity $(0,0)$
+and $N$ has none. In the first row the restrictions of $M,N$ to
+either axis are coprime. These calculations, including the test by
+resultants of partial derivatives, are in \code{quintic\_paired.py}.
+
+For $r=0$ the form $H$ has ten odd roots in both cases. For $q=0$
+the first case drops to plane degree four and the second gives six
+odd roots. Suppose $qr\ne0$. With at most four odd roots, $H$ has
+a square divisor of degree at least ten. Removing the two coprime
+roots of $u^2+v^2$ costs no pairs. Removing $au+bv$ costs at most one
+pair and none if $h\ne0$. As in the decic argument $\disc(T)$ has
+order at least five if $h\ne0$, and at least four otherwise.
+But $M,N$ are smooth at their rational zeros here. Their orders
+give at most four in total, and four requires a common zero.
+The only remaining case $h=0$ puts us on a coordinate axis in the
+first row, where such a common zero is excluded.
+
+\subsection{Two singletons}
+\lead{A special case of four simple fibres}
+Here a simple point in a fibre refers to a point of multiplicity
+one on the normalization.
+
+\begin{lemma}\label{lem:rotation}
+In case A the four finite fibres of the first projection cannot
+all have just one odd visit.
+\end{lemma}
+\begin{proof}
+The ramification budget is eight. Thus each of the four fibres
+consists of one simple point and two double points. The simple
+points are defined over $k$ by uniqueness. In the two fibres outside
+the slots they are real since their odd visits are matched.
+Use centred square coordinates as in case B for the first
+projection. Pulling back the cover $Y^2=s^4+4$ gives a map of degree
+five between elliptic curves over $k$, by normalization and choice
+of corresponding rational branch origins. Write it as $\phi:E'\to E$.
+In particular the deck involutions become negation.
+
+We justify that the rotation $s\mapsto is$ lifts through this map.
+On $E$ the automorphism $(s,Y)\mapsto(is,Y)$ is the sum of a
+group automorphism $J$ and translation by a two-torsion point.
+Both are defined over $k$. The kernel of the dual isogeny is a
+Galois-stable line in $E[5]$ and is preserved by $J$. Indeed the
+Weil pairing [EC] gives a Galois element with nonsquare determinant
+on $E[5]$, since $k$ intersects the fifth cyclotomic field trivially
+over $\Q$. Its eigenvalue on this line and the one on the quotient
+are distinct. Any commuting endomorphism preserves the line.
+Thus $J$ descends by the dual isogeny to $J'$ with $\phi J'=J\phi$,
+using multiplication by five. Lift the translation by the isomorphism
+on two-torsion. The resulting automorphism commutes with negation
+and acts as a four-cycle on the four source branch points, with
+the prescribed labels. In particular the quotient line has a
+fractional linear automorphism of order four. Its fourth power fixes
+the four points individually.
+
+In coordinates on the source where this automorphism is multiplication
+by $i$ or $-i$, the four simple points form a square centred at zero.
+The pole set consists of five distinct points, is invariant under the
+rotation, and is preserved by the real structure by equality of the
+two pole divisors. It consists of one fixed point and one free orbit.
+Interchange zero and infinity if necessary so that the fixed pole is
+infinity. It is distinguished among the five poles. Deleting it
+leaves four concyclic points, whereas the other deletions leave
+infinity and three noncollinear points. The antiholomorphic real
+structure therefore fixes infinity and preserves the centre of the
+free orbit. It fixes zero and is of the form $z\mapsto c\bar z$.
+It cannot fix two adjacent vertices of the square of simple points,
+the labels outside the slots.
+\end{proof}
+
+\lead{The two directions}
+Translate the vertices outside the slots to $(0,0),(1,0)$ and put
+the two singleton vertices at $(0,-1),(1,-1)$ without a change
+of scale. Return to $s=x+iy,\ t=x-iy$. The functions $st$ and
+$(s-1)(t-1)$ have square roots $r_2,r_3$ over the function field of
+the normalization over $\Q$. Indeed their characters annihilate the two
+slots and specialization at the given point removes any constant
+twist. Define
+\[
+        P=t/r_2,\qquad Q=(t-1)/r_3,\qquad
+        [s:t:1]=[Q^2-1:P^2(Q^2-1):Q^2-P^2].
+\]
+The degrees of $P,Q$ are $(5-m_2)/2,(5-m_3)/2$ respectively.
+For example $P^2=t/s$ and the common finite zero divisor removed
+has degree $m_2$, while the poles of $s,t$ cancel each other.
+The two odd vertex multiplicities are one or three. They cannot
+both be three by their joining line. After interchanging labels take
+$\deg Q=2$ and put $e'=\deg P=1$ or $2$. Conjugation inverts
+both functions.
+
+The displayed inverse is birational. The equation $R(P,Q)$ has
+bidegree $(2,e')$, and by scaling it satisfies
+\[
+        R(P,Q)=P^2Q^{e'}\bar R(1/P,1/Q).
+\]
+Indeed the proportionality constant has norm one, as before.
+The plane map has bidegree $(2,2)$ with base ideal the maximal ideal
+at each of the four corners $(\pm1,\pm1)$ and no other base points.
+Thus the sum of corner multiplicities of $R$ is $2(2+e')-5$.
+Use independent sign changes of $P,Q$. A double corner cannot lie
+in a common row or column with another corner on the curve, by
+the bidegree. The possibilities are
+\[
+\begin{array}{c|c|l}
+    k'&e'&\text{corners counted with multiplicity}\\\hline
+    1&1&(1,1)\\
+    2&2&(1,1),(1,-1),(-1,1)\\
+    3&2&(1,1),(1,1),(-1,-1).
+\end{array}
+\]
+
+
+\lead{The marked conics}
+Use $J_0,J_1\subseteq\{1,-1\}$ to record matched odd visits to
+the two singleton vertices. In the $(P,Q)$ coordinates they occur
+in the following pairs over $k$:
+\[
+\begin{array}{c|cc}
+       &P&Q\\ \hline
+  \epsilon\in J_0&\epsilon i&Q^2=-i\\
+  \epsilon\in J_1&P^2=i&\epsilon i.
+\end{array}
+\]
+Indeed $P^2=t/s$ and $Q^2=(t-1)/(s-1)$ determine the indicated
+values. Each pair already uses two intersections with a coordinate
+line, so its points are smooth with unique preimages. If $e'=1$,
+$J_0$ is empty. Otherwise we may assume $J_0$ is nonempty. For if
+both sets are empty, all four finite marks have just one odd visit
+by $m_2=m_3=1$ and the slot count. Apply Lemma~\ref{lem:rotation}.
+The interchange of singleton vertices, when needed, exchanges
+the two direction coordinates up to inversion and signs, preserving
+the corner alternatives.
+
+For $s=\zeta$ with $\zeta=-i,1-i$ respectively the conic in the
+direction plane is
+\[
+         \zeta P^2+(1-\zeta)Q^2=1 .
+\]
+Use the slope $T$ from $(1,1)$. Put
+\[
+ D=\zeta+(1-\zeta)T^2,\quad W=\zeta+(1-\zeta)T,\quad
+ P_0=D-2W,\quad Q_0=D-2TW.
+\]
+Substitute $P=P_0/D,\ Q=Q_0/D$ into $R$ and multiply by $D^{2+e'}$.
+This is a binary form of degree $2(2+e')$. The point
+$(\infty,\infty)$ of the product is absent from the direction curve
+since it would map to a circular point. Thus intersection on the
+parametrized conic gives the complete divisor of the pencil member.
+Remove each corner with the tabulated multiplicity, in corner order
+$(1,1),(1,-1),(-1,1),(-1,-1)$ using the factors
+$W$, a root at infinity, $T$, $T-1$. This computes intersection
+after removing the base divisor, including at a multiple corner by
+the sum of orders on its branches. Finally remove the quadratics
+$P_0-\epsilon iD$ for $\epsilon\in J_0$ in the first case or
+$Q_0-\epsilon iD$ for $\epsilon\in J_1$ in the second.
+These remove one copy of each matched odd visit. The residual form
+has degree $5-2|J_j|$ and is a linear form times a square, up to
+scale, since precisely one unmatched odd visit remains. This remains
+a necessary condition if several visits have the same image.
+
+\lead{The coefficient calculation}
+Here are instructions to reproduce the elimination with rational
+matrices. In each row of the corner table run over the indicated
+subsets. Start with the real vector space given by the displayed
+coefficient symmetry of $R$, using rational parameters for real and
+imaginary parts. Impose the corner multiplicities and vanishing at
+the specified pairs by linear equations. Ignore zero systems and
+spaces with an extra forced corner. Use a basis of the resulting
+space, with coefficients the new homogeneous variables.
+
+For a residual linear form impose nothing. For a residual cubic
+impose its discriminant. For a quintic in ascending coefficient order
+use all degree-five homogeneous relations obtained by substituting
+\[
+            (A+BT+CT^2)^2(U+VT).
+\]
+Explicitly expand the 252 monomials of degree five in the six
+coefficients after this substitution. The rational coefficient
+matrix has rank 242. A basis of its kernel gives ten equations.
+In all cases take real and imaginary parts and multiply by all
+monomials needed to reach degree seven in the variables of the
+linear system. We give the complete rank summary, grouped by equal
+output. The column count is the number of monomials of degree seven.
+\[
+\begin{array}{c|r|r|r|r}
+ k'&\text{systems}&\text{variables}&\text{columns}&\text{rank}\\\hline
+ 1&1&5&330&291\\
+ 1&2&3&36&36\\
+ 2&2&4&120&120\\
+ 2&4&2&8&8\\
+ 3&2&3&36&36\\
+ 3&5&1&1&1
+\end{array}
+\]
+Full column rank excludes every nonzero vector, by the pure seventh
+powers. In the first row both subsets are empty. The 600 rows still
+have rank 291 after adjoining the coefficient row of
+\[
+                   R(1,-1)R(-1,1)^6/i.
+\]
+Hence this expression vanishes, contradicting the specified corner
+set. The file \code{quintic\_single.py} checks the coefficient
+expansions, ranks and augmented rank in exact arithmetic.
+This proves Proposition~\ref{prop:five}.
+
+\begin{cor}\label{cor:five}
+Every fixed plane curve defined over $\Q$ of degree at most five
+contains only finitely many rational-distance points for the square.
+\end{cor}
+\begin{proof}
+For an integral geometric quintic component over $\Q$, a smooth
+solution forces all components of the signed lift to have genus at
+least two by the proposition. Apply [F] to the normalizations.
+Use Corollary~\ref{cor:four} for smaller components defined over $\Q$,
+and finite intersections for components not fixed by Galois.
+There are only finitely many singular points of the reduced support.
+\end{proof}

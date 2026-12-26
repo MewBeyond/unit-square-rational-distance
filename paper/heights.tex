@@ -1,0 +1,783 @@
+\section{Uniform heights from the marked-curve theorem}
+\label{sec:uniform}
+We use absolute logarithmic projective heights with the maximum norm
+at every place. For a form the coefficient vector is projectivized.
+For an algebraic number $x$ write $h(x)=h([1:x])$. Put
+$d=[K:\Q]$ and $\delta_K=d^{-1}\log|\disc K|$ for a number field $K$.
+A rational point in this section means a $K$-point unless specified
+otherwise. The symbols for genus and degree always refer to the
+specified curve and embedding.
+
+\subsection{The quantifiers and the height coefficient}
+Here is the input [C, Theorem C]. Let $C\subset\Pp^m_K$ be a smooth
+geometrically integral projective curve of degree $N$ and genus $g$,
+cut out scheme-theoretically by nonzero homogeneous forms $F_1,\ldots,F_u$.
+Let $D$ be a finite Galois-stable set of geometric points of $C$.
+For $\eta>0$ and $P\in C(K)\setminus D$ one has
+\begin{equation}\label{eq:familyC}
+ \left(\frac{2g-2+\#D}{N}-\eta\right)h(P)
+ \le N^{(1)}_{D,K}(P)+
+ A\left(1+\sum_i h(F_i)+\sum_{Q\in D}h(Q)+\delta_K\right).
+\end{equation}
+The truncated count weights each finite prime at which $P$ meets a
+mark in reduction once, by the logarithm of its norm divided by $d$.
+The nonnegative $A$ is uniform given $\eta$ and upper bounds on
+$d,m,N,u,\#D,\max_i\deg F_i$. We only need the empty marking.
+
+Fix upper bounds as above, with $1\le N\le N_0$, and take
+$\eta=1/N_0$. For every $g\ge2$ the left coefficient is at least
+$(2g-3)/N$, by $1/N_0\le 1/N$. We obtain
+\begin{equation}\label{eq:smoothbound}
+ \boxed{\quad h(P)\le \frac{N}{2g-3}\,A
+               \left(1+\sum_i h(F_i)+\delta_K\right).\quad}
+\end{equation}
+The factor $N/(2g-3)$ is at most $N_0$. Northcott's theorem gives
+finiteness on each curve. With bounded
+right-hand side it also gives a finite union of point sets in a fixed
+ambient projective space, even with $K$ varying in the degree bound.
+With unbounded equation heights it gives no such assertion.
+The discussion on page 4 of [C] explicitly leaves the error constants
+in Theorems B and C ineffective. We return to effectivity below.
+
+\subsection{Bounded degree, singular curves and specialization}
+For an integral projective curve $C$ let $h_{\Ch}(C)$ be the projective
+height of the coefficients of its Chow form, in ordinary monomials in
+two blocks of hyperplane coordinates. Put $h_{\Ch}=t$ for brevity.
+\begin{prop}\label{prop:chow}
+Fix $m,D_0,d_0$. For every geometrically integral
+$C\subset\Pp^m_K$ of degree at most $D_0$, geometric genus at least two
+and $d\le d_0$, there is a common constant $L=L(m,D_0,d_0)$ such that
+\begin{equation}\label{eq:chow}
+            h(P)\le L(1+h_{\Ch}(C)+\delta_K)\qquad(P\in C(K)).
+\end{equation}
+This deduction uses \eqref{eq:smoothbound}. It includes singular points
+with no rational branch.
+\end{prop}
+\begin{proof}
+For each degree use the geometrically integral locus of the Chow variety
+over $\Q$ and its reduced universal incidence. One can recognize the
+support by testing whether every pair of hyperplanes through a point
+annihilates the Chow form. Outside the curve a general pair misses it.
+Decomposable cycles are detected by products of Chow forms of smaller
+positive degrees. These constructions commute with algebraically closed
+field extension.
+
+Work first at the generic point of an integral base stratum $T$.
+Normalize the generic curve and embed the normalization in projective
+space over $\Q(T)$. Take the graph of its finite birational map to
+the curve and embed the product by Segre. Spread all these data over
+a nonempty open of $T$. After shrinking, the graph is a smooth proper
+family of geometrically integral curves with finite maps birational on
+each fibre. Indeed one spreads the isomorphism on a dense open and
+removes parameters where its complement has dimension one, using
+generic flatness and openness of smoothness and geometric integrality.
+The reduced incidence can be taken flat with geometrically reduced
+fibres on this open. Its fibre is then the curve itself. The maps are
+normalizations. This also gives the genus stratification used in
+Lemma~\ref{lem:rigid}.
+
+On a smaller open, finitely many homogeneous equations for the graph
+cut it out scheme-theoretically on every fibre. For instance spread
+generators of its homogeneous ideal and use equality of the ideal
+sheaves on the generic fibre followed by properness. On parameter
+charts their coefficients, after clearing denominators and homogenizing,
+are fixed polynomials of common degree within each coefficient vector.
+We may discard zero equations. Evaluation gives
+$\sum h(F_i)\le c_0+c_1t$, by the triangle inequality at the
+archimedean places and the maximum inequality elsewhere.
+At a smooth $K$-point the unique lift has field $K$. Its graph height
+is at least $h(P)$ by the exact sum formula for Segre heights.
+Apply \eqref{eq:smoothbound}.
+
+For singular points use the relative singular locus, finite after
+shrinking the base. On any dominant irreducible piece each ratio of
+point coordinates on a nonempty chart is algebraic over $\Q(T)$.
+Clear a polynomial relation and shrink to keep its leading coefficient
+nonzero. A root has height at most the projective height of the
+specialized polynomial plus $\log 2$, by the local root bound.
+Sum over the ratios. This gives $h(P)\le c_2+c_3t$.
+Treat chart complements and nondominant pieces by descent on dimension.
+Noetherian induction over the remaining parameter sets gives finitely
+many choices of equations and constants. Taking their common bounds
+proves \eqref{eq:chow}.
+\end{proof}
+
+The argument applies to \emph{any} chosen projective embedding of
+$\St_r$, with degree measured in that embedding. For affine distance
+points one may use the projective closure in signed coordinates.
+On a fixed resolution the degree of an image under a rational map
+given by forms of bounded degree is bounded by the product of the two
+degrees, away from curves in the base locus. Alternatively include the
+map in a graph embedding. Thus exceptional components and changes of
+embedding need not be treated as degree-preserving operations.
+
+For a fixed algebraic family in a fixed projective space with parameter
+$\lambda$, the same argument gives a bound linear in $1+h(\lambda)+
+\delta_K$ on the high-genus integral fibres. The Chow coordinates are
+rational functions on finitely many strata, by taking the generic Chow
+point and spreading its graph. For a reducible family and a geometric
+component defined over $K$, its Chow point satisfies the same linear
+height estimate. Indeed the incidence of component cycles over the
+parameters has finite fibres at bounded degree. Use the finite-projection
+argument above, stratifying first by the dimensions and the degrees.
+A $K$-point on a unique geometric component forces that component
+to be defined over $K$. Intersections of distinct components form a
+finite family over the parameters and obey the finite-projection bound
+as well. Throughout, components mean components of the reduced support.
+These observations permit the centres to vary, with the sum of their
+heights included in the parameter height, for fixed $r$.
+
+\subsection{Pencils and their geometric components}
+The maps used here are rational projections. Resolve the base points
+when necessary and take the smooth projective models of the moving
+components. A disconnected geometric fibre is counted component by
+component, as in Stein factorization. We omit fixed components at
+infinity. In the table $k$ and $b$ are as in \eqref{eq:rh}.
+\begin{center}
+\small
+\begin{tabular}{@{}lccclc@{}}
+\toprule
+General member & $k$ & $b$ & Pieces & Genus of one & $r=4$\\
+\midrule
+$u$ or $v$ fixed & $r$ & $r+1$ & 1 & $1+2^{r-2}(r-3)$ & 5\\
+Coordinate or general line & $r$ & $2r$ & 1 & $1+2^{r-1}(r-2)$ & 17\\
+Line through a centre & $r-1$ & $2r-2$ & 2 & $1+2^{r-2}(r-3)$ & 5\\
+Circle about an unmarked point & $r$ & $2r+2$ & 1 & $1+2^{r-1}(r-1)$ & 25\\
+Circle about a centre & $r-1$ & $2r$ & 2 & $1+2^{r-2}(r-2)$ & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first pencil is over $\Q(i)$. In the fourth row the two coordinates
+of the circle centre are unmarked on the respective lines in the
+$(u,v)$ description. For a rational centre this means simply that it
+is distinct from the given centres. The first row was calculated in
+Section~\ref{sec:counting}. For a line the two labels at infinity
+cancel. Only a prescribed centre contributes another generic
+cancellation. For a circle about $(u_0,v_0)$ the graph is
+$v=v_0+\rho/(u-u_0)$, where $\rho$ is the squared radius.
+If the centre has label $j$, the graph interchanges $j$ and infinity,
+giving the same vector $v_j+v_\infty$ twice. This vector is the sum of
+the other finite labels, which are independent. Otherwise there are no
+generic matches. All assertions follow from \eqref{eq:rh}.
+A circle pencil through two fixed centres, with just these two generic
+fixed matches and no others, has the same row as a line through a centre.
+For extra coincidences one uses the actual vectors. A nonconstant
+smooth family of connected curves has locally constant genus, and the
+height estimate holds on every smooth high-genus member, also when
+the displayed generic matching pattern changes. It applies on singular
+members to precisely the high-genus components as specified above.
+
+\lead{Direct example}
+Take $x=s$. If the $2r$ roots $q_j\pm i(s-p_j)$ are pairwise distinct,
+the equations
+\[
+ z_j^2=(Y-q_jT)^2+(s-p_j)^2 T^2\qquad (0\le j<r)
+\]
+give a smooth complete intersection in $\Pp^{r+1}_{[Y:T:z_0:\dots:z_{r-1}]}$.
+Each simple root occurs in just one row. At infinity all $z_j$ are
+nonzero, and the square classes are independent by the simple roots.
+The degree is $2^r$. Write $h_j=h([1:p_j:q_j])$ and
+$h_{\rm aff}=h([1:x:y:z_0:\dots:z_{r-1}])$. The $j$th equation has
+height at most $2h_j+2h(s)+\log 5$ by homogenization of its coefficients.
+Inserting $sT$ costs at most $h(s)$, so
+\begin{equation}\label{eq:coordinate}
+ h_{\rm aff}\le h(s)+\frac{2^r A}{2^r(r-2)-1}
+           \left(1+2\sum_jh_j+2rh(s)+r\log 5+\delta_K\right).
+\end{equation}
+Here $A$ depends only on $r$ and the field-degree bound. The factor
+multiplying $A$ is $16/31$ for the square. In particular
+genus five for the square is correct for a component of the slope
+pencil, whereas the ordinary coordinate pencil has genus seventeen.
+
+\section{Effectivity from a separate incidence argument}
+\label{sec:effective}
+We record two ways of making the last estimates effective, with
+different inputs. The first works directly on parameter spaces.
+The second gives a closed formula.
+
+\begin{prop}\label{prop:effective}
+Assume [V, Theorem A]. The multiplier in \eqref{eq:chow} can be taken
+computable from $m,D_0,d_0$. More generally, the same holds on a
+presented algebraic family over $\Q$ of geometrically integral curves
+of degree at most $D_0$ and geometric genus at least two, with parameter
+height in place of Chow height.
+\end{prop}
+\begin{proof}
+Use parameters in a projective space and finite unions of locally
+closed strata. Products use Segre coordinates. We give the recursion
+on the incidence of pairs $(\lambda,P)$, writing $t=h(\lambda)$ and
+$h=h(P)$. Work with pairs defined over a common field $K$ of degree
+at most $d_0$. Decompose a closure into irreducible pieces over $\Q$
+and on each pass to a dense open contained in the given incidence.
+Denote the reduced Zariski closure of the piece in the product
+by $Z$, and the closure of
+its parameter image by $T$. The generic fibre over $T$ has dimension
+zero or one. In dimension zero the polynomial relations in the proof
+of Proposition~\ref{prop:chow} give integers $e,c\ge0$ with
+$h\le et+c$ on a dense open. Include its complement in the recursion.
+
+In relative dimension one the generic fibre has the full function
+field of the stated curve, by geometric integrality and equality of
+dimensions. Take a smooth projective resolution $X\to Z$ over $\Q$.
+After shrinking the isomorphism locus in $Z$, every pair there
+lifts uniquely with the same residue field. Let $H,B$ on $X$ be
+the pullbacks of the point and parameter hyperplanes. The bundle
+$H+B$ is big and has the presentation of height $h+t$.
+The generic fibre of $X\to T$ is the smooth projective model, by
+generic smoothness and proper birationality. Restriction of $K_X$
+to it is its canonical class, since the base is smooth on a dense
+open. For $l=D_0+1$ the degree of $lK_X-H$ on it is at least
+$l(2g-2)-D_0\ge g$. By Riemann--Roch, the direct image of this
+bundle has positive generic rank. Twisting on $T$ by sufficiently
+many hyperplanes therefore gives
+\[
+        0\ne s\in H^0(X,lK_X-H+bB),\qquad b\ge0 .
+\]
+
+We spell out the height presentation to control the additive term.
+Choose a very ample embedding $W$, and choose $q$ so large that
+$L=qW-K_X$ is generated by sections $y_j$. Present
+$k=h_{K_X}=q h_W-h_L$ using all degree-$q$ monomials and the $y_j$.
+For the coordinate sections $x_i$ of $H$, the sections
+\[
+             s x_i y_{j_1}\cdots y_{j_l}\quad
+             \text{of }lqW+bB
+\]
+can all be represented by polynomials of bidegree $(lq,b)$ in $W$
+and the base coordinates. In fact the monomials of degree $b$ in
+the base coordinates generate $bB$. Twist the kernel of their
+evaluation by $lqW$ and use Serre vanishing. Also use it for the
+ideal of $X$ in its $W$ embedding to lift the resulting sections
+of $lqW$. Both statements hold for all sufficiently large $q$.
+Off the zero divisor of $s$ the height of this tuple is exactly
+$h+l h_L$. Bounding its polynomial presentation above gives
+\begin{equation}\label{eq:section}
+                h\le l k+b t+c
+\end{equation}
+for an explicit integer $c\ge0$. Clearing denominators, the logarithm
+of the maximum of the coefficient absolute sums, rounded up with any
+integer majorant, suffices.
+
+Apply [V, Theorem A] over $\Q$ to $X$ with empty divisor, big bundle
+$H+B$, the stated presentations, degree bound $d_0$ and
+$\varepsilon=1/(2l)$. The dimension is positive, so we may prescribe
+constant one. The logarithmic root discriminant of the residue
+field is at most $\delta_K$ by the tower formula. Off the resulting
+computable proper closed subset,
+\[
+ k\le\delta_K+(h+t)/(2l)+1,\qquad
+ h\le2l\delta_K+(2b+1)t+2c+2l .
+\]
+Remove also the image of the divisor of $s$ and the complement of the
+chosen isomorphism open. These are proper since the map is birational
+and projective. Recurse on the remaining exceptional pairs. The
+dimension drops, including when the parameter image changes.
+
+The recursion uses multiplier $e+c$ for the finite-projection estimate,
+$2(l+b+c)+1$ for this last estimate, and maxima for unions and
+exceptional pieces. Empty sets can have multiplier zero.
+All steps besides [V] are finite algebraic operations. For precision,
+one may compute the Chow strata by elimination and polynomial
+factorization, normalize over successive generic function fields,
+compute the Hilbert polynomial there and spread the smooth finite
+birational models as above. Failure loci for these properties can be
+removed by elimination on projective charts. Resolution in
+characteristic zero can also be implemented by searching for a smooth
+integral projective graph with a birational inverse on dense opens.
+Such graphs exist and the stated conditions admit finite polynomial
+checks. The section, embedding and lifting searches terminate by the
+existence arguments just given. For the finite-projection step one
+searches for the cleared relations in the coordinate ideals and checks
+nonvanishing of the leading coefficients. Thus the construction is
+effective given the algorithm of [V]. We have not executed that
+algorithm on the universal incidence.
+\end{proof}
+
+\lead{A distinct surface consequence}
+For any fixed tuple, including collinear centres, use the map
+given by $1,z_0,\ldots,z_{r-1}$ from Section~\ref{sec:grid}.
+Its hyperplane pullback $H_Y$ satisfies $K_{\St_r}=(r-3)H_Y$.
+It is finite off the node fibres since $2H_Y$ is the pullback of
+the ample hyperplane on $Q$ via the normal finite cover.
+Apply [V, Theorem A] directly to the smooth surface, taking $A=K_{\St_r}$,
+empty divisor, tolerance $1/2$, constant one and monomial height
+presentation. Outside a computable proper closed subset this gives
+\[
+                        h_Y\le 2(\delta_K+1)/(r-3).
+\]
+For fixed $K$ there are finitely many image points. Add the contracted
+curves to the exceptional set. Its high-genus curves give only finitely
+many $K$-points, by passing to a field of definition and adding singular
+points. Thus only a finite union of low-genus curves remains as a
+possible source of infinitely many points. Theorem 2 excludes the
+listed ones for the affine square over $\Q$. It leaves open other
+plane images of higher degree. This reduction uses an independent
+surface theorem. Taking the union of \eqref{eq:coordinate} over all
+$s\in\Q$ would provide no such reduction.
+
+
+\section{Explicit numerical bounds}
+\label{sec:numeric}
+The following independent supplement uses [M]. For an absolutely
+irreducible affine plane equation over $K$ of total degree at most $D$,
+with nonconstant first coordinate, geometric genus at least two and
+all coefficient heights at most $\eta$, [M] bounds the two coordinate
+heights of every affine $K$-point by
+\begin{equation}\label{eq:M}
+ M_K(D,\eta)=
+ (15Dd)^{2\cdot10^9 d}\big(1+\eta+\log|\disc K|\big)
+ +(15Dd)^{4\cdot10^{16} d}.
+\end{equation}
+The genus in [M] is specified by Riemann--Roch on the function field
+after extending constants to $\kk$. Its normalized discrete places are
+the points of the smooth projective model. Its height is the number
+field logarithmic height divided by $d$, i.e. the absolute height here.
+A nonconstant first coordinate is transcendental over $\kk$ in that
+field. Smoothness of the affine equation at the point is not required.
+Here [M] and [U] below are external results from a separate development.
+Neither constant comes from [C].
+
+\subsection{All bounded-degree curves}
+\begin{prop}\label{prop:explicitChow}
+Under [M], let $C\subset\Pp^m_K$ be geometrically integral, of degree
+$e\le D$ and geometric genus at least two. Define
+\[
+ \eta=h_{\Ch}(C)+2\log\binom{D+m}{m}+ D\log(D^2+D+1).
+\]
+Then for every $P\in C(K)$,
+\begin{equation}\label{eq:explicitChow}
+               h(P)\le m\big(2M_K(D,\eta)+\log 2\big).
+\end{equation}
+\end{prop}
+\begin{proof}
+Choose $X_i(P)\ne0$. Take a nonconstant $x=R/X_i$ on the curve,
+where $R$ is one other coordinate or the sum of two distinct other
+coordinates. There is a linear form $L$ with integer coefficients
+in $[0,D^2+D]$ such that $[X_i:R:L]$ has no base point on $C$ and
+is birational onto its image. Indeed $L$ must be nonzero at all common zeros of $X_i,R$ (at most $D$), and $L/X_i$ must distinguish the
+at most $D$ distinct points of the geometric generic fibre of $x$.
+These impose at most $D+\binom D2$ proper linear exclusions. The
+product of the corresponding nonzero linear polynomials cannot vanish
+on the whole grid, by interpolation in each variable. This argument
+works over the algebraic closure of $\kk(x)$. Separability gives
+birationality and base-point freeness gives image degree $e$.
+
+In the plane chart the polynomial
+\[
+             G(s,t)=\Ch_C(R-sX_i,L-tX_i)
+\]
+cuts out the image by the defining property of the Chow form. There
+are no spurious points from $X_i=0$ by the choice of $L$.
+Its total degree is at most $e$. On a general affine line in $(s,t)$
+a constant invertible change of the two hyperplanes removes the line
+parameter from one block. This scales the Chow form by a nonzero
+constant, since it preserves the irreducible incidence hypersurface.
+The remaining block has degree $e$. The affine image already has degree
+$e$, so $G$ is its irreducible equation up to scale.
+
+There are at most $\binom{D+m}{m}^2$ input monomials. In the first
+block each coordinate polynomial has coefficient absolute sum at
+most one, since $R$ excludes $X_i$. In the second the bound is
+$D^2+D+1$. Nonarchimedean substitutions increase no maximum norm.
+Thus $h(G)\le\eta$. After dividing by any one nonzero coefficient
+each coefficient height is at most $\eta$. Applying [M] bounds $h(x(P))$
+by $M_K(D,\eta)$. A constant ratio $X_j/X_i$ is the difference of
+$(X_j+X_k)/X_i$ and $X_k/X_i$ for some nonconstant ratio $X_k/X_i$.
+This gives $2M_K(D,\eta)+\log 2$ for every ratio. The sum of their
+heights bounds the joint height, proving \eqref{eq:explicitChow}.
+\end{proof}
+
+\subsection{Bounds from the line or circle alone}
+Let the plane member be a line $ax+by+c=0$ or a smooth circle
+$x^2+y^2+ax+by+c=0$ over $K$, with coefficient point $\lambda$
+equal to $[a:b:c]$ or $[1:a:b:c]$. For a line choose $t=x$ if $b\ne0$
+and $t=y$ otherwise. For a circle take $t=x$. Put
+\[
+ N=q\,2^r,\qquad
+ H=h(\lambda)+\sum_jh_j,\qquad
+ \eta=N\big(H+\log(1+6(r+1)N^2)\big),
+\]
+where $q$ is the plane degree, one or two.
+For every affine $K$-point on a geometrically integral $K$-component
+of geometric genus at least two, one has
+\begin{equation}\label{eq:pencil}
+            \boxed{\quad h_{\rm aff}\le M_K(N,\eta)+H+\log 6 .\quad}
+\end{equation}
+
+\begin{proof}
+Interchange the coordinates for a vertical line. The second coordinate
+$y$ is integral over $K[t]$ by a monic linear or quadratic equation,
+as are the $r$ roots $z_j$. A linear combination $w$ of $y,z_0,\ldots,
+z_{r-1}$ with integral coefficients between zero and $N^2$ separates
+the at most $N$ generic tuples. The grid argument in the last proof
+applies. In particular it generates the component field over $K(t)$.
+The component degree is at most $N$ by affine Bézout, and a linear
+projection cannot increase this degree. Its plane equation $G(t,w)$,
+monic in $w$, is in $K[t,w]$ by integral closedness. It is absolutely
+irreducible, has total degree at most $N$ and has the original
+geometric genus.
+
+At each place $v$ let $B_v$ be the maximum of one, the absolute
+values of the centre coordinates, and the absolute values of the
+plane coefficients after making the equation monic in $y$.
+Then the normalized sum of $\log B_v$ is at most $H$.
+At an archimedean place on $|t|=1$ one has
+$|y|\le 4 B_v$ by the root bound and $|z_j|\le\sqrt{29}B_v<6 B_v$
+by the distance equation. Hence the coefficients in $w$ of $G$
+are bounded by
+$(1+6(r+1)N^2)^N B_v^N$. We can take generic $t$ first and extend
+by continuity. Cauchy's coefficient estimate gives the same bound
+for every scalar coefficient. At a finite place use the Gauss norm
+in $t$ and its extension to a splitting field. The monic equations
+bound $y,z_j$ by $B_v$, and every coefficient of $G$ by $B_v^N$.
+This proves the bound $\eta$ on coefficient heights.
+
+For arbitrary specialized $t$ the same estimates for the tuple acquire
+at most a factor $\max(1,|t|_v)$. Indeed divide the linear equation
+by this scale in absolute value, or the quadratic by its square,
+scaling $y$ correspondingly. This gives
+$h_{\rm aff}\le h(t)+H+\log 6$. Applying [M] to the projected point
+proves \eqref{eq:pencil}.
+\end{proof}
+
+\lead{Every smooth conic over the rationals for the square}
+Write
+\[
+ Ax^2+Bxy+Cy^2+Dx+Ey+F=0,\qquad \lambda=[A:B:C:D:E:F].
+\]
+Choose $k\in\{0,1,-1\}$ such that $Ak^2+Bk+C\ne0$ and put $x=t+ky$.
+The transformed monic coefficient point has height at most
+$H=h(\lambda)+\log 3$, by the linear substitution on coefficients.
+The unit-circle estimates now give $|y|\le4B_v$, $|x|\le5B_v$ and
+$|z_j|\le\sqrt{61}B_v<8B_v$ at infinity, with the same nonarchimedean
+bounds. Use $N=32$ and replace $6$ in
+\eqref{eq:pencil} and its input $\eta$ by $8$ throughout. This bounds every
+affine rational-distance point on the conic by
+Corollary~\ref{cor:conics}. For every rational line use $N=16$ in
+\eqref{eq:pencil}, with the original $6$. These statements require
+no input Chow form of the lifted curve.
+
+For instance $x=2$ on the square has $k=4$, $b=8$ in
+\eqref{eq:rh}. To give an integer bound take
+$H\le1$, $\log(1+6\cdot5\cdot16^2)\le13$ and $\log6\le3$. Then
+\[
+ h_{\rm aff}\le L=
+ 225\cdot240^{2\cdot10^9}+240^{4\cdot10^{16}}+4 .
+\]
+In general if a rational projective point has height at most an
+integer $L\ge0$, each primitive coordinate is bounded in absolute
+value by $3^L$. This gives a finite integer search including signs
+and denominators. The program \code{audit/bounds.py} outputs such
+bounds symbolically. Even the displayed example is far too large
+for exhaustive search.
+
+\subsection{An arbitrary plane equation, including conjugate components}
+The next estimate uses only the plane equation and the centres.
+It covers singular points even when no component descends to $K$.
+
+\begin{prop}\label{prop:planeall}
+Let $F\in K[x,y]$ have total degree $q\ge1$. On the reduced signed
+cover over $F=0$ take any geometric component of genus at least two.
+It need not be defined over $K$. Put
+\begin{align*}
+ N&=q2^r,\qquad C_q=2\big((q+1)^2+1\big),\\
+ H&=h(F)+\sum_j h_j+\log\left(\binom{q+2}2(q+1)^q\right),\\
+ W&=1+C_q(r+1)N^2,\qquad \eta=N(H+\log W).
+\end{align*}
+Then under [M], every affine $K$-point on that component satisfies
+\[
+                    h_{\rm aff}\le M_K(N,\eta)+H+\log C_q .
+\]
+\end{prop}
+\begin{proof}
+Choose an integer $k\in[0,q]$ with $F_q(k,1)\ne0$, where $F_q$ is
+the leading homogeneous part. Write $x=t+ky$ and divide through to
+make the transformed equation monic in $y$. Its projective height
+increases by at most the logarithm in $H$ since each input monomial
+expands with coefficient sum at most $(q+1)^q$ and there are at most
+$\binom{q+2}2$ monomials. Use $B_v$ as in the proof of
+\eqref{eq:pencil} for this monic equation.
+
+At an archimedean place set $T=\max(1,|t|_v)$. The monic polynomial
+for $y/T$ has each coefficient bounded by $(q+1)B_v$. Thus
+\[
+ |y|_v\le(q+2)B_vT,\qquad |x|_v\le(q+1)^2B_vT,\qquad
+ |z_j|_v\le C_q B_vT .
+\]
+The same estimates without the numerical factors hold at finite places.
+In particular $h_{\rm aff}\le h(t)+H+\log C_q$.
+
+Choose the linear combination $w$ in the proof of \eqref{eq:pencil}
+to distinguish the entire geometric generic fibre, which has at most
+$N$ distinct tuples. The map to the $t$-line is finite by monicity,
+and every component is one-dimensional by the dimension bound on the
+number of equations. Distinct components give distinct monic plane
+equations, each with total degree at most $N$. For each, the argument
+on the unit circle and at the Gauss norm bounds every local coefficient
+by $(WB_v)^N$ at infinite places and $B_v^N$ elsewhere. For a
+descended component apply [M] directly.
+
+Otherwise choose a distinct conjugate over $K$. At the given $K$-point
+their two monic equations have a common $w$. Their resultant in $w$
+is a nonzero polynomial vanishing at $t$. The same local bounds hold
+for both equations over a common field of definition. The Sylvester
+determinant of order at most $2N$ therefore gives
+\[
+ h(t)\le 2N\eta+2N\log(2N(N+1))+\log2
+      \le (2N+3)\eta\le M_K(N,\eta).
+\]
+Indeed each polynomial entry has at most $N+1$ coefficients and the
+number of determinant terms is at most $(2N)^{2N}$. The root bound
+costs $\log2$ and $W\ge2N(N+1)$. This argument uses only a polynomial
+height bound over the larger field. Its discriminant never enters.
+\end{proof}
+
+\begin{cor}\label{cor:allsmall}
+For the square over $\Q$ and any reduced equation of degree $q\le5$,
+the numerical bound of Proposition~\ref{prop:planeall} applies to
+\emph{all} its affine rational-distance points.
+\end{cor}
+\begin{proof}
+At smooth points apply the classification and
+Propositions~\ref{prop:cubic}, \ref{prop:quartic} and \ref{prop:five}
+to the unique geometric component.
+At singular points use the same monic shear. The resultant of the
+transformed equation and its partial derivative in $y$ is nonzero in
+$\Q[t]$, since the equation is squarefree, monic in $y$ and of
+positive degree. The resultant vanishes at the parameter of the point.
+Its determinant has order at most $2q$, with coefficients of the entries
+bounded by $qB_v$ at infinity and $B_v$ elsewhere. These are within
+the bounds in the last proof, so its root estimate applies as well.
+\end{proof}
+
+\lead{Two extensions of the numerical corollary}
+For a reduced plane equation over $\Q$ the same bound on all its
+rational-distance points holds under either of the following tests.
+\begin{enumerate}
+\item The centres contain a square of nonzero rational side length.
+Each irreducible factor over $\Q$ has plane degree at most five or
+both grid projection degrees at most three.
+\item There are at least seven centres. No line or circle in
+Section~\ref{sec:many} that passes its constant square tests divides
+the equation.
+\end{enumerate}
+In the first case translate and rotate using a side vector divided
+by its rational length, then scale. These changes preserve plane degree
+and preserve or exchange the two projection degrees. A smooth rational
+point lies on a unique geometric component, defined over $\Q$. Apply
+the preceding argument or Proposition~\ref{prop:third} to the square
+subtuple. The component for all the centres dominates a component for
+the square, so its genus is at least two by Riemann--Hurwitz.
+In the second case use the classification on the grid. A low-genus
+component at a smooth rational point away from the centres would
+give one of the excluded factors. A ruling cannot contain such a
+geometrically integral plane component over $\Q$, by conjugation.
+At a centre, direct substitution gives
+$h_{\rm aff}\le\sum h_j+\log(2\sqrt2)$ by the local triangle
+inequality. For either test use the same resultant at singular points
+as in Corollary~\ref{cor:allsmall}. The command \code{bounds.py}
+applies these two tests to the reduced equation in plane mode.
+In particular the equation height in the estimate is computed in the
+original coordinates after removal of repeated factors.
+
+\subsection{Uniform cardinality is a different assertion}
+For comparison use the separate input [U], which bounds the number
+of points of a smooth proper geometrically integral curve of genus
+$g\ge2$ by $\ack(11,g+d+5)$, with the Ackermann function in the
+convention of [U]. If the original integral curve has degree at most
+$D$, put $G=(D-1)(D-2)/2$. A birational projection as above and
+the inclusion of the plane image's structure sheaf in the finite
+pushforward from the curve give $p_a(C)\le G$. A singular geometric
+point costs at least one in $p_a(C)-g$. Thus for $d\le d_0$
+\[
+      \#C(K)\le G+
+      \max_{\substack{2\le j\le G\\1\le f\le d_0}}\ack(11,j+f+5).
+\]
+For the square on any rational line or any smooth conic defined over
+$\Q$, one can improve this by using all the signs. If there is at
+least one rational-distance point, fix one geometric lift component.
+Above each such plane point the cover is étale and all sixteen signed
+tuples are rational. On this particular component there are $2^k$ of
+them, forcing descent of the component and giving $2^k$ distinct
+rational points on its normalization. For plane degree $q=1,2$ the
+branch count is at most $8q$. Indeed the four squared distances have
+homogeneous numerators of degree two and a common square denominator.
+Thus $g\le1+4(8q-4)$, giving $17$ for lines and $49$ for conics.
+By Theorem 2, $g\ge2$. Independently of the parameter height, [U]
+bounds the number of \emph{plane} points by
+\[
+          \left\lfloor\frac{\ack(11,g+6)}{2^k}\right\rfloor
+           \ \le\ \max_{2\le j\le49}\ack(11,j+6).
+\]
+For a geometrically integral cubic with a smooth rational-distance
+point the geometric base genus is at most one and $b\le24$, so
+\eqref{eq:rh} gives $g\le97$. A reduced plane curve of degree at most
+three has at most three geometric components and at most three
+singular points, by Bézout and the plane genus formula. A common bound
+for the number of its rational-distance points is therefore
+\[
+                    3+3\max_{2\le j\le97}\ack(11,j+6).
+\]
+In degree four the bounds are $h\le3$ and $b\le32$, so the genus of
+a lift is at most $161$. The reduced support has at most four components
+and six singular points by the arithmetic genus formula. Thus a common
+bound through degree four is
+\[
+                    6+4\max_{2\le j\le161}\ack(11,j+6).
+\]
+In degree five use Proposition~\ref{prop:five}, $h\le6$ and $b\le40$.
+A lift has genus at most $241$. Allowing ten singular points of the
+reduced support and five components, a common bound through degree
+five is
+\[
+                    10+5\max_{2\le j\le241}\ack(11,j+6).
+\]
+For Proposition~\ref{prop:third} one can use $h\le4$ by grid
+adjunction. A projection of degree three makes at most fifteen
+visits to its five marked fibres, so $b\le30$ and $g\le169$ by
+\eqref{eq:rh}. A fixed geometrically integral image of projection
+degrees at most three therefore contributes at most
+$4+\max_{2\le j\le169}\ack(11,j+6)$ affine solutions, allowing
+four singular points on the grid. These counts do not supply a height
+bound.
+
+\section{A bounded list for the surface problem}
+\label{sec:list}
+We give a quantitative version of the remaining obstruction. This
+section has its own hypothesis, the \emph{Lang} clause of [L]. It is
+independent of the deduction from [C]. It gives neither the existence
+of a plane solution nor the emptiness of the list below.
+
+\begin{prop}\label{prop:list}
+Assume [L] and write $B=\ack(23,5)$, in the convention of [L].
+There are at most $B$ geometrically integral curves defined over $\Q$
+on the affine model \eqref{eq:canonical} with infinitely many rational
+points. Each has degree divisible by four, between $12$ and $8B$, and its smooth completion is
+$\Pp^1_\Q$ or an elliptic curve of positive rank. The number $m$ of distinct
+plane images is at most $\lfloor B/4\rfloor$, and their degrees are
+between $6$ and $16B$. Outside those plane images there are at
+most $4B^2(B-4m)$ rational-distance points for the square. In particular,
+if the total number is finite, it is at most $4B^3$.
+\end{prop}
+\begin{proof}
+We detail how the hypotheses match the published formal statement.
+In [L] fix an algebraically closed field $k=\kk$, take the empty
+transcendence set, the intermediate field $\Q$, ambient affine
+dimension four and weight $\sigma=4$. The two equations in the chart
+$T=1$ have degrees two and four. The \emph{Lang} clause covers all
+rational points by at most $\ack(23,\sigma+1)$ nonempty irreducible
+closed subsets $Z$ of the affine surface. Each is cut out in the
+ambient affine space by polynomials of degrees at most this same bound,
+and none satisfies the predicate \emph{Dominates} for any weight.
+
+Here is the direction of that predicate that we need. If the function
+field $F=k(Z)$ has a positive-dimensional smooth projective model of
+general type, take the generic tuple in $F$, the four coordinate
+polynomials and denominator one. They generate $F$ as required.
+To check the differential definition \emph{GeneralType} of [L],
+take a transcendence basis $z_i$ and its dual partial derivations $D_i$.
+On the smooth model, bigness supplies a nonzero $l$-canonical section
+$\omega$ for which all $z_i\omega$ are regular. Indeed subtract the
+fixed sum of their pole divisors from a sufficiently divisible multiple
+of the big canonical class. Write $\omega=g(\bigwedge_i\dd z_i)^l$.
+Every discrete valuation ring of $F$ containing $k$ has a centre on
+this proper model. At that centre choose regular functions $u_j$
+whose differentials give a local frame. Thus each of $g,gz_i$ is
+$\det(D_i u_j)^l$ times an element of the valuation ring, exactly
+the required \emph{Regular} condition. This verifies the predicate
+even for valuations whose centres are not divisors on the chosen model.
+
+Consequently the whole surface is excluded by Theorem 1, using just
+its general-type calculation. A curve of geometric genus at least
+two is excluded by the same argument on its normalization. Each
+remaining piece is a point or a curve of genus at most one. For a
+curve, one defining polynomial of degree at most $B$ must cut the
+surface properly. Bézout on the projective surface of degree eight
+gives degree at most $E=8B$. The affine projection to the plane is
+finite, with point coordinates of degree two in the signed distances.
+Thus the plane image has degree at most $2E$.
+
+Every curve with infinitely many rational points occurs among the
+pieces, by density on the curve. Such a curve descends to $\Q$ and
+has infinitely many smooth rational points. Its projective degree is divisible by four by Section~\ref{sec:canonical}
+and at least twelve by Proposition~\ref{prop:eight}. Its normalization is as
+asserted by the genus-zero criterion and Mordell--Weil. Plane images of
+degrees one through five are excluded by Corollary~\ref{cor:five}.
+Conversely each such infinite piece gives infinitely many plane points
+since the map is finite.
+
+Each plane image with infinitely many solutions has a smooth rational
+point with all sixteen signs defined. Its normalization has genus
+$h\le1$ by \eqref{eq:rh}. For $h=0$ there are at most two conjugate
+pairs of branch vectors and the square-class rank is at most two.
+For $h=1$ use Lemma~\ref{lem:real}, giving rank at most one.
+Consequently there are at least four distinct components over that
+image. Sign translations are defined over $\Q$ and act transitively
+on these components. They all have infinitely many rational points
+and each must occur in the cover. At most $B-4m$ finite pieces remain.
+
+A piece not fixed by Galois has its rational points in the intersection
+with a distinct conjugate, hence has at most $E^2$ by Bézout. A
+$\Q$-defined curve with only finitely many rational points contributes
+at most $(E-1)(E-2)/2$ singular points and at most sixteen smooth
+rational points. Indeed its normalization either has no rational point
+or is an elliptic curve of rank zero, when Mazur's theorem [Mz]
+applies. Their sum is at most $E^2$ since $E\ge8$. Singletons also
+satisfy this bound. Outside the plane images of the infinite pieces
+each rational-distance point has sixteen distinct signed lifts, all
+accounted for by the finite pieces. Therefore their number is at most
+$(B-4m)E^2/16=4B^2(B-4m)$.
+\end{proof}
+
+For noncollinear $r$-tuples the same input with
+$\sigma=\max(r,d)$ gives at most $\ack(23,\sigma+1)$ signed affine
+$K$-points outside the union of all geometric low-genus curves.
+For collinear centres keep $x,y$ and use $\sigma=\max(r+2,d)$.
+Indeed after discarding the curves in the cover only singletons
+remain. In the definition of \emph{Dominates} take all ambient
+coordinate functions. The argument does not require a height bound
+on the centres. No claim about all affine points follows without
+controlling the remaining curves.
+
+\subsection{Charging only the actual degrees}
+The geometric estimate improves the list independently of the size
+of $B$. Use Proposition~\ref{prop:total} and [F]. Even before invoking
+[L], take all integral affine signed curves carrying infinitely many
+rational points. They are geometrically integral over $\Q$ by density,
+and there are only finitely many by Theorem 1. Group them by their
+distinct plane images, say $m$ in number. Then
+\begin{equation}\label{eq:smalllist}
+  4m\le d_*,\qquad \sum_{j=1}^m\deg_{\rm plane}\Gamma_j\le 2d_*,
+  \qquad \deg_{\rm can} C\le4d_* .
+\end{equation}
+Indeed all sign translates in an orbit have infinitely many rational
+points. The orbit has size at least four by the branch and real-class
+argument above, and each member has degree at least twelve.
+The sum of their canonical degrees over all orbits is at most
+$16d_*$. Let $u_j$ be either projection degree of the $j$th grid
+image. They are equal by conjugation and $u_j\ge4$ by
+Proposition~\ref{prop:third}. A component of covering degree $e$
+has canonical degree $eu_j$, and there are $16/e$ components.
+Thus each orbit costs $16u_j\ge64$ in degree and
+$4m\le\sum u_j\le d_*$. Projection of the quadric to the original
+plane uses linear forms, so the plane degree is at most $2u_j$.
+
+With [L] as well, the number of solutions off these images is at most
+\begin{equation}\label{eq:weighted}
+              \left\lfloor\frac{B-4m}{16}\right\rfloor
+                  +16(d_*-4m)^2 .
+\end{equation}
+Remove duplicate curve pieces in the cover. At least $4m$ infinite
+pieces consume at least $64m$ of the total canonical degree. For a
+remaining piece charge $c=0$ for a singleton or a curve without
+rational points, and otherwise charge its actual degree. In the latter
+case $c\ge8$, since all low-genus curves through degree six were
+excluded arithmetically. Its contribution is at most $c^2$ by the
+same conjugacy or normalization argument as before. Consequently the
+number of remaining signed points is bounded by
+\[
+       B-4m+\sum c^2\ \le\ B-4m+(16d_*-64m)^2 .
+\]
+Dividing by sixteen gives \eqref{eq:weighted}. The degree bound in
+\eqref{eq:smalllist} by itself gives no control over isolated solutions
+off the low-genus curves.

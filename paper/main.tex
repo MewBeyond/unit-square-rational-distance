@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=190mm,paperheight=260mm,left=21mm,right=21mm,
+top=23mm,bottom=22mm,headheight=16pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,graphicx}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\newfontfamily\zh{FandolSong-Regular.otf}
+\definecolor{ink}{HTML}{132C40}
+\definecolor{sea}{HTML}{006861}
+\definecolor{light}{HTML}{E1F1ED}
+\definecolor{rust}{HTML}{A04629}
+\definecolor{muted}{HTML}{536976}
+\hypersetup{pdftitle={Rational distances to a square},
+  pdfsubject={Models, low-degree curves and uniform heights},
+  pdfauthor={},colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Rational distances to a square}
+\fancyhead[R]{\small\sffamily\color{muted}\nouppercase{\rightmark}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\renewcommand{\subsectionmark}[1]{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyfoot[C]{\sffamily\small\color{sea}\thepage}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{\textcolor{sea}{\thesubsection}}{.6em}{}
+\titlespacing*{\section}{0pt}{2ex plus .7ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex}{.75ex}
+\setlist{itemsep=.3em,topsep=.4em,leftmargin=1.55em}
+\newcommand{\claim}[2]{\par\medskip\noindent{\sffamily\bfseries\color{sea}Theorem #1.}\enspace #2\par}
+\newcommand{\lead}[1]{\par\medskip\noindent{\sffamily\bfseries\color{ink}#1.}\enspace}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Oo}{\mathcal O}
+\newcommand{\Sq}{\square}
+\newcommand{\St}{\widetilde S}
+\newcommand{\Ch}{\operatorname{Ch}}
+\newcommand{\kk}{\overline{\mathbb Q}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\disc}{\operatorname{Disc}}
+\newcommand{\ack}{\operatorname{ack}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\rel}{\mathrel{\sim}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\refitem}[2]{\par\smallskip\noindent\hangindent=3.4em\makebox[3.4em][l]{\sffamily\bfseries\color{sea}[#1]}#2\par}
+\theoremstyle{plain}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[prop]{Example}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=7500
+\clubpenalty=7500
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[1]{Abstract and main theorems}{front}
+\noindent{\sffamily\small\bfseries\color{sea} D19\quad / \quad DIOPHANTINE GEOMETRY}\par
+\vspace{3.5mm}
+\noindent{\fontsize{27}{32}\selectfont\sffamily\bfseries\color{ink}Rational distances to a square}\par
+\vspace{1.5mm}
+\noindent{\large\sffamily\color{muted}Two projective models, low-degree curves and uniform heights}\par
+\vspace{3.5mm}
+\noindent{\zh 由 }\textbf{Gemini 4 Neon}\ {\zh 与 }\textbf{GPT-6.3 Astra}\ {\zh 一起完成}\par
+\vspace{1mm}
+\noindent{\color{sea}\rule{\linewidth}{.7pt}}
+\par\smallskip
+\noindent{\large\sffamily\bfseries\color{ink}Abstract and main theorems}\par
+\smallskip
+\noindent Guy's D19 asks for a point at rational distances from the four vertices
+of the unit square. We record signed distances, work in characteristic zero
+and use the cited preprints as inputs.
+\input{claims}
+\medskip
+\noindent All curve counts use the genus of the normalization.
+\par\smallskip
+\noindent\textbf{Scope.} The existence question in D19 is not settled here. The Lean
+proofs verify algebra, finite computations and deductions under explicit
+interfaces. The geometric identifications and the external results are
+specified in the proof map at the end.
+\clearpage
+\input{guide}
+\input{models}
+\input{differentials}
+\input{jetbound}
+\input{curves}
+\input{graphs}
+\input{biquadratic}
+\input{cubics}
+\input{picard}
+\input{canonical}
+\input{six}
+\input{degreefour}
+\input{third}
+\input{fivegrid}
+\input{octics}
+\input{five}
+\input{seven}
+\input{many}
+\input{ends}
+\input{heights}
+\input{moving}
+\input{radical}
+\input{verification}
+\end{document}

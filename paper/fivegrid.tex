@@ -1,0 +1,211 @@
+\section{Plane quintics through the circular points}
+\label{sec:fivegrid}
+A plane quintic through either circular point and defined over $\Q$
+passes through both. We show that each fixed such quintic contains
+only finitely many solutions. The proof combines a square-class test
+with a discriminant in a family of trigonal curves.
+
+\begin{prop}\label{prop:fivegrid}
+For a geometrically integral plane quintic over $\Q$ with projection
+degrees four, a component of the signed lift of covering degree four
+and genus at most one is incompatible with a smooth rational-distance
+point on the quintic.
+\end{prop}
+
+\subsection{A Gaussian obstruction}
+\begin{lemma}\label{lem:gaussfour}
+Let $k=\Q(i)$. If $U,V\in k$, $U\ne0$ and
+$V^2=2(U^4+1)$ then $U^2=\pm1$.
+\end{lemma}
+\begin{proof}
+First, $Y^2=X^3+4X$ over $\Q$ implies $X=0,2$. Otherwise $X>0$,
+and $z=X+4/X>4$, $j=Y(1-4/X^2)$ satisfy $j^2=z^3-16z$.
+Set $u=z+4$ and $w=(u^2-12u+32)/u=j^2/u^2>0$.
+The pair
+\[
+              \big(w/4,\ j(1-32/u^2)/8\big)
+\]
+satisfies the cubic $y^2=x^3+6x^2+x$ with $x>0$, excluded by
+the gap descent in Section~\ref{sec:arith}.
+
+Now take $X=2U^2=c+di,\ Y=2UV=a+bi$ on the same first cubic
+over $k$. The norm $c^2+d^2$ is a nonzero rational square. If
+$d\ne0$ the line through this point and its conjugate has rational
+slope $m=b/d$ and intercept $t=a-mc$. The third abscissa
+$r=m^2-2c$ is rational and satisfies $t^2=(c^2+d^2)r$. Thus $r=0$.
+Doing the same for $(-X,iY)$ gives $(-a/d)^2=-2c$. Both slopes
+are zero, hence $Y=0$ and $X=\pm2i$. This is impossible since
+$\pm i$ are nonsquares in $k$. If $d=0$, the ordinate is real or
+purely imaginary. Apply the rational calculation to $(X,Y)$ or
+$(-X,iY)$ to obtain $X=\pm2$.
+\end{proof}
+
+\subsection{The leading term}
+Assume the configuration of Proposition~\ref{prop:fivegrid}.
+The two slots are distinct and the base normalization is a rational
+line. The contact formula now has $m_4=3$, so there is a singleton
+at infinity. Since the projection degree is even, odd multiplicity
+at a finite vertex occurs exactly on the other slot. The span test
+\eqref{eq:vertexspan} therefore forces an opposite pair. Use $s,t$
+as in Section~\ref{sec:six} and take the pair at $\pm1$. These two
+vertices occur, and the two unmatched cells $(1,-1),(-1,1)$ lie on
+$s+t=0$. The other two vertices, at $(i,-i),(-i,i)$, have even
+multiplicities with sum at most three by the same line.
+
+At least one of these last two labels has odd visits for the first
+projection. Otherwise $(s-i)/(s+i)$ is a constant times a square
+over $k$ on the normalization. At the unique odd pole of $s$ not
+matched by an odd pole of $t$, a $k$-point by uniqueness, the value
+is one. At an odd-degree orbit of matched visits over $1$ the
+value is $-i$, impossible. Such an orbit exists over $k$ since the
+matched count is odd. Thus the two vertex multiplicities are two
+and zero. Arrange them in this order.
+
+Write $F$ for the conjugate-transpose symmetric equation and
+$\ell(s)=As+B$ for its coefficient of $t^4$, with $A\ne0$.
+Let $\epsilon\in\{1,-1\}$ and $\delta\in\{i,-i\}$. The restrictions
+$F(\epsilon,t)$ are $t^2-1$ times squares up to constants $c_\epsilon$,
+and $F(\delta,t)$ are squares up to constants $c_\delta$.
+Indeed the first two fibres each have an odd number of matched visits
+and one unmatched visit in the opposite cell. In the last two all
+odd visits are matched in even numbers. This uses binary forms of
+degree four, and the constants are in $k^*$.
+
+For a nonzero cross entry $F(\epsilon,-\delta)$,
+$c_\delta\equiv-2\bar c_\epsilon$ modulo $k^{*2}$. Each real-label
+row has a nonzero cross entry. Also $c_{-i}$ is a rational number
+times a square from $F(-i,i)\ne0$. If $F(i,i)\ne0$ we have
+$c_i\equiv\bar c_{-i}\equiv c_{-i}$. Otherwise the row at $i$
+has zeros at both $i,-i$, using all its degree. Both real-label
+rows thus meet it in nonzero entries. The row at $-i$ has a zero
+at $-i$ and can miss at most one of the real labels. Hence in all
+cases
+\[
+                    c_i\equiv c_{-i},\qquad c_1\equiv c_{-1}.
+\]
+The leading coefficients $\ell(\xi)$ have these classes when
+nonzero. If one vanished the ratio on the perpendicular pair would
+be $\pm i$, impossible. Take $U^2=\ell(1)/\ell(-1)$ and
+$W^2=\ell(i)/\ell(-i)$. Elimination gives
+\[
+      \left(W\big((1-i)U^2+1+i\big)\right)^2=2(U^4+1).
+\]
+By Lemma~\ref{lem:gaussfour}, $U^2=-1$ since $A\ne0$. Thus $B=0$.
+As $-iA$ is rational times a square and $2i=(1+i)^2$, a rational
+scaling gives $A=L^2$ with $L\in k^*$.
+
+\subsection{Seven signs}
+Write
+\[
+\begin{array}{ll}
+ F(\epsilon,t)=\epsilon(t^2-1)Q_\epsilon(t)^2,
+      &Q_\epsilon=Lt+p_\epsilon,\\
+ F(\delta,t)=\delta Q_\delta(t)^2,
+      &Q_\delta=Lt^2+q_\delta t+r_\delta .
+\end{array}
+\]
+Conjugate symmetry on the four by four grid gives linear conditions
+after taking square roots. The last line below also records the
+double vertex and the vanishing coefficient of $s^3t^3$.
+\begin{align*}
+ Q_\delta(\epsilon)&=\pm(1+\epsilon\delta)
+                        (\bar L\delta+\bar p_\epsilon),\\
+ Q_\delta(-\delta)&=\pm i\overline{Q_\delta(-\delta)},&
+ Q_i(i)&=\pm\overline{Q_{-i}(-i)},\\
+ Q_i(-i)&=0,&p_1+p_{-1}&=q_i+q_{-i}.
+\end{align*}
+For the last equality use interpolation, which also recovers $F$.
+\[
+ F=\sum_{\xi^4=1}\frac{\xi(s^4-1)}{4(s-\xi)}F(\xi,t)
+       +(s^4-1)\bar L^2t .
+\]
+The following are details of the finite computation in
+\code{quintic\_grid.py}. Use the real and imaginary parts consecutively
+for $L,p_1,p_{-1},q_i,q_{-i},r_i,r_{-i}$ in that order. Order
+the four cross signs first by $\delta=i,-i$ and within each by
+$\epsilon=1,-1$, followed by the two diagonal signs and the last
+off-diagonal sign. Deduplicate equal kernels. Discard systems with
+$L$ or $Q_{-i}(i)$ identically zero or with fixed factor
+$t-s,t+s,t-is,t+is$ or $st-1$. Eight one-dimensional kernels and
+four three-dimensional kernels remain.
+
+Use free columns of the reduced row echelon system from left to right.
+In the latter four cases call the parameters $x,y,z$.
+We may take $z=x-1$ by homogeneity since $Q_{-i}(i)$ is proportional
+to $x-z$. Denote the first equation in the following table by $F_{x,y}$.
+\[
+\begin{array}{c|l}
+ ++--+-+&F_{x,y}(s,t)\\
+ ++--+--&F_{1-y,1-x}(-t,-s)\\
+ --+++++&-F_{x,-y}(-t,-s)\\
+ --++++-&-F_{1+y,1-x}(s,t)
+\end{array}
+\]
+All four rows reduce to the first. There,
+$2L=2x-1+2ix$, $q_i=i(x-y+1/2)$.
+If $p=2x-2y+1$ vanishes, $s-t$ divides the equation.
+
+\subsection{A decic discriminant test}
+Project from the double vertex $(i,-i)$. Substitute
+$s=i+z(u+iv),\ t=-i+z(u-iv)$, divide by $z^2$ and take the
+discriminant of the binary cubic in $z$. The resulting form
+$H(u,v)$ has degree fourteen. It has at most four roots of odd
+multiplicity, including infinity. Indeed projection has degree
+three from the rational normalization. An odd discriminant order
+means odd local permutation sign on the three sheets, so contributes
+at least one to ramification. Equivalently the product of root
+differences changes sign on continuation around that value.
+This argument includes singular images.
+
+In the eight one-dimensional kernels, direct square-free factorization
+gives ten odd roots each. For the first three-dimensional kernel
+put
+\begin{align*}
+ A'&=(2x+2y-2)u+v,& B'&=(4x-1)u+v,& C'&=u^2+v^2,\\
+ q&=8x^2-4x+1,& r&=4(x-y)^2+(4x+1)^2,&
+ w&=4(y-x-1)^2+(4x-1)^2 .
+\end{align*}
+Up to constant factors $H=A'B'C'T$ with $T$ a binary decic.
+Below the resultants and discriminant are homogeneous in the direction
+variables. The equalities suppress nonzero rational constants.
+\begin{align*}
+ \operatorname{Res}(T,A')&\rel
+ p^6(4(x+y-2)^2+1)((2x+2y-3)^2-2)^3,\\
+ \operatorname{Res}(T,B')&\rel p^6q^4,&
+ \operatorname{Res}(T,C')&\rel p^2q^4w,\\
+ \disc(T)&\rel p^{30}q^{12}r^2 M_{14} N_{11}^3 .
+\end{align*}
+Here $M_{14},N_{11}$ are the irreducible factors of the indicated
+total degrees. The latter has no rational affine singularities, the
+former has exactly
+\[
+            (0,1/2),\quad(1/2,1),\quad(1/4,5/4).
+\]
+For a short check for either factor $G$, take the gcd of
+$\operatorname{Res}_x(G,G_x)$ and $\operatorname{Res}_x(G,G_y)$.
+Retain its rational linear roots for $y$, repeat with variables
+interchanged, and test the Cartesian product in $G,G_x,G_y$.
+The script constructs both factors from the cubic, and checks all
+these polynomial identities over the integers.
+
+Suppose $rw\ne0$. Since $p\ne0$ the four roots of $A'B'C'$ are
+distinct and disjoint from $T$. Thus $T$ must be a square up to scale.
+Its discriminant vanishes to order at least five in the parameters.
+Indeed move infinity away from the roots. The Sylvester matrix
+of the decic and its derivative has nullity at least five by their
+common factor. Its determinant has at least that order by
+multilinearity, and the leading coefficient is a unit.
+The displayed factorization therefore forces a singularity on
+$M_{14}$ or $N_{11}$. The first two listed points have $p=0$ and
+the third has $w=0$. Finally the loci $r=0$ and $w=0$ give
+$(-1/4,-1/4)$ and $(1/4,5/4)$ over $\Q$. Direct computation gives
+ten odd roots for $H$ at both. This proves Proposition~\ref{prop:fivegrid}.
+
+The conclusion on finiteness for fixed plane quintics through the
+circular points follows for integral curves from
+Propositions~\ref{prop:third}, \ref{prop:fivegrid}
+and~\ref{prop:eight} below. Indeed with projection degree four the
+only possible smaller covering degrees are one and two. They give
+canonical degree at most eight. For a reducible equation use the
+result through plane degree four on the smaller components and
+finite intersections for components not defined over $\Q$.

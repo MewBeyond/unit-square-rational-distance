@@ -1,0 +1,267 @@
+\section{Rational points through canonical degree eight}
+\label{sec:octics}
+The bound six in Proposition~\ref{prop:six} was geometric. We now
+increase the degree for the arithmetic question. We use no height
+inequality in this argument.
+
+\begin{prop}\label{prop:eight}
+Any integral curve on $Y_\Sq$ of degree at most eight contains
+only finitely many affine signed rational points. On the resolution,
+the strict transform of a curve carrying infinitely many such points
+has canonical degree at least twelve. More precisely, a geometrically
+integral curve defined over $\Q$ of canonical degree eight with plane
+image of degree at least five has genus at least two.
+\end{prop}
+\begin{proof}
+Suppose the canonical image of $D$ has infinitely many such points.
+It descends to $\Q$ by density and its genus is at most one by [F].
+Its plane image has infinitely many solutions by finiteness of
+the affine projection, so has degree at least five by
+Corollary~\ref{cor:four}. Sections~\ref{sec:canonical}
+and~\ref{sec:six} reduce the proof to
+$a_D=b_D=8$. For the more precise assertion start directly with
+these degrees, descent to $\Q$, plane degree at least five and
+$g(D)\le1$. These are the only hypotheses used from here on.
+As before let $H$ be its sign stabilizer and $e=|H|$.
+The normalized grid image has both projection degrees $8/e$.
+By the classification through bidegree $(2,2)$ we have $e=1$ or $2$.
+
+\subsection{Reducing node contacts modulo two}
+Write $q$ for the forty node intersections, $q_j$ for a block and
+$n_j$ for its sum. Put $p=q\bmod2$, taking entries zero and one.
+The estimates \eqref{eq:hits} and \eqref{eq:marked} and the pole
+calculation of \eqref{eq:planecontacts} give
+\begin{equation}\label{eq:octbounds}
+   \sum n_j\ge8,\qquad n_j\le8,\qquad
+      \deg(\text{plane image})=(16-n_4)/e\ge5 .
+\end{equation}
+Write $t=(0,0,0,0,x,y)$ for the character coordinates and
+$s=x^2+y^2$. The first four vanish by descent, and $x,y$ are even
+by \eqref{eq:tcong}. Intersection with the conics gives
+$|x|,|y|\le4$. As in \eqref{eq:inertia}, for $v_j\notin H$ we get
+\begin{equation}\label{eq:octinertia}
+       q\cdot v_jq+t\cdot v_jt\le2n_j .
+\end{equation}
+For every $g\notin H$ we also have $q\cdot gq+t\cdot gt\le16$.
+If $v_4\notin H$, the fourth-index inequality gives
+$s\le2n_4-\|q_4\|^2\le8$. If $v_4\in H$ and $s\ge16$, take for
+each finite mark $j$ the element $v_j+v_{3-j}\notin H$. It fixes $t$
+and fixes the entire block $q_j$ as a vector by Galois invariance.
+Hence $q_j=0$ for all finite $j$, forcing $n_4=8$, contrary to
+\eqref{eq:octbounds} for $e=2$. Thus in either case $s\le8$.
+
+There is a useful monotonicity in \eqref{eq:octinertia}. On the
+$j$th block, $v_j$ acts trivially, and $q_i^2-2q_i$ for an individual
+entry is minimized at its parity among nonnegative integers of that
+parity. On every other block all products can only decrease when
+replaced by parity products. Thus
+\[
+              p\cdot v_j p+t\cdot v_j t\le2\sum_l p_{j,l}
+\]
+can fail at most once, and then $H=\langle v_j\rangle$.
+
+Here is the full finite calculation. Sign changes allow simultaneous
+negation of $x,y$. Apply the binary elimination of
+Section~\ref{sec:canonical} with tail $(4,4,t)$. Of the 512 words
+retain those fixed on each finite block $j$ by $v_{3-j}$.
+Next use $p\cdot q(R)+t\cdot t(R)\le4$ for each of the 24 conics.
+Finally perform the five parity tests just described.
+\[
+\begin{array}{c|rrr}
+ (x,y)&\text{Galois}&\text{Conics}&\text{At most one failure}\\ \hline
+ (0,0)&128&79&37\\
+ (-2,0)&128&0&0\\
+ (0,-2)&128&16&0\\
+ (-2,2),(-2,-2)\text{ each}&128&0&0
+\end{array}
+\]
+In particular $t=0$. One word is zero. Each other word has weight
+sixteen, with a unique failure. For a finite failure move the mark to
+zero by reflecting the square in its midlines, permuting both labels
+and sign bits. Take the least word under sign translations. The output,
+in hexadecimal, is
+\[
+\begin{array}{c|cc}
+ \text{Failure after reflection}&\multicolumn{2}{c}{\text{Words}}\\ \hline
+ 0&\mathtt{3cc30ff000}&\mathtt{3c3c0f0f00}\\
+ 4&\mathtt{003c5a5a66}&
+\end{array}
+\]
+The reductions are checked independently in \code{Octic} and
+\code{octics.py}.
+
+\subsection{Three nets of quadrics}
+In the order of the displayed words, use the following triples
+$(X,Y,Z)$ of quadrics on the canonical model:
+\begin{align*}
+ &(d(b+c)-T(b-c),\ 2Td-b^2+c^2,\ T^2-bc-d^2),\\
+ &((T-d)(b+c),\ 2Td-(b+c)^2,\ T^2-b^2-bc-c^2+d^2),\\
+ &(2ad+2bc+b^2+c^2,\ (a+d)(b+c),\ 2T^2-b^2-c^2).
+\end{align*}
+Each triple vanishes on the sixteen nodes of its word by direct
+substitution. On the normalization of $D$ these sections have degree
+sixteen and at least sixteen distinct common zeros. Their restrictions
+therefore span at most a line. If nonzero, the constant ratio
+$[X:Y:Z]$ is rational by descent.
+
+\lead{The first two nets}
+Here $H=\langle v_0\rangle$. Forgetting $a$ gives an integral
+curve $D'$ of degree four in $\Pp^3$. Indeed the projection is
+base-point free and of degree two on $D$, with involution changing
+the sign of $a$. Its image lies on
+\[
+ F_3=2T^4-2T^2(b^2+c^2)+b^4+c^4-2d^2(b^2+c^2)+2d^4=0.
+\]
+The first triple satisfies $-2X^2+Y^2+2Z^2=F_3$, the second
+$2X^2-Y^2+2Z^2=F_3$. Parametrizing the two conics gives the
+following respective equations $L=M=0$ for some
+$u\in\Pp^1(\Q)$, with leading coefficients in $u$ used at infinity:
+\begin{align*}
+ L&=(1+2u^2)Y-4uX,& M&=(1+2u^2)Z-(1-2u^2)X,\\
+ L&=2(1+u^2)X-(1-2u-u^2)Y,&
+ M&=2(1+u^2)Z-(1+2u-u^2)Y .
+\end{align*}
+The inverse parameters are $Y/(2X+2Z)$ and $(Z-X)/(X+Y+Z)$
+respectively, with the vanishing denominators corresponding to
+infinity. If all three sections vanish, any parameter will do.
+
+The branch divisor of the projection is tested by
+$b^2+c^2=d^2$. Substitute
+\[
+          b=1-z^2,\quad c=2z,\quad d=1+z^2,\qquad
+          W_u(z)=\operatorname{Res}_T(L,M).
+\]
+This is a binary octic in the homogeneous coordinates of $z$, with
+coefficients homogeneous of degree six in the parameter. Indeed $L$
+is linear and $M$ quadratic in $T$, the latter with nonzero constant
+leading coefficient for each rational parameter. For
+$L=l_1T+l_0$ and $M=m_2T^2+m_1T+m_0$ the expression is
+$m_2l_0^2-m_1l_1l_0+m_0l_1^2$.
+
+For these two nets the degree-84 discriminant of the binary octic is
+nonzero at \emph{every} rational parameter. A short check is to reduce
+it at all projective residues modulo $13$ for the first net and modulo
+$3$ for the second. In both cases the number of zeros is zero.
+One may equivalently check that the specialized octic has affine degree
+at least seven and is squarefree there, including the parameter
+$u=\infty$. The independent modular witnesses for its factors are in
+\code{OcticAlgebra}.
+
+It follows that $L=M=0$ meets the quadratic cone in eight distinct
+simple points. The vertex cannot satisfy $M=0$. At a root of $W_u$
+the coefficient $l_1$ cannot vanish, since then $l_0=0$ as well
+and the resultant would have a multiple zero. This argument also
+works in the chart about infinity. Thus the intersection is reduced,
+and the two quadrics cannot have a common surface component. Their
+complete intersection of degree four is exactly $D'$, by degree and
+unmixedness. All eight intersections are smooth points of $D'$ and
+give simple branch points in adjoining $a$. Riemann--Hurwitz gives
+$g(D)\ge3$, a contradiction.
+
+\lead{The third net}
+Put $A=a+d$, $B=a-d$, $C=b+c$, $D'=b-c$ and $E=b^2+c^2$,
+now using $D'$ for a coordinate. The equation of the conic of ratios
+is $X^2-2Y^2-Z^2=0$. Since $Y=AC$, a vanishing $Y$ would place the
+image over a diagonal. Take $\lambda=(X-Z)/(2Y)\in\Q^*$, so
+$X/Y=\lambda+1/(2\lambda)=k$. Then $E=A^2+C^2-kAC$.
+Writing $z=A/C$ gives
+\[
+ \begin{aligned}
+  2(T/C)^2&=z^2+1-2\lambda z,\\
+    (B/C)^2&=z^2+2-2kz,\qquad
+    (D'/C)^2=2z^2+1-2kz .
+ \end{aligned}
+\]
+The map $[A:C]$ is base-point free, since the equations force all
+coordinates zero at a common zero. Thus $z$ has degree eight and the
+three square classes have full rank. In particular $\lambda\ne\pm1$.
+The last two discriminants are $(2\lambda^2-1)^2/\lambda^2$, nonzero
+for rational $\lambda$. The resultant of the first with either
+remaining polynomial is $(1-\lambda^2)/\lambda^2$. The last two
+can share at most one zero, by subtracting them and testing $z=\pm1$.
+There are at least five branch points, giving $g(D)\ge3$ again.
+
+\subsection{Even contacts and hyperplane sections}
+It remains that $p=0$. Since also $t=0$, the lattice identity gives
+$D\sim K-\sum_E(q_E/2)E$. The complete canonical system is the
+pullback of hyperplanes, by \eqref{eq:twoK} and $p_g=5$. Hence $D$
+is the strict transform of an integral hyperplane section. Its
+hyperplane is unique since an integral curve of degree eight could
+not lie in a plane: a plane not contained in the quadric cuts a conic,
+and on a plane of the quadric the quartic has degree four. The
+hyperplane therefore descends to $\Q$.
+
+For every $v_j\notin H$, the block $q_j$ contributes at least $2n_j$
+to $q\cdot v_j q$ by evenness of its entries. Thus its entries are
+zero or two, and every other block is disjoint in support from its
+$v_j$-translate. In particular if $j$ is finite then $q_{3-j}=0$
+by the Galois condition.
+
+If no finite block is occupied, \eqref{eq:octbounds} gives $n_4=8$
+and $e=1$. The four occupied positions at infinity must be disjoint
+from their translates by each of the four finite labels. In the
+three-dimensional binary quotient modulo $v_4$ these labels are the
+four odd vectors. Thus the support is one parity class. The four
+corresponding points span $T=0$ since the sign matrix has determinant
+of absolute value sixteen. This gives the boundary section, impossible.
+
+Otherwise by symmetry only $q_3$ can be occupied among the finite
+blocks and $H=\langle v_0\rangle$. The support of $q_3$ is invariant
+by $v_0$ and disjoint from its translates by $v_1,v_2$. Modulo
+$\langle v_0,v_3\rangle$ at most two positions are possible and if
+both occur they differ by $v_1+v_2$. Consequently $n_3=4$ or $8$.
+In the latter case $v_4$ preserves the entire block, contributing
+sixteen to $q\cdot v_4q$, whereas $2n_4\le12$ by \eqref{eq:octbounds}.
+So $n_3=4$. The entries at infinity are also zero or two, paired by
+$v_0$, so $4\le n_4\le6$ gives $n_4=4$.
+
+On the normalized plane image the projection degrees are four.
+The sum of simultaneous multiplicities over the five equal-label
+crossings is $(n_3+n_4)/2=4$. If the image had genus zero, one projection
+would make at least eight odd visits to the five marked fibres by
+Riemann--Hurwitz. At most four can be simultaneous with equal labels,
+and at most two more unmatched. Indeed all branch vectors are $v_0$,
+so a branch is a singleton visit to 0, and conjugation interchanges
+the two projections. There are at most four branches on the base.
+Thus the base has genus one, and $D$ must be an unramified double
+cover. Forgetting $a$ gives a plane quartic on $F_3=0$, birational to
+that base, since $v_0$ is the stabilizer.
+
+Normalize signs so the two nodes at vertex 3 have $b=c=-1$, $d=0$,
+$T=1$ and $a=\pm\sqrt2$. The two points at infinity have $d=1$ and
+$a=\pm1$, with $b,c=\pm1$ fixed. We may reverse $d$ independently
+to make $b=-1$ there after rescaling. Substitution of these four points
+gives precisely the pencils
+\begin{equation}\label{eq:octplanes}
+            2T+(1+u)b+(1-u)c+2\epsilon d=0,
+                     \qquad \epsilon=1\text{ or }u ,
+\end{equation}
+including their limiting members.
+
+For finite $u$, substitute $b=1-z^2$, $c=2z$, $d=1+z^2$ into the
+resultant in $T$ of the displayed linear form with $F_3$.
+A simple zero of this binary octic gives a smooth point with odd
+branch order. For clarity, the discriminant, up to nonzero constants,
+has a common factor
+\[
+       (u^2-1)^4 (u^2-2u-1)^2(u^2+2u-1)^2
+\]
+and the remaining factors, respectively, are
+\begin{align*}
+ &u^8+20u^6-210u^4-92u^2+3481,\\
+ &u^4(u^2-2)^2(49u^8-780u^6+3918u^4+4u^2+9).
+\end{align*}
+The octic factors have no projective roots modulo three and eleven
+respectively. At $u=\pm1$, $F_3$ restricts to a square, excluding
+an integral quartic. For $\epsilon=u=0$ the branch polynomial is
+proportional to
+\[
+      (z^2+2z-1)^2(5z^4-12z^3+10z^2+12z+5),
+\]
+with four simple roots. At infinity the first pencil gives $b=c$,
+a diagonal. The other gives $c=b+2d$. On $b^2+c^2=d^2$ take $d=1$.
+The equations are now $2b^2+4b+3=0$ and $4T^4-4T^2-7=0$, with
+eight transverse intersections. Thus no remaining double cover can
+be unramified. This proves the proposition by the divisibility by
+four in Section~\ref{sec:canonical}.
+\end{proof}

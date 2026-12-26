@@ -1,0 +1,455 @@
+\section{Arithmetic on every plane quartic}
+\label{sec:four}
+We return to ordinary plane degree. The additional Picard information
+allows the cubic finiteness result to be strengthened by one degree.
+
+\begin{prop}\label{prop:quartic}
+Let $B$ be a geometrically integral plane quartic over $\Q$ with a
+smooth affine rational-distance point for the square. Every geometric
+component of its signed lift has genus at least two.
+\end{prop}
+
+\subsection{Parity data and their fields of definition}
+Let $\Gamma$ be the normalization, $h$ its genus, and $n$ the common
+degree of the two projections. The circular points have equal
+multiplicity $4-n$. The case $n\le2$ follows from
+Proposition~\ref{prop:bi}. Suppose $n=3$ or 4 and that a lift $D$
+has genus $g\le1$. Each component is defined over $\Q$ because above
+the given point all signs are rational, the cover is étale and each
+component has a point in the fibre. Its sign stabilizer $H$ has size
+$e=2^k$ as in \eqref{eq:rh}. Its canonical degree is $en$, divisible
+by four and at least eight by Sections~\ref{sec:canonical} and
+\ref{sec:six}. Here the lower bound uses the exclusion of the points
+on the classified low-genus curves. If $h=1$, Lemma~\ref{lem:real}
+gives $e\le2$. If $h=0$, every branch vector occurs in a conjugate
+pair because the $f_j$ are sums of squares. Thus at most two slots,
+in the terminology of Section~\ref{sec:cubics}, generate $H$, and
+$e\le4$. In this case $\Gamma\simeq\Pp^1_\Q$.
+
+For each of the five marks use $p_j,d_j$ as in the cubic argument,
+now including the mark at infinity. A slot is the set of one or two
+labels visited oddly without cancellation at a point and its complex
+conjugate. Let $c_j$ count its occurrences over the two slots, padding
+with empty slots. We have
+\[
+                p_j=d_j+c_j,\qquad p_j\equiv n\pmod2 .
+\]
+Write $m_j$ for the multiplicity of $B$ at a vertex, zero when absent.
+Set $m_4=2n-4$. In all five cases $m_j$ is the sum, over simultaneous
+visits, of the minimum of the two local orders. At a finite mark
+this is the multiplicity formula for a general line through the
+vertex. At infinity the polar degree of a general linear combination
+of $u,v$ is four, the sum of the maxima of the pole orders. Also
+\begin{equation}\label{eq:planecontacts}
+       m_j\equiv d_j\pmod2,\qquad
+       n_j:=\sum_l D E_{j,l}=e m_j .
+\end{equation}
+For the parity assertion nonreal points pair off and at a real point
+the two orders agree. For the second assertion, the node blow-up ideal
+is $(U,V,z)$ with $z^2=UV$, so its order is the minimum of the two
+base orders. Passing to the degree-$e$ cover multiplies the sum by $e$.
+
+\lead{The odd-degree vertex test}
+If $d_j$ is odd for $j<4$, then
+\begin{equation}\label{eq:vertexspan}
+                  v_{3-j}\in H+\langle v_j\rangle .
+\end{equation}
+Otherwise a binary linear functional annihilating the right side
+and nonzero at $v_{3-j}$ gives a product of the $f_l$, omitting $f_j$,
+which is a square geometrically. It is a square over $\Q$ by the
+given point. The simultaneous odd set is Galois stable, so an orbit
+of odd degree occurs. Evaluation there gives two in an odd-degree
+number field, impossible for a square.
+
+\lead{The two-label test}
+If two different slots occur, a slot $\{i,j\}$ with $i\ne j$ gives
+a unique ordered simultaneous odd point in the cell $(i,j)$.
+Its field of definition is contained in $\Q(i_{\rm c})$, where
+$i_{\rm c}^2=-1$. This uses the uniqueness on the normalization, even
+if the plane image is singular. For two finite labels and either
+of the remaining finite labels $l$ the value of $f_l$ is nonsquare
+there, by the calculation in Section~\ref{sec:cubics}.
+If the second slot does not contain infinity it must therefore
+contain both remaining labels. The same argument excludes a single
+two-label slot paired with the empty slot.
+
+A slot $\{i,4\}$ paired with a different slot is impossible. Among
+the three remaining finite indices two have equal bits on the other
+generator, and also on $v_i+v_4$. Their ratio $f_j/f_l$ is a square
+over $\Q(\Gamma)$. At the ordered point it takes the value
+$(\alpha_i-\alpha_j)/(\alpha_i-\alpha_l)$. The two sides of a square
+give $\pm i_{\rm c}$, while ratios involving the diagonal have norm
+two or one half. None is a square in $\Q(i_{\rm c})$.
+
+\subsection{Quartics through the circular points}
+Here $n=3$. The degree restriction forces $e=4$, $h=0$, and two
+distinct nonempty slots. Since $m_4=2$, $d_4$ is even and $c_4=1$.
+The two-label test forces a singleton at infinity. The other slot
+must be a finite opposite pair by \eqref{eq:vertexspan}. Indeed a
+singleton leaves two vertices opposite each other with neither bit
+accessible separately, and an adjacent pair fails the same test at
+either omitted vertex. Take the pair to be $\{0,3\}$.
+
+Use the normalized coordinates $s,t$ of Section~\ref{sec:six} in
+which the labels on the two lines are complex conjugates. The line
+$t=-s$ contains the two unmatched cells and vertices 1 and 2, each
+present by odd parity. Bézout forces all four intersections to be
+simple. In particular $p_1=p_2=1$. The harmonic obstruction of
+Section~\ref{sec:cubics} depends only on a cubic map from the rational
+normalization over $\Q(i_{\rm c})$. It excludes $p_j=1$ for all four
+finite marks. Hence one of $p_0,p_3$ is three and its vertex is a
+double point by \eqref{eq:planecontacts}. Choose vertex 0.
+
+Here and below we write $i$ for $i_{\rm c}$ in equations.
+The affine equation $F(s,t)$ has conjugate-transpose symmetry,
+total degree four and degrees at most three in each variable.
+Normalize $F(s,-s)=s^4-1$. The polynomial
+\[
+                    Q=\frac{F(s,t)+1-s^4}{s+t}
+\]
+has degree at most two in $t$. At $s=1,i,-i$ its binary quadratic
+discriminant must vanish. Indeed the odd intersection on the line
+has been removed. Every remaining visit has even total multiplicity
+in its target cell, including a pair counted together at a vertex.
+This reasoning uses the homogeneous fibre of degree three, so a
+double root at infinity is allowed.
+
+Here is an explicit reproduction of the elimination. Take coefficients
+$c_{ab}+i e_{ab}$ at $s^at^b$ for $a>b$ and conjugate coefficients at
+$s^bt^a$, with real $c_{aa}$ on the diagonal, all parameters rational.
+Set $c_{00}=-1$. Compare $F(s,-s)$ with $s^4-1$ and impose
+$F=F_t=0$ at $(-1,-1)$. Symmetry also gives $F_s=0$ there.
+The free variables are $(a,b,c,d,e)=(c_{21},c_{30},e_{30},c_{31},e_{31})$.
+For the six real and imaginary parts of the three discriminants,
+a Gröbner reduction in this order gives
+\begin{align*}
+   c=e&=0,\quad 2a+5d^3+30d^2+7d=0,\quad 2b+d^2+4d+1=0,\\
+     5d^4+32d^3+26d^2+8d+1&=0 .
+\end{align*}
+These four eliminations and the last polynomial reduce to zero
+modulo the discriminant ideal. The last polynomial has no root
+modulo seven and the leading coefficient is a unit there. This
+excludes projection degree three.
+
+\subsection{Quartics avoiding the circular points}
+Now $n=4$, so the pole divisors agree and there is no slot at
+infinity. Write $F$ again in $s,t$ coordinates. The coefficients
+of $s^4$ and $t^4$ are nonzero.
+
+\lead{Four square restrictions}
+First suppose that the four vertical restrictions $F(\xi,t)$,
+$\xi^4=1$, are all scalar multiples of squares. This includes $h=1$,
+when every odd point is simultaneous with the same label and their
+number in a fibre is even. It also includes two identical two-label
+slots, since the two unmatched visits to the same cell cancel in
+the polynomial restriction. In general the root multiplicity in the
+restriction is the sum of orders on the normalization.
+
+Complete the square in $t$ by matching coefficients in degrees four,
+three and two. The remainder has the form $L(s)t+M(s)$ with degrees
+at most three and four respectively. Both vanish at the four marks.
+The same holds horizontally by symmetry. Over $\kk$ we obtain
+\[
+                 F=Q^2+c(s^4-1)=R^2+d(t^4-1)
+\]
+for polynomials of degree at most two with $cd\ne0$ by irreducibility.
+If $c\ne d$ the difference of the two fourth-degree terms defines a
+smooth plane quartic. It cannot factor as $(Q-R)(Q+R)$. Thus $c=d$,
+and the two factors split the four lines $t^4-s^4$ into two pairs.
+After scaling and rotating by fourth roots of unity the binary leading
+form at $s=1$ is proportional to one of
+\[
+       \big(r(t^2-1)+t^2+1\big)^2+4r,\qquad
+       \big(r(t-1)(t-i)+(t+1)(t+i)\big)^2+4r ,
+\]
+with $r\ne0$. Their discriminants are $4096r^2(r+1)^8$ and
+$-1024r^2(r-1)^4(r+1)^4$. A zero would kill a pure fourth-power
+coefficient. Thus $F$, which is the binary leading form plus a nonzero
+constant, defines a smooth plane quartic of genus three. This is
+impossible.
+
+\lead{The remaining slots}
+The base now has genus zero. The two tests above leave the following
+possibilities after a symmetry:
+\begin{enumerate}
+\item Two copies of the singleton $\{0\}$.
+\item The two opposite pairs $\{0,3\},\{1,2\}$.
+\item The singletons $\{0\},\{3\}$.
+\end{enumerate}
+For example a single occurrence of a singleton fails
+\eqref{eq:vertexspan}. With distinct slots a two-label slot forces
+its complementary pair. For either distinct pattern
+\eqref{eq:vertexspan} forces opposition. There are just eleven
+possible slots including the empty one. The enumeration is also
+checked in \code{QuarticCases}.
+
+\lead{Repeated singleton}
+Here $H=\langle v_0\rangle$, $e=2$, $g=1$. The canonical degree is
+eight. The six character entries vanish by Galois invariance for the
+first four and invariance under $v_0$ for the last two. Write $q_j$
+for a block of eight node entries. The $m_j$ at finite vertices
+are even, at most two. The numerical conditions give
+\[
+ \sum\|q_j\|^2\le32,\quad n_4=8,\qquad
+ q\cdot v_jq\le2n_j\quad(1\le j\le4).
+\]
+The last inequalities use \eqref{eq:translate} with constant 16 and
+the fixed-divisor intersection at least $8-n_j$.
+Galois invariance makes $q_j$ invariant under $v_{3-j}$ for $j<4$.
+Consequently $q\cdot v_1q$ and $q\cdot v_2q$ both include at least
+$n_1+n_2$. Adding the two inequalities forces
+$q_4\cdot v_1q_4=q_4\cdot v_2q_4=0$.
+
+On the four classes modulo $\langle v_0,v_4\rangle$ the support of
+$q_4$ thus lies in one pair differing by $v_3=v_1+v_2$ modulo that
+subgroup. The entries are $x,y$, repeated twice each, with $x+y=4$.
+The $v_3$ inequality gives $4xy+n_0\le n_3\le4$. Hence $xy=0$.
+This uses all 32 units in the sum of squares and leaves no finite
+vertex hit. But a degree-four map from the line has at least eight
+odd visits in the five fibres by Riemann--Hurwitz. At most four are
+at infinity and just two are unmatched finite visits. This is a
+contradiction.
+
+\lead{Complementary pairs}
+In this case the two diagonal lines each contain their two vertices
+and the two cells of the other pair. All four vertices are therefore
+simple. At $s=\xi$ the two odd roots are $t=\pm\bar\xi$, with one
+double factor remaining. The coefficient of $t^3$ is linear in $s$,
+so interpolation gives
+\[
+          F=c(t^2-s^2)(t-As-B)^2+d(s^4-1),\qquad
+                     A,B\in\Q(i),\quad cd\ne0 .
+\]
+To see this, the linear coefficient of the monic residual square is
+determined by that of $t^3$ after dividing by the constant leading
+coefficient. Subtracting the first term leaves a multiple of $s^4-1$.
+Putting $s=t$ shows $d$ real. Conjugate-transpose symmetry now gives
+\[
+      c(t-As-B)^2+\bar c(s-\bar A t-\bar B)^2=d(t^2+s^2).
+\]
+The homogeneous linear parts are independent since the right side
+has rank two. Comparison in degree one forces $B=0$. For a binary
+quartic plus a nonzero constant, projection from the origin gives a
+cyclic degree-four cover of the direction line, with orders given by
+the root multiplicities of the binary form. Among integral cases only
+partition $(3,1)$ gives genus zero. Indeed $(1,1,1,1)$ gives three,
+$(2,1,1)$ gives one, and even partitions split.
+Here the binary form at $s=1$ is $c(t^2-1)(t-A)^2+d$, with derivative
+$2c(t-A)(2t^2-At-1)$. A triple root requires $A^2=-8$, impossible
+over $\Q(i)$.
+
+\subsection{Two opposite singletons}
+Take the singletons to be 0 and 3. The vertex multiplicities $m_0,m_3$
+are odd, $m_1,m_2$ are even. The genus defect of a rational quartic is
+three. A triple point uses this entire budget, so all other vertices
+would then be smooth or absent.
+
+\lead{Excluding a triple vertex}
+Suppose $m_0=3$, $m_3=1$ after symmetry. We have
+$H=\langle v_0,v_3\rangle$, $e=4$, $g=1$ and the six character entries
+vanish as in the repeated singleton case. At vertex 0 the node entries
+are $2a,2b,2c,2d$, each repeated twice, where $a+b+c+d=3$.
+Indeed the sign of the opposite root is free under $H$. On a branch
+of multiplicity $m$ the total intersection $4m$ splits equally
+between this pair of node signs, while the signs of the two adjacent
+roots are fixed. Order the four possibilities by the two adjacent
+bits $00,01,10,11$. At vertex 3 the same description has sum one.
+Write $z=0$ or 1 for the contribution in its even bit-parity group
+before multiplying by two. At infinity the entries are $w,4-w$
+repeated four times each, according to the parity of the same two bits.
+
+In fact $w$ is even. Subtract $2K$ to remove the two fibre coordinates.
+All finite node entries are even and, in the nine-dimensional residual
+binary space of Section~\ref{sec:pic}, the only word supported at
+infinity is zero. This last check takes the projection to the first 32
+bits of the 512 words, or the test in \code{QuarticCases}.
+Intersection with the two types of lifts of the first diagonal gives
+$a+d+z+w=4$, since the two complementary sums are each at most four
+and add to eight. The sum of squares gives
+\[
+      8(a^2+b^2+c^2+d^2+1)+4(w^2+(4-w)^2)\le96 .
+\]
+For $w=0$ or 4, all three units at vertex 0 would have to occupy
+two positions, but the inequality forces three distinct positions.
+For $w=2$ the translates by $v_1,v_2$ both have intersection at least
+16 with $D$, by the fixed marked curves. Thus $q\cdot v_jq\le32$
+for these $j$. The infinity contribution is already 32. Consequently
+$ab+cd=ac+bd=0$, forcing $a+d$ to be zero or three. This contradicts
+$a+d+z=2$.
+
+\lead{No double vertex}
+Now $m_0=m_3=1$. If $m_1=m_2=0$, the two fibres of $u$ over $1,i$
+are even. On the rational normalization the ratio
+\[
+                    i\,(u-1)/(u-i)=\sigma^2
+\]
+is a square over $\Q(i)$, since its value at vertex 0 is one.
+Take the two rational preimages of vertices 0 and 3 to zero and
+infinity, choose $\sigma(0)=1$ and write $\sigma(\infty)=j=\pm i$.
+Then
+\[
+                \sigma(w)=\frac{ja w^2+bw+c}{a w^2+dw+c},
+                   \qquad ac\ne0 .
+\]
+The two fibres of $u$ at the singleton vertices each have exactly two
+odd points. In the corresponding two pairs of quadratic fibres of
+$\sigma$, the ones containing zero and infinity already have a simple
+point. Thus the other two fibres, with values $-1,-j$, must have
+double roots. This gives
+\[
+       (b+d)^2=8(1+j)ac,\qquad (b+jd)^2=8j(1+j)ac .
+\]
+Their quotient makes $j$ a square in $\Q(i)$, impossible.
+
+\subsection{The remaining quartic eliminations}
+It remains that one or both of vertices 1 and 2 are double. Rotate
+the $s,t$ coordinates oppositely by fourth roots of unity, preserving
+conjugation, so the two square fibres are at $s=\pm1$ and $(1,1)$
+is a double vertex. The singleton vertices are now $(i,-i),(-i,i)$.
+Each of the two square restrictions has the form of a square times
+its common nonzero leading coefficient. They have the same choice
+of leading square root.
+
+More precisely we may multiply the entire equation by a rational scalar
+and use the following notation, where $z=p+iq$, $a=x+iy$ and
+$p,q,x,y\in\Q$ are auxiliary coefficients:
+\begin{align}
+ U(t)&=\big(z(t^2-1)+a(t-1)\big)^2, \notag\\
+ V(t)&=\big(z(t^2-1)+b(t-1)+\epsilon\bar a(t+1)\big)^2 ,
+     \qquad \epsilon=\pm1 . \label{eq:twofibres}
+\end{align}
+Here $F(1,t)=U(t)$, $F(-1,t)=V(t)$.
+If $(-1,-1)$ is absent set $F(-1,-1)=4$ and use $b=1$,
+changing both root signs as necessary. The monic square roots have
+Gaussian rational coefficients by comparing the two leading terms
+after the leading coefficient. Thus this normalization makes $z$
+Gaussian rational. If both vertices are double then $b=0$.
+The value $F(1,-1)$ cannot vanish in that case, since both off-diagonal
+points would be additional singularities by the vertical and horizontal
+square restrictions. If the original common leading coefficient is
+$c$, comparison of these nonzero conjugate values shows
+$c/\bar c=\gamma^2$ for $\gamma\in\Q(i)$ of norm one. Write
+$\gamma=z_0/\bar z_0$, taking $z_0=1+\gamma$ unless $\gamma=-1$,
+when one takes $i$. Thus $c/z_0^2$ is rational. This gives the claimed
+normalization, and in this case one may take $\epsilon=1$ by multiplying
+both roots by $i$ and $F$ by $-1$. In either case the off-diagonal
+values impose precisely the sign in \eqref{eq:twofibres}.
+
+Define $J(s,t)=((1+s)U(t)+(1-s)V(t))/2$. By the four restrictions
+the full equation is necessarily
+\begin{align}
+ F(s,t)={}&J(s,t)+\bar J(t,s)
+       -\tfrac12\big((1+t)J(s,1)+(1-t)J(s,-1)\big) \notag\\
+       &+k(s^2-1)(t^2-1),\qquad k\in\Q . \label{eq:interp4}
+\end{align}
+The bar conjugates coefficients. Indeed the remainder is divisible
+by the four lines and has total degree at most four.
+Use $F(i,-i)+F(-i,i)=0$ to solve for $k$. The difference of the
+two values, in the order $i,-i$, is
+\[
+      -32qx\quad (b=0),\qquad
+      \begin{cases}
+       -8y(4p+1)& b=1,\ \epsilon=-1,\\
+       -8(4qx-y)& b=1,\ \epsilon=1.
+      \end{cases}
+\]
+For $j=i,-i$ take the discriminant of $F(j,t)/(t+j)$ as a cubic
+and use its real and imaginary parts, in that order. Call these four
+rational polynomials $E_0,\ldots,E_3$. They all vanish, since the
+vertex is simple, with one further odd visit in the fibre. Removing
+the simple root must leave a multiple root.
+
+\lead{Two double vertices}
+Here $a\ne0$. If $x\ne0$ set $x=1,q=0$. Dividing the four polynomials
+by $p^2$ gives the unit ideal, and $p=0$ would give $z=0$.
+Otherwise set $x=0,y=1$. At $q=0$ the equation is a square.
+The resultant in $p$ of $E_0/q^2,E_1/q^2$ has, up to scalars and
+multiplicities, the factors
+\[
+ \begin{gathered}
+ q,\quad 4q+1,\quad 2q^2+10q-1,\qquad 24q^3-424q^2-194q-25,\\
+                    32q^4-64q^3+40q^2+12q-1 .
+ \end{gathered}
+\]
+Only $q=-1/4$ remains over $\Q$. The specialized gcd forces $p=0$,
+and the equation then contains $(s-t)^2$.
+
+\lead{One double vertex}
+Here $b=1$. We include the reduction instructions for the larger
+resultants to make the finite computation independently reproducible.
+The script \code{audit/plane\_quartics.py} starts at
+\eqref{eq:twofibres}, without precomputed eliminants.
+The three rows give the substitutions, the common divisor removed
+from the four $E_j$, the two elimination variables, and the common
+divisor $H$ of the first nonzero resultants up to a scalar.
+\[
+\begin{array}{c|cclcc}
+ &\epsilon&\text{Substitution}&\text{Divisor}&\text{Variables}&H\\ \hline
+ 1&-1&y=0&(4p+1)^2&q,x&p^4\\
+ 2&-1&p=-1/4&y^2&y,x&1\\
+ 3&1&y=4qx&1&q^2,p&px(x+1)
+\end{array}
+\]
+Clear the denominators of the divided polynomials separately by
+positive least common denominators and call the results $A,B,C,D$.
+Use $A+C,A-C,B+D,B-D$. In row 3 divide the second and third by $q$
+and write all four in $q^2$. Cases of zero divisors are handled below.
+Take the six pairwise resultants in the first variable in lexicographic
+pair order. Drop identically zero results, divide by $H$, and take
+squarefree parts. Number this list from zero, with lengths $5,6,6$.
+Take two more resultants in the second variable using the index pairs
+below, then the squarefree part of their gcd. We record the degrees
+of the two resultants, all rational zeros of the gcd and the degrees
+of its remaining irreducible factors.
+\[
+\begin{array}{c|ccccc}
+  &\text{Pairs}&\text{Degrees}&\text{Variable}&
+        \text{Rational zeros}&\text{Other degrees}\\ \hline
+  1&(2,3),(1,3)&117,126&p&-1/4&9,12\\
+  2&(0,1),(0,4)&440,416&q&\varnothing&2\\
+  3&(1,4),(3,4)&799,832&x&-1,0,1&2,38
+\end{array}
+\]
+Only the implication from a common affine zero to zero resultant
+is used. Leading coefficient drops therefore introduce no exclusions.
+
+Here are the exceptional and specialization checks. They also specify
+the smaller Gröbner computations, all in characteristic zero.
+\begin{itemize}
+\item In rows 1 and 2, $p=-1/4,y=0$ gives a square. Row 1 at $p=0$
+gives the unit ideal after division by $q^2$, with $q=0$ disallowed
+since $z\ne0$.
+\item In row 3 at $q=0$ divide by $p^2$. A lexicographic basis
+with $p$ first has a last polynomial in $x$ with rational roots
+$0,-1$ and other factor degrees 2 and 26. At $p=0$ divide by $q^2$.
+The ideal then contains $q$.
+\item In row 3 at $x=0,-1,1$ respectively divide by
+$(4p+1)^2,(4p-1)^2,1$. The two zero-divisor cases give reducible
+equations with a squared linear factor. The last lexicographic
+polynomial, with $p$ first, has only $q=0$ as a rational root in
+each case. At $q=0$ the gcd of the divided equations has only $p=0$
+as a rational root.
+\end{itemize}
+The nonlinear factors used in these tests and the degree-three
+projection test have elementary modular certificates. In order of
+the coefficient rows of \code{QuarticWitnesses} the pairs
+(degree, modulus) are
+\[
+ (4,7),(2,5),(3,7),(4,5),(9,11),(12,7),(2,3),(2,3),(38,11),(26,7).
+\]
+Homogenization has no nonzero zero modulo the indicated prime, which
+excludes rational roots in lowest terms. The symbolic computation
+checks the complete coefficient rows against the ones tested in Lean.
+This finishes Proposition~\ref{prop:quartic}.
+
+\begin{cor}\label{cor:four}
+Every fixed plane curve over $\Q$ of degree at most four contains
+only finitely many rational-distance points for the square.
+\end{cor}
+\begin{proof}
+Apply Corollary~\ref{cor:cubic} to the lower-degree components and the
+same normalization and descent argument, using
+Proposition~\ref{prop:quartic} for a quartic component. The finitely
+many singular points of the reduced plane curve are included separately.
+This completes the plane degree-four assertion.
+\end{proof}

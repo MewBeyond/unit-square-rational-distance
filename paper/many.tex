@@ -1,0 +1,278 @@
+\section{Complete classification for seven or more centres}
+\label{sec:many}
+The preceding rigidity and a direct argument with nine labels
+classify the entire low-genus locus in this range. We use no arithmetic
+height theorem and no lower bound for symmetric differentials.
+
+In the Euclidean plane with one point $\infty$ adjoined, let
+$\Sigma=\{P_0,\ldots,P_{r-1},\infty\}$. A generalized circle $B$
+means a circle of positive radius or a line completed by $\infty$.
+Write $\tau_B$ for inversion in the circle, exchanging its centre and
+$\infty$, or reflection in the line, fixing $\infty$. Define $k(B)$
+to be the number of two-element orbits of $\tau_B$ meeting $\Sigma$.
+An orbit counts once even if only one point is marked. Fixed points
+contribute zero.
+
+\begin{prop}\label{prop:many}
+For $r\ge7$ the low-genus curves on $\St_r$ consist exactly of the
+$\ell$ node fibres and the components over generalized circles
+with $k(B)\le2$. All such $B$ are defined over $\Q$. The table gives the
+counts, genera and canonical degrees over each $B$.
+\[
+\begin{array}{c|ccc}
+ k(B)&\text{number}&\text{genus}&\text{degree per curve}\\ \hline
+ 0&2^r&0&r-3\\
+ 1&2^{r-1}&0&2(r-3)\\
+ 2&2^{r-2}&1&4(r-3)
+\end{array}
+\]
+There are at most two such images for $7\le r\le9$ and at most one for
+$r\ge10$. The bounds are sharp, even for images carrying infinitely
+many rational-distance points.
+\end{prop}
+
+\begin{proof}
+The exceptional curves are already accounted for. An unmarked ruling
+has lift genus $1+2^{r-2}(r-3)$ and a marked one has lift genus
+$1+2^{r-3}(r-4)$, both too large. Let $\Gamma\subset Q$ be the
+image of any remaining curve of genus $g\le1$. On its normalization
+of genus $h$ let $a\ge b>0$ be the two projection degrees, interchanging
+the factors if necessary. Let $B_0$ denote the branch count in
+\eqref{eq:rh}, so $B_0\le4-4h$.
+
+\lead{Nine labels}
+For $r=7$ Proposition~\ref{prop:eightlabels} gives $a=b=1$.
+For $r\ge8$ here is a shorter argument. Choose any nine labels and consider the preimages of their first
+coordinates. At label $i$ write $p_i$ for the number of odd local
+degrees. Let $c_i$ count the points among those visits at which
+the second coordinate also visits label $i$ with odd degree.
+Each other odd visit produces a nonzero branch vector. Thus
+$\sum(p_i-c_i)\le B_0$. Since $e-(e\bmod2)\le2(e-1)$, the
+ramification of the first projection gives
+\begin{equation}\label{eq:nine}
+ 9a-\sum p_i\le2(2a+2h-2),\qquad
+                      N=\sum c_i\ge5a .
+\end{equation}
+At each of these diagonal grid points there are at least $c_i$
+branches of $\Gamma$. They contribute at least $\binom{c_i}{2}$
+to its genus defect, since distinct local branches meet with
+multiplicity at least one. Hence by Cauchy--Schwarz
+\[
+  N^2-9N\le 9\sum c_i(c_i-1)
+          \le18\big((a-1)(b-1)-h\big)\le18(a-1)^2 .
+\]
+For $a\ge3$ this contradicts $5a(5a-9)>18(a-1)^2$.
+If $a=2$ each $p_i$ is zero or two. Every $c_i=1$ now costs an
+unmatched branch, and $c_i=2$ costs at least one unit of genus
+defect. Therefore $N\le B_0+2((a-1)(b-1)-h)\le6<10$.
+It follows that $a=b=1$.
+
+\lead{From a projectivity to a reflection}
+The image is the graph of a projectivity $M$ from the $u$-line to
+the $v$-line. Each label with $M(\alpha_i)\ne\beta_i$ contributes
+a branch at its first coordinate. This includes the convention at
+infinity. Thus at least $r-3\ge4$ labels are fixed matches.
+The graph is a hyperplane section of $Q$. Three of the corresponding
+rational points determine this hyperplane uniquely, since a line on
+$Q$ is a ruling and no two of them share a ruling. Over the real plane
+its equation is
+\[
+        q(x^2+y^2)+A x+B' y+C=0,
+\]
+with rational coefficients. It is a line or a circle through distinct
+real points. The function $u\mapsto\overline{M(u)}$ is its reflection
+or inversion. This follows directly by solving
+$2quv+(A-iB')u+(A+iB')v+2C=0$ for $v$.
+
+A nonfixed orbit with one marked member $j$ contributes two copies
+of $v_j$ in the branch list. With two members $j,l$ it contributes
+two copies of $v_j+v_l$. Distinct orbits have disjoint supports among
+the labels. The vectors are independent after taking one per orbit,
+since the only relation among all labels uses every one and there is a
+fixed mark. Conversely $k(B)\le2$ leaves at least $r-3$ fixed marks,
+so the same computation applies. Now $B_0=2k(B)$ and
+$e=2^{k(B)}$. Formula \eqref{eq:rh} and $HC=2e$ give the table.
+
+\lead{How many images can occur?}
+Two distinct candidates share at most two fixed marks, while each
+misses at most four. For $r+1\ge11$ this is impossible. For $r=8,9$
+we claim that two candidates must together contain all the marks.
+Otherwise counting forces nine marks, with five on each candidate,
+two common, and one on neither. Let the candidates be $B_1,B_2$.
+The four marks off $B_1$ must form two complete pairs under
+$\tau_{B_1}$. Three of the four lie on $B_2$, so two are paired
+with one another. Their images, together with the two fixed common
+marks, show that $\tau_{B_1}(B_2)=B_2$, since generalized circles
+are determined by three points. This contradicts the pairing of the
+remaining point of $B_2$ with the mark outside both.
+Any third candidate would therefore contain at most four marks, too
+few.
+
+\lead{The eight-mark bound}
+Suppose now $r=7$. A candidate fixes at least four marks. One
+fixing exactly four must pair the remaining four, so its reflection
+or inversion preserves the whole set. Call its fixed set $A$.
+If a second candidate fixes at least five marks, it can meet $A$
+in two marks only by fixing at least three of the four outside $A$.
+Two of those three must be paired by the first involution. This
+forces the second circle to be preserved, since it already contains
+a common fixed mark. Hence in the two-mark intersection case the
+second candidate fixes all four outside $A$, and therefore six in
+total. If two candidates both fix at least five marks they necessarily
+fix five each and together cover the eight marks. No third can fix
+five, nor can it fix four since it could then share at most one with
+each of these two.
+
+Finally two distinct candidates fixing four each must have disjoint
+fixed sets among the marks. If they share just one, the same pairing
+argument would preserve the second circle, leaving an odd number
+of nonfixed marks on it. If they share two, send these to $0,\infty$
+by a projectivity over $\Q(i)$ on the first sphere. The two circles
+become distinct lines through zero and both involutions become
+reflections in them. Their product is multiplication by a nontrivial
+root of unity in $\Q(i)$ of order dividing six, since it permutes
+the other six marks freely in cycles of that order. Hence it is $-1$.
+The lines are perpendicular and each reflection preserves both
+lines. The two marks off both lines must be exchanged by both
+reflections, contradicting that the product fixes neither.
+Two disjoint four-element sets exhaust the marks, so a third
+candidate could fix at most two on each, forcing four in total,
+inconsistent with disjointness. This proves all upper bounds.
+\end{proof}
+
+The classification is an algorithm. A successful image contains a
+triple among \emph{any seven} marks. Compute the $35$ hyperplanes
+from these triples, discard duplicates and count nonfixed orbits.
+The program \code{audit/many.py} checks the answers again by
+independent branch masks.
+
+
+\subsection{Arithmetic on the candidates}
+Here we ask for rational \emph{coordinates} and rational distances.
+This convention matters for collinear centres. We can ignore the finite
+set of marked points when testing infinitude.
+
+\lead{A line}
+A rational unit direction exists exactly when $A^2+(B')^2$ is a
+rational square. Otherwise there is no solution away from the centres
+on the line, since it contains a marked finite point. With a rational
+orthonormal frame along the line the only remaining equations are
+\[
+                   w_j^2=(t-a_j)^2+b_j^2,\qquad b_j\ne0 ,
+\]
+one for each nonfixed orbit. Reflected points give identical equations.
+There are infinitely many solutions with zero or one equation, using
+the rational point at infinity on the conic. Two equations give a
+genus-one curve with rational points at infinity. Its affine solutions
+are infinite precisely when the rank is positive.
+
+\lead{A circle}
+Let $O$ be its centre, $\rho$ its squared radius and $P_0$ a marked
+point on it, reindexing here. Parametrize it by rotating $P_0-O$ by
+the complex number $(1-t^2+2it)/(1+t^2)$. At another fixed mark
+of parameter $s$ the squared distance function is
+\[
+                \frac{4\rho(t-s)^2}{(1+t^2)(1+s^2)},
+\]
+with limiting value $4\rho/(1+t^2)$ for the antipode $s=\infty$.
+Thus the constant tests are that
+$|P_j-P_0|^2/\rho$ be a rational square for every other fixed mark,
+and that $\rho$ be a square if $O$ is marked. For each marked pair
+$P,P'$ interchanged by inversion, both finite and different from $O$,
+one must also have $\rho/|P-O|^2$ square since this is the ratio
+of the two squared distance functions. Failure of any test excludes
+all nonmarked solutions.
+
+Once these tests pass, the orbit containing the label $\infty$
+leaves the equation $w^2=\rho/(1+t^2)$. This conic in $(w,wt)$ has a
+rational point given by the vector $P_0-O$. Thus one orbit suffices
+for infinitude. With a second orbit adjoin the square root of the
+distance function squared to one representative of that orbit.
+The resulting connected cover has genus one, by the same two
+independent branch vectors. Infinitude is equivalent to a rational
+point on its smooth model and positive Jacobian rank. The constant
+tests alone do not decide this last condition.
+
+\subsection{Sharpness over the rationals}
+For $r\ge10$ take distinct integral points on a coordinate axis.
+For eight centres take
+\[
+       (\pm5,0),\ (\pm9,0),\ (0,\pm5),\ (0,\pm9).
+\]
+For seven remove $(9,0)$, and for nine add $(0,0)$ to the eight.
+Each coordinate axis has two nonfixed orbits.
+The same rational equations on both axes are
+$u^2=t^2+25,\ v^2=t^2+81$.
+We give an infinite sequence, including a check that its coordinates
+cannot repeat. Start with
+\[
+                  (p,U,V,q)=(2079,3329,5121,520)
+\]
+and take $(t,u,v)=(p,U,V)/q$. Iterate
+\[
+\begin{aligned}
+ p'&=p^4-2025q^4, & q'&=2pUVq,\\
+ U'&=p^4+50p^2q^2+2025q^4,&
+ V'&=p^4+162p^2q^2+2025q^4 .
+\end{aligned}
+\]
+Substitution proves $U'^2=p'^2+25q'^2$ and $V'^2=p'^2+81q'^2$.
+The first three entries remain odd, while the exponent of two
+in $q$ increases by one each step. Hence the reduced denominators
+have strictly increasing $2$-parts. This proves sharpness without
+a rank computation.
+
+\subsection{Why six centres do not suffice}
+There is an example with infinitely many rational-distance points
+on a hyperbola. Take the six distinct centres
+\[
+  \pm(1/2,1/2),\qquad\pm(1/40,5),\qquad\pm(1/72,9)
+\]
+and the curve $xy=1/8$. The squared distances on this curve are
+\[
+ (x+y\mp1/2)^2,\qquad
+ (x-a)^2\frac{x^2+b^2}{x^2}\quad
+   \text{for } ab=1/8,\ b=\pm5,\pm9 .
+\]
+The first identity uses $2xy=1/4$. For the second use
+$x(y-b)=-b(x-a)$. Both maps $x\mapsto x\pm i/(8x)$ have degree
+two. The two independent square classes have branch pairs
+$\{\pm5i\},\{\pm9i\}$. Thus \eqref{eq:rh} gives sixteen genus-one
+curves of canonical degree $3\cdot4\cdot4/2=24$ each. Take $x=t$
+from the preceding sequence. These parameters are nonzero and yield
+infinitely many rational points at rational distances from all six
+centres. A finite union of lines and circles can contain only finitely
+many of them, by intersection with the hyperbola. In particular seven
+is the sharp threshold even for this arithmetic application.
+
+\lead{A contrast in arithmetic}
+For the six centres
+$(0,0),(1,0),(-3,\pm4),(-3/25,\pm4/25)$ the quartic
+\[
+        \big((x+1)^2+y^2\big)^2=16(x^2+y^2)
+\]
+also gives sixteen genus-one lifts. Indeed put $M(t)=(t+i)/(1+it)$,
+$u=t^2,\ v=M(t)^2$. This gives the displayed equation, equivalently
+$(1+u)^2(1+v)^2=16uv$. The parametrization is birational since
+$M(t)^2\ne M(-t)^2$. Its image has bidegree $(2,2)$ with disjoint
+pole sets, hence is the whole quartic. The first two squared distances
+are squares up to constants. The other marks have first coordinates
+$z^2$ with $z=1+2i,-1+2i$ and their reciprocals. For each $z$ the
+squared distance is a nonzero constant times
+\[
+               \frac{(t-z)^2(t+z)(t+1/z)}{(1+it)^2}.
+\]
+This gives the same rank and branch count. However if $d$ is the
+distance to the origin, the squared distance to $(1,0)$ is
+$2(d-1)^2$. Rationality of both distances forces $(x,y)=(1,0)$,
+whose squared distance to $(-3,4)$ is $32$. Thus this quartic gives
+no solution.
+
+\lead{A finiteness consequence}
+If the classification finds no candidate, every affine signed
+$K$-point lies outside the union of curves with infinitely many
+$K$-points. The effective bound of Section~\ref{sec:moving} then
+covers all of them under its separate arithmetic hypotheses.
+The same conclusion holds if all candidates have only finitely many
+affine signed $K$-points. Neither consequence applies the
+classification to the square, which has only five labels.

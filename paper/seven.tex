@@ -1,0 +1,240 @@
+\section{Rigidity at eight marked pairs}
+\label{sec:seven}
+We now vary the centres. The next result will give a complete
+classification for seven or more rational centres. With eight or more
+centres a shorter algebraic argument suffices. Readers interested in
+that range alone can proceed to Section~\ref{sec:many}.
+
+\begin{prop}\label{prop:eightlabels}
+Consider seven distinct rational centres and include infinity as an
+eighth mark on both lines. If a curve of genus at most one on
+$\St_7$ maps nontrivially to both lines, its image in $Q$ is a
+graph of bidegree $(1,1)$.
+\end{prop}
+\begin{proof}
+Let $Z$ be the normalization of its integral image $\Gamma\subset Q$.
+Use $U,V$ for the two maps from $Z$, of degrees $a\ge b>0$
+after interchange, and let $h=g(Z)$. Write $B_0$ for the branch
+count in \eqref{eq:rh}. In particular $B_0\le4-4h$.
+The marks on the two lines are complex conjugates, including the pair
+$(\infty,\infty)$. This proof concerns all \emph{geometric} curves.
+No reality of $\Gamma$ is assumed.
+
+\subsection{The equality case of ramification}
+Let $p_i$ count the points of odd local degree in the $i$th marked
+fibre of $U$. Among them let $c_i$ count the points where $V$ also
+visits its corresponding mark with odd degree. Put $N=\sum c_i$.
+Each unmatched odd visit gives a nonzero branch vector. Since
+$e-(e\bmod 2)\le2(e-1)$ for every local degree $e$, we obtain
+\[
+ 8a-\sum p_i\le 2(2a+2h-2),\qquad
+ \sum(p_i-c_i)\le B_0,\qquad N\ge4a.
+\]
+At least $c_i$ branches meet at each corresponding grid point.
+The genus defect there is at least $\binom{c_i}{2}$. Put
+\[
+  \epsilon=(a-1)(b-1)-h-\sum_i\binom{c_i}{2}\ \ge0 .
+\]
+This is the remaining genus defect after charging each pair once.
+Expanding squares gives
+\begin{equation}\label{eq:budget8}
+ \sum_i(c_i-a/2)^2+(a-1)(N-4a)+2(a-1)(a-b)+2h+2\epsilon=2 .
+\end{equation}
+If $a=2$, then $p_i\in\{0,2\}$. A value $c_i=1$ costs an unmatched
+visit and $c_i=2$ costs a unit of genus defect. Thus $N\le4+2=6<8$.
+
+Suppose $a\ge3$. The identity forces $a=b$, $N=4a$ and
+$\epsilon\le1$. For $a=3$ use also that each square on the left
+is at least $1/4$. Every $c_i$ is positive, since a zero would
+contribute more than two. We now have equality in every ramification
+bound for both projections. Thus
+\begin{itemize}
+\item all ramification is simple and over marks, and every odd visit
+has local degree one,
+\item $B_0=4-4h$, and the two sets of odd visits on $Z$ coincide.
+Outside the $N$ matched visits there are precisely $B_0$ visits
+with two different labels.
+\end{itemize}
+Indeed each projection uses all $B_0$ points for its own unmatched
+odd visits. In particular an even visit to a mark cannot occur together
+with an odd visit to any mark.
+
+\subsection{A graph of geodesic arcs}
+Identify the first line with the Riemann sphere and use $W=\overline V$
+as an antiholomorphic map to that same sphere. Give the sphere a
+metric of curvature $-1$ with angle $\pi$ at the eight marks.
+For this take the smooth double cover branched at the marks. It has
+genus three, so uniformization supplies its canonical hyperbolic
+metric. The deck involution preserves this metric and the quotient has
+the stated angles.
+
+The pullbacks by $U,W$ coincide. In fact both have cone angle $\pi$
+exactly at the common odd visits, and are smooth elsewhere, including
+the simple ramification points. On the smooth normalized pullback by
+$U$ of the double cover, the two metrics therefore extend as smooth
+conformal metrics of curvature $-1$. At a simple visit this just uses
+a square-root coordinate, which removes the cone for both maps.
+Uniqueness on the compact cover proves the assertion. This uses only
+ordinary uniformization, without a uniformization assumption for
+singular metrics.
+
+At a matched visit, $W\circ U^{-1}$ for that local branch is an
+orientation-reversing local isometry fixing the cone point. In the
+double chart it lifts to an orientation-reversing isometry fixing the
+origin. Indeed the two maps are unramified in ordinary coordinates
+and the ratio of the nonvanishing local units has a local square
+root after conjugation. In the disk the lift is a reflection, as seen
+in geodesic polar coordinates. In the quotient the two perpendicular
+axes obtained from the two lifts give a fixed arc through the cone
+point, with two half-arcs. In an ordinary complex coordinate these
+are the two sides of a smooth real arc, by the squaring map.
+
+Consequently $\Gamma$ contains a real arc for the involution
+$(u,v)\mapsto(\bar v,\bar u)$. It is invariant under this involution,
+since distinct integral curves have finite intersection. On $Z$ the
+induced real structure fixes every matched visit, by the same local
+argument on each branch. In particular unmatched visits are paired in
+opposite directions. The fixed locus on $Z$ is a compact smooth real
+one-manifold. There are no further fixed points over marks. Such a
+point would require two even visits to the same label. Its branch of
+multiplicity at least two would meet an already counted branch with
+multiplicity at least two, exceeding $\epsilon$.
+
+Project this fixed locus by $U$. Away from the marks it is immersed
+and geodesic, since the local isometry there is also a reflection.
+Any additional crossing is a singular point of $\Gamma$, as two
+different fixed points with the same $U$ also have the same $V$.
+There are at most $\epsilon$ such crossings and they can only be
+ordinary double points. Overlaps of open arcs from different branches
+are impossible by birationality. At a mark the outgoing rays are
+distinct, since equal geodesic rays would similarly coincide on an
+interval.
+
+We have an embedded finite graph on the sphere. Take the eight marks
+and the $n\le1$ additional crossings as vertices, omitting any
+components without vertices. The valences at the marks are $2c_i$
+and at the extra vertices four. Thus the numbers of vertices and
+edges are
+\[
+                         v=8+n,\qquad e=4a+2n.
+\]
+Even for a disconnected graph one has $e\le3v-6$ here. Cut the
+sphere along the graph. A disk face has at least three edge sides,
+counted with repetitions. Its interior has curvature $-1$ and no cone
+points. Gauss--Bonnet gives area $(m-2)\pi$ minus the sum of the
+interior angles for $m$ sides. This calculation applies to the cut
+surface, using the local sectors at its corners, even for a repeated
+vertex. Each other face has nonpositive Euler characteristic. Hence
+$3(2-v+e)=3\sum\chi(\text{face})\le2e$. It follows that
+\[
+                        4a\le18+n\le19.
+\]
+Only $a=3,4$ remain.
+
+\subsection{Bidegree three}
+Now \eqref{eq:budget8} gives $h=\epsilon=0$ and four $c_i=2$,
+four $c_i=1$. Each double label uses one of the four unmatched
+visits, since $p_i$ is odd. The four therefore form two transpositions.
+Apply conjugate changes of coordinates on the two spheres, placing
+the two pairs at $0,\infty$ and $1,t$ on the first sphere.
+Write $F$ for the bihomogeneous equation of $\Gamma$ and evaluate at
+infinity by taking the leading homogeneous coefficient. Then
+\[
+        F(1,v)=R(v-1)^2(v-\bar t),\qquad
+        F(t,v)=S(v-\bar t)^2(v-1)
+\]
+with $RS\ne0$. Also $F(u,0)$ is a nonzero multiple of $u^2$ and
+$F(u,\infty)$ a nonzero multiple of $u$. Taking ratios at $t,1$
+gives $(S/R)\bar t=t^2$ and $S/R=t$, so $t$ is real. The diagonal
+of bidegree $(1,1)$ then contains the four double points. This
+requires intersection at least eight, exceeding six.
+
+\subsection{The two quartic patterns}
+For $a=4$, the integers $c_i-2$ have sum zero and sum of squares
+at most two. Either they are all zero, or there is a single $+1$
+and a single $-1$. If they are all zero and $h=0$, exactly two
+labels have two unmatched visits each, by parity. The opposite
+pairing would give two extra double points at the two unequal
+crossings, more than $\epsilon=1$. Thus there are two possibilities.
+\begin{enumerate}[label=(\roman*)]
+\item $h=1$, all $c_i=p_i=2$. Every marked fibre of $U$ consists
+of two matched points and a simple ramification point.
+\item $h=0$, with $c_A=3$, $c_B=1$ and all other $c_i=2$.
+The unmatched visit counts are one at $A$, one at $B$ and two
+at another label $C$. Indeed $B$ cannot have three partners among
+only four visits paired without loops. Thus $C$ pairs with $A$ and
+$B$ separately. The five remaining labels have the fibres of (i).
+\end{enumerate}
+In both cases $\epsilon=0$. All matched branches are transverse and
+there are no other singularities.
+
+Write $F(u,v)=a_0 v^4+a_1v^3+a_2v^2+a_3v+a_4$ in the finite
+$v$-chart, with the $a_i$ binary quartics in $u$. Its binary
+discriminant in $v$ satisfies the identities
+\begin{align*}
+ I&=12a_0a_4-3a_1a_3+a_2^2,\\
+ J&=72a_0a_2a_4+9a_1a_2a_3-27a_0a_3^2-27a_1^2a_4-2a_2^3,\\
+ 27\Delta&=4I^3-J^2 .
+\end{align*}
+These follow by expansion, or see [Cr]. The degrees in $u$ are
+$8,12,24$. A double root with no triple root gives $I\ne0$, by
+moving this root to zero. At an ordinary $c_i$-fold point the
+$c_i$ distinct unramified branches in the fibre contribute
+$c_i(c_i-1)$ to the discriminant order, by the squared product
+of root differences. A separate simple ramification adds one.
+The residual roots here cannot coincide with another branch in
+the same fibre since the defect is exhausted.
+
+In case (i) we get eight orders three. In case (ii) the orders at
+$A,B,C$ are $6,1,2$ respectively and the other five are three.
+Both lists exhaust degree 24. At $A$ in (ii) use a fixed coordinate
+moving the triple root to zero. Three unramified roots vanish there,
+so $a_2,a_3,a_4$ vanish to orders at least $1,2,3$ respectively.
+Thus $I,J$ have orders at least $2,3$. Divide them by these powers
+of the linear form for $A$, and divide $\Delta$ by its sixth power.
+The identity remains valid. Denote the resulting forms by
+$I',J',\Delta'$ in both cases, with no division in (i).
+They have no common zero.
+
+\subsection{A conic and four values}
+In (i) take the identity map on the $u$-line. In (ii) take the
+degree-three cyclic map totally ramified at $B,C$, given in suitable
+coordinates by cubing. Pull back $I',J',\Delta'$ by this map.
+The pulled-back discriminant is now a cube up to a constant, by the
+listed orders. After scaling over $\C$ we have binary forms
+\[
+       X^3-Y^2=R^3,\qquad (X,Y)=(I',J'/2)
+\]
+where pullbacks are implicit and $R$ includes the constant.
+The forms $X,R$ have degree eight in (i) and eighteen in (ii)
+and have no common zero. In particular $X/R$ is nonconstant.
+For a primitive cube root $\omega$, the three factors
+$X-\omega^j R$ are pairwise coprime and their product is $Y^2$.
+Write $X-\omega^j R=s_j^2$ for $j=0,1,2$. They give a morphism
+from the projective line to the smooth conic
+\[
+                  s_0^2+\omega s_1^2+\omega^2s_2^2=0 .
+\]
+There is no base point. Since a hyperplane has degree two on the
+conic, the common degree of the $s_j$ must be even.
+In (ii) it is nine, a contradiction.
+
+In (i) the degree is four, so the map to the conic has degree two.
+The zeros of $R$ are precisely the eight distinct marks of the
+first sphere. They map onto the four points $[1:\pm1:\pm1]$ in
+pairs, because the squares agree exactly there. In the coordinate
+$(s_2-s_0)/(s_1-s_0)$ on the conic the four values are
+$0,\infty,1,-\omega^2$, the last by the tangent at $[1:1:1]$.
+
+Here the field of the marks matters. A degree-two map in
+characteristic zero has a deck involution. It exchanges the two
+points in each pair, so it is defined over $\Q(i)$ since three
+marked points and their images determine it. Its quotient can be
+taken over $\Q(i)$ as well. For example, if it is $m(z)$, at least
+one of $z+m(z)$ and $z\,m(z)$ is nonconstant, and then has degree
+two by invariance and the degree bound. That quotient and the conic
+map differ only by an isomorphism of their target lines. Thus the
+four values must have cross ratio in $\Q(i)$. But $-\omega^2$ solves
+$z^2-z+1=0$ and $\sqrt{-3}\notin\Q(i)$. This excludes (i), finishing
+the proof of Proposition~\ref{prop:eightlabels}.
+\end{proof}

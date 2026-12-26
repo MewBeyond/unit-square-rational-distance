@@ -1,0 +1,160 @@
+\section{All low-genus curves through canonical degree four}
+\label{sec:canonical}
+Here degree means intersection with $K_S$, where $S=\St_\Sq$. The
+calculation reveals a further orbit whose plane image is a sextic.
+
+\begin{prop}\label{prop:four}
+On $S$ there are exactly 80 rational and 50 genus-one curves of
+canonical degree at most four. The new orbit consists of sixteen
+rational curves of canonical degree four. Their common plane image is
+\begin{equation}\label{eq:sextic}
+       2(X^2-Y^2)^2=(24-U)(8-U)^2,\qquad
+       X=4x-2,\quad Y=4y-2,\quad U=X^2+Y^2 .
+\end{equation}
+It has no affine rational-distance point for the square.
+\end{prop}
+
+\begin{proof}
+The zero-degree curves are precisely the forty exceptional curves of
+the nodal model. Degree two has been settled in Section~\ref{sec:pic}.
+For degree four \eqref{eq:degreecong} gives the marked-ruling cases
+$(a_D,b_D)=(0,8),(8,0)$ or the case $(4,4)$. An unmarked full fibre
+has degree eight. In the last case let $e$ be the degree of the
+projection onto the image in $Q$. If $e>1$, the image degrees are
+at most two, and the low-genus list in Sections~\ref{sec:counting}
+through \ref{sec:bi} applies. Exactly ten graphs yield four
+genus-one lifts of degree four each, from the four sides, the two
+midlines and the four unit circles. The extra images of degrees
+$(2,2)$ have lifts of degree eight.
+
+\lead{Trivial stabilizer}
+Suppose $e=1$. Then the sign stabilizer of $D$ is trivial and every
+other sign translate intersects it nonnegatively. In the notation of
+\eqref{eq:picard} let $q=(q_E)$, $t=(t_0,\ldots,t_5)$,
+$s=\sum_i t_i^2$, and $n_j=\sum_l q_{j,l}$. We have
+$\sum_j n_j+s\le16$ and $n_j\le4$. For $g\in G$ the vector $gq$
+permutes signs and $gt$ multiplies entries by the six characters.
+By the Gram matrix
+\begin{align}
+          2 D\cdot gD &=4-q\cdot gq-t\cdot gt, \label{eq:translate}\\
+          2 D\cdot R_{k,h}&=2-q\cdot q(R_{k,h})-t\cdot t(R_{k,h}).\notag
+\end{align}
+All signs in the three nonzero character entries of a fixed diagonal
+occur independently, since those three masks are linearly independent.
+Hence
+\[
+   |t_0|+|t_3|+|t_4|\le2,\qquad
+   |t_1|+|t_2|+|t_4|\le2,\qquad |t_5|\le2 .
+\]
+
+The inertia $v_j$ fixes $V_j$ and $H_j$ pointwise, so
+$D\cdot v_jD\ge D\cdot(V_j+H_j)=4-n_j$. Locally the two equations
+of $D$ and $v_jD$ agree on the fixed divisor after taking one to be
+the translate of the other. The intersection with the fixed divisor
+is therefore a subscheme of their intersection. The two marked curves
+are disjoint. Also $q\cdot v_jq\ge\sum_l q_{j,l}^2\ge n_j$.
+Writing $s_j=t_j^2$ for $j<4$, $s_4=t_4^2+t_5^2$, we have
+$t\cdot v_jt=2s_j-s$. Consequently
+\begin{equation}\label{eq:inertia}
+              4+2s_j\le n_j+s,\qquad 2s_j\le s .
+\end{equation}
+In particular $s=0$ would force $\sum n_j\ge20$, impossible.
+
+By \eqref{eq:tcong}, $t_4$ odd would require an odd pair in one of
+the two diagonal triples, exceeding the bound two. Thus $t_4,t_5$ are
+even and the first four entries have the same parity. If all entries
+are even, at most three are nonzero. Some nonzero $g$ fixes $t$,
+so $s\le4$ by \eqref{eq:translate}. A single entry $\pm2$ violates
+\eqref{eq:inertia}. We are left with four entries $\pm1$, followed
+by $0$ and one of $-2,0,2$. The first four masks are independent,
+so after a sign change we can take
+\[
+                          t=(-1,-1,-1,-1,0,z).
+\]
+
+\lead{Eight forced nodes}
+For $(k,h)=(0,2),(0,9),(1,1),(1,6)$ the character term in the
+second line of \eqref{eq:translate} is two. All entries of $q$
+at nodes meeting any of these four lifts must vanish.
+For clarity, the remaining binary test is specified here. Use the
+pivots of the integral index calculation, retaining the node columns
+modulo two. Start with zero node columns and tail $(2,2,t)$. Eliminate
+the eight tail entries by the same pivots and add all $2^9$ words
+of the residual binary space. Retain a word if it vanishes on the
+forbidden nodes. Number nodes from zero in order $(j,l)$, with least
+integer sign representatives. Encode a word by placing entry $i$ at
+bit $i$. The full output is
+\[
+\begin{array}{c|ccc}
+ z&-2&0&2\\ \hline
+ \text{surviving words}&\varnothing&\{\mathtt{28484860}_{16}\}&\varnothing
+\end{array}
+\]
+Indeed this algorithm tests membership modulo the exceptional rows
+$2\Z^{40}$, so it discards no possible class. It is reproduced by both
+integer code and kernel evaluation. The eight forced nodes have indices
+$5,6,11,14,19,22,27,29$ and all lie in
+\begin{equation}\label{eq:hyper}
+                       a+b+c+d+\sqrt2\,T=0 .
+\end{equation}
+For example the first two have $a=0$, $b=-c=\pm1$ and
+$d=-\sqrt2$ in the chart $T=1$. Here $a,b,c,d$ again denote signed
+distances. Since the degree is only four, the canonical image of $D$
+is contained in this hyperplane.
+
+\lead{Factoring the section}
+On \eqref{eq:hyper} write the smooth quadric $G=0$ using
+$[u:r],[v:w]$ in two auxiliary projective lines:
+\[
+ (a,b,c,d,T)=(uv+rw,uv-rw,uw+rv,uw-rv,-\sqrt2\,u(v+w)).
+\]
+The quartic equation factors as
+\begin{equation}\label{eq:factored}
+  \big(r^2(v-w)^2-u^2(v+w)^2\big)
+  \big(r^2(v+w)^2-u^2(5v^2+14vw+5w^2)\big)=0 .
+\end{equation}
+The first two factors of bidegree $(1,1)$ give conics. The remaining
+$(2,2)$ factor has no component in $u(v+w)=0$. Putting $u=v+w=1$
+and $z=v-w$ gives $r^2+z^2=6$, proving integrality and rationality.
+The projection is
+\[
+                         X=r(r^2-5),\qquad Y=z(z^2-5).
+\]
+Put $p=r^2z^2$. Then $U=6+2p$ and $X^2-Y^2=(r^2-z^2)(1-p)$.
+These show that $r^2,z^2$ and then $r,z$ can be recovered generically.
+The plane map is given on the smooth projective conic by cubics
+without base points, including at infinity. Hence its image is integral
+of degree six. Eliminating $p$ gives exactly \eqref{eq:sextic}.
+Its generic projection degree one gives a trivial sign stabilizer,
+so the orbit has sixteen distinct curves.
+
+The total through degree four is $40+24+16=80$ rational and
+$10+40=50$ genus-one curves. For the arithmetic statement put
+$F_6=2(X^2-Y^2)^2-(24-U)(8-U)^2$. In the affine signed-distance
+ring one has
+\[
+  \prod_{\epsilon,\eta,\theta\in\{1,-1\}}
+   \big((a+\epsilon b+\eta c+\theta d)^2-2\big)
+            =8(x-y)^2(x+y-1)^2 F_6 .
+\]
+This follows by successively pairing opposite signs and substituting
+the four squares in \eqref{eq:raw}. No factor on the left vanishes over
+$\Q$. This also excludes singular points of the plane image.
+\end{proof}
+
+\lead{A degree restriction over the rationals}
+One more linear congruence, checked on the 78 generators, is
+\[
+     a_D/2+t_1\equiv q_{0,0}+q_{0,2}+q_{0,8}+q_{0,10}\pmod2 .
+\]
+For a curve defined over $\Q$ the two pairs interchanged by conjugation
+of $\sqrt2$ contribute an even sum and $t_1=0$. Thus its canonical
+degree $a_D=b_D$ is divisible by four. In particular, an affine
+geometrically integral curve with infinitely many rational points
+would have canonical degree at least eight by Proposition~\ref{prop:four}.
+
+Combining the classifications gives a union of 80 rational and 138
+genus-one curves. Any further low-genus curve has canonical degree at
+least six, is subject to \eqref{eq:hits} and \eqref{eq:picard}, and
+has both base projection degrees at least two with at least one
+strictly larger than two. The next section excludes degree six as well.

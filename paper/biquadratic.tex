@@ -1,0 +1,232 @@
+\section{Two projections of degree two}
+\label{sec:bi}
+The two-degree condition on a plane equation can be enlarged to a
+bidegree condition on the grid. This adds eight quartics.
+
+\begin{prop}\label{prop:bi}
+Let $B$ be an integral curve in $Q$ with both projection degrees two.
+If a lift has genus at most one, then $B$ is the image of one of
+\eqref{eq:adjacent}, \eqref{eq:ellipse} or the following plane quartics
+and their square symmetries. Put $Z=(x^2+y^2)/2$ and $S=x+y$. Then
+\begin{equation}\label{eq:quartics}
+ L^2(Z-1)^2-2L\big((Z+1)S-4Z\big)+S^2-4Z=0,\quad L^2+4L-4=0 .
+\end{equation}
+There are eight distinct quartics, each with four genus-one lifts.
+They yield no affine rational-distance points.
+\end{prop}
+
+\subsection{A count with multiplicities}
+By adjunction the arithmetic genus is one. If $B$ is smooth, each
+projection has four ramification points. Some marked fibre of the
+first projection consists of two distinct points. To have $b=0$ in
+\eqref{eq:test}, both must map under the other projection to the
+same label. This contradicts injectivity into the product. Hence
+$B$ is rational and the total delta invariant is one.
+
+Let $a,c\le2$ count the marked branch values of the two degree-two
+maps from the normalization, counting infinity as a mark. Call the
+remaining labels active. Form a multiset $H$ of pairs $(i,j)$ by
+taking all points where both coordinates meet active marks. At most
+one entry can be doubled, since two preimages of a point cost at
+least one unit of delta. Write $D$ for the number of diagonal entries
+with multiplicity. Then
+\[
+ b=2(10-a-c)-|H|-D,\quad |H|\le 2(5-\max(a,c)),\quad D\le6-\max(a,c).
+\]
+Each row and column has capacity two. For $b\le4$ we need
+$|H|+D\ge16-2(a+c)$, hence $\max(a,c)\le2\min(a,c)$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$(a,c)$ & Double diagonal & Double off diagonal & Simple & Total & Orbits\\
+\midrule
+$(0,0)$ &45&0&0&45&8\\
+$(1,1)$ &460&0&45&505&54\\
+$(1,2),(2,1)$ &480&0&0&480&33\\
+$(2,2)$ &690&60&320&1070&106\\
+\bottomrule
+\end{tabular}
+\end{center}
+A doubled diagonal deletes one row and column and lowers the required
+weight by four. This gives five times the counts in
+Section~\ref{sec:conics}. For a doubled off-diagonal entry the weight
+drops by only two. Equality in the capacity bounds forces $a=c=2$,
+the same two remaining active labels and all four remaining cells.
+There are $5\cdot4\cdot3$ choices.
+
+In the simple case with $a\le c$, the stronger $D\le5-c$ forces
+$2a\ge c+1$. For $(1,1)$ the two active sets coincide, and the
+off-diagonal part is a derangement on four letters. For $(2,2)$ five
+hits require all three diagonal entries and two nonattacking
+off-diagonal ones, giving $10\cdot9$ choices. With six hits, the
+complement is a permutation matrix. Equal active sets give $10\cdot5$
+choices. Sets overlapping in two labels give $10\cdot6\cdot3$, since
+the permutation has to avoid both diagonal positions. These are
+all the possibilities. Orbits use the same permutations and
+transposition as for conics.
+
+\subsection{At most three marked branch values in total}
+Write the equation with nine coefficients in the product of the bases
+$(u^2,u,1)$ and $(v^2,v,1)$, homogenized separately. Impose a point
+condition per distinct hit. At a doubled hit also impose vanishing of
+both partials, since the image is singular. At infinity the evaluation
+and derivative rows of a factor are $(1,0,0)$ and $(0,1,0)$.
+For each marked branch value the restriction of the form to its
+fibre has discriminant zero.
+
+As in Section~\ref{sec:conics}, after linear elimination the kernel
+has dimension at most two. Test the discriminant quadratics on that
+kernel. For the remaining candidates take the binary quartic $\Delta$
+obtained by taking the discriminant in $v$. A square gives a reducible
+equation over the algebraic closure, and a squarefree quartic gives genus
+one by Riemann--Hurwitz. Both are impossible here.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$(a,c)$ & Full rank & Failed tangency & Square $\Delta$ & Squarefree $\Delta$\\
+\midrule
+$(0,0)$&44&0&1&0\\
+$(1,1)$&252&244&7&2\\
+$(1,2),(2,1)$&0&480&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+These counts are by pattern. Of the $244$ tangency failures, $232$
+have a single projective candidate and $12$ a pencil. For a direct
+check of the exceptional pencils, both tangent labels are infinity
+and the eight hits consist of the four finite diagonal pairs and a
+permutation of the four finite labels. Up to symmetry this permutation
+is $(01)(23)$ or $(03)(12)$. In row-major order with the displayed
+bases, write the coefficients as $v+t w$. The two choices are
+\begin{align*}
+v_1&=(1-i,1+3i,-2,-1+i,-1-3i,2,0,0,0),\\
+w_1&=(1+i,-1-i,0,1-3i,-1+3i,0,-2,2,0),\\
+v_2&=(-1-i,2,-1+i,2i,-2-2i,2,0,0,0),\\
+w_2&=(-1+i,-2i,0,2,-2+2i,0,-1-i,2,0).
+\end{align*}
+The quadratics are respectively $t^2-6it-1$ and $t^2+1$. Both roots
+of the first give a cubic with three simple finite roots and a simple
+root at infinity. Both roots of the second give
+$\Delta=8iu^2+(8-8i)u-4$, a square over $\kk$. The accompanying
+checks test the roots in the quadratic algebra and independently by
+direct substitution. No approximation of a root enters the tests.
+
+\subsection{All branch values marked}
+Now $a=c=2$. For a chosen hit $(i,j)$ normalize the first coordinate
+by sending its two marked branch values $A_p,A_q$ to $0,\infty$
+and $A_i$ to $1$. Thus
+\[
+ X(U)=\frac{[U,A_p][A_i,A_q]}{[U,A_q][A_i,A_p]} .
+\]
+Use $Y$ on the other side in the same way. On the normalization,
+$X=s^2$, $Y=t^2$, since each has one double zero and one double pole
+on the rational curve. The two parameters $s,t$ are related by a
+Möbius transformation.
+
+\lead{No repeated hit}
+Among at least five edges of a $3$ by $3$ grid of capacity two there
+are three of the form $(i,j),(i,k),(l,j)$. Indeed the number of edges
+incident to a vertex of degree one on either side is at most two.
+Normalize at $(i,j)$ and choose signs. The three points become
+$(1,1),(-1,r),(q,-1)$ with $q^2=X(A_l)$ and $r^2=Y(B_k)$. The three
+first coordinates are distinct and so are the three second coordinates.
+In the relation $a'st+b's+c't+d'=0$ take the signed minors of
+\[
+             \begin{pmatrix}
+             1&1&1&1\\ -r&-1&r&1\\ -q&q&-1&1
+             \end{pmatrix}.
+\]
+Every remaining pair of normalized values $(U,V)$ must satisfy
+\[
+ \big((a'^2U+c'^2)V-b'^2U-d'^2\big)^2-4U(a'c'V-b'd')^2=0 .
+\]
+Reduce these expressions modulo the two equations for $q^2,r^2$.
+Multiplying the remainders by $1,q,r,qr$ and taking their span over
+$\Q(i)$ gives the unit in all $36$ orbits of the $320$ patterns.
+Thus none is possible. This test includes both signs of both roots.
+
+\lead{One repeated hit}
+Normalize at this hit. The transformation now fixes $1,-1$
+individually, after a choice of signs. It has the form
+$t=(s+k)/(ks+1)$, with the limiting case $t=1/s$ omitted because it
+gives a graph in $X,Y$. Similarly exclude $k=0$ and the constant
+cases $k=\pm1$. With $L=k^2$ we obtain the equation
+\begin{equation}\label{eq:normalized}
+            \big(Y(LX+1)-(X+L)\big)^2-4LX(Y-1)^2=0 .
+\end{equation}
+At each remaining hit substitute the known coordinates. Take the
+squarefree part of the gcd in $L$ and remove factors of $L(L-1)$.
+Of $750$ patterns, $740$ give a constant. The survivors have identical
+marked branch sets and a doubled diagonal. All other active labels
+give exactly one diagonal entry each. The table gives representatives.
+\begin{center}
+\small
+\begin{tabular}{@{}llrlr@{}}
+\toprule
+Branch labels & Double label & Orbit & Remaining equation & Plane degree\\
+\midrule
+$\{0,1\}$ &4&4&$L^2+4L-4=0$&2\\
+$\{0,3\}$ &4&2&$2L-1=0$&2\\
+$\{0,4\}$ &3&4&$L^2+4L-4=0$&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each listed root the equation is integral. Indeed its discriminant
+in $Y$ is $16LX(L-1)^2(X-1)^2$, and its leading and constant
+coefficients are $(LX-1)^2$ and $(X-L)^2$. For the listed $L$ these
+are coprime, including at infinity. The discriminant is nonsquare,
+and the parametrization also verifies rationality. Changing the sign
+of $k$ gives the same curve. Distinct $L$ give distinct curves by
+comparison of the coefficients of $X^2$ and $X^2Y$.
+Substitution checks every active grid position, including the absent
+ones. Each of the two remaining labels contributes two unpaired simple
+points, so $b=4$ and $k$ in the square-class notation of
+\eqref{eq:rh} is two.
+
+In the first two rows both original coordinates have the same two
+simple poles. Thus the plane degree is two and we recover the ten
+conics already counted. In the last row the poles are double and
+disjoint by \eqref{eq:normalized}. The plane degree is four. Here
+$X=u/(1+i)$, $Y=v/(1-i)$, so $X+Y=S$, $XY=Z$. Expanding gives
+\eqref{eq:quartics}.
+
+\subsection{Arithmetic and the enlarged list}
+For rational $x,y$, the two coefficients in the basis $1,L$ must
+vanish separately. This gives
+\[
+ F=4(Z-1)^2+S^2-4Z=0,\qquad G=2(Z-1)^2+(Z+1)S-4Z=0.
+\]
+Eliminating $S$ gives
+\[
+ (Z+1)^2 F-\big((Z+1)S-2(Z-1)^2+4Z\big)G
+                    =4(Z-2)(Z-1)^2(2Z-1).
+\]
+If $Z=1$ the distance to the origin is $\sqrt2$. Otherwise $F=0$
+gives $S^2=2Z$, hence $xy=0$, excluded by Proposition~\ref{prop:descent}.
+This proves Proposition~\ref{prop:bi}.
+
+The enlarged list therefore has $64$ rational and $106+8\cdot4=138$
+genus-one curves. With the eight quartics also removed from $U_\Sq$
+by taking out their full inverse images, any further low-genus
+curve has both base degrees at least two and at least one degree at
+least three. These are necessary conditions. No completeness claim
+is made in that remaining range.
+
+\begin{cor}
+Every fixed geometrically integral base curve over $\Q$ with both
+projection degrees at most two contains only finitely many affine
+rational-distance points. The same holds with one projection of
+degree one and arbitrary degree on the other side.
+\end{cor}
+\begin{proof}
+The degree conditions are imposed after base change to $\kk$.
+At the finitely many singular points of the plane image there is
+nothing to prove. Elsewhere the proof of Corollary~\ref{cor:conics}
+applies, using Propositions~\ref{prop:allgraphs} and \ref{prop:bi}.
+A ruling defined geometrically by $u$ or $v$ constant is exchanged
+with a ruling of the opposite kind by complex conjugation, hence
+does not occur as a single such curve over $\Q$.
+\end{proof}

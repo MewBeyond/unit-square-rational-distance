@@ -1,0 +1,201 @@
+\section{All graph images, with no degree bound}
+\label{sec:graphs}
+\begin{prop}\label{prop:allgraphs}
+Suppose a curve of geometric genus at most one has both $u,v$
+nonconstant, and one of the two coordinate maps on the normalization
+of its \emph{base image} has degree one. Then the other map also has
+degree one. The image occurs in the table of $21$ graphs.
+\end{prop}
+The proposition concerns the degrees downstairs. The maps upstairs
+also include the Kummer degree. By exchanging factors it suffices to
+study $v=\varphi(u)$, of degree $n$. We have proved $n\le5$, and
+degrees one and two have been settled. We supply details of the
+remaining small eliminations. In particular these calculations are
+independent of the height inputs.
+
+\subsection{The incidence counts}
+Write $A_i,B_i$ for the five marked points of the two lines, in
+homogeneous coordinates as above. Use $o_j$ for the number of odd
+points in the fibre at $B_j$. Recall that $o=\sum o_j$, and that
+matches and fixed matches count only these odd points. We have
+\[
+ n+4\le o\le m+f-1\le9,\qquad o_j\equiv n\pmod2,\quad 0\le o_j\le n.
+\]
+In a partial matching the target $j$ has capacity $o_j$.
+\begin{center}
+\small
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+$n$ & Unordered $o_j$ & $(m,f)$ & Patterns & Square orbits\\
+\midrule
+3 & $1,1,1,1,3$ & $(4,4),(5,3),(5,4),(5,5)$ & $25+140+20+5$ & 37\\
+3 & $1,1,1,3,3$ & $(5,5)$ & 10 & 3\\
+4 & $0,2,2,2,2$ & $(5,4)$ & 20 & 4\\
+5 & $1,1,1,1,5$ or $1,1,1,3,3$ & $(5,5)$ & $5+10$ & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first row fix the label of capacity three. There are five
+ways to omit one source and fix the others. With five matches exactly
+one moved label must go to the large target if it is the sole moved
+label, giving four choices. For two moved labels, if the large label
+moves they must interchange, with four choices. Otherwise choose two
+of the four small labels. Each can go to the other or to the large
+target, giving $6\cdot4$ choices. Multiply by five. For degree four
+there must be a zero since $o=8$. At least four fixed labels force
+the other four capacities to equal two. The zero label maps to one
+of the other four. All other counts follow by choosing the indicated
+capacity labels.
+
+\subsection{Cubic and quartic tests}
+Let $F=(P,Q)$ consist of relatively prime homogeneous binary forms
+of degree $n$. Set $H_j=[F,B_j]$ and $S_j=[U,A_j]$ for the variable
+$U$ on the source line. A prescribed match $i\mapsto j$ gives
+$S_i\mid H_j$ and $F(A_i)\ne0$.
+
+For $n=3$ impose the four or five matching rows on the eight
+coefficients and normalize a nonzero coordinate of the first matched
+value to one. At each $o_j=1$, if $i\mapsto j$ is prescribed the
+quadratic $H_j/S_i$ has discriminant zero. Otherwise $H_j$ has
+discriminant zero. In degree four, call the zero label $a$ and its
+image $b$. We must have $H_a=R^2$ for a quadratic $R$. It is
+nonzero at all five marks. Set $R(A_0)=1$, leaving two parameters.
+A second independent member of the pencil is uniquely determined
+by its five prescribed values relative to $H_a$.
+At every $j\ne a$ divide $H_j$ by the one or two prescribed linear
+factors. The remaining cubic or quadratic has a double root, hence
+zero discriminant.
+
+\lead{Exact elimination over the Gaussian rationals}
+The following table gives the first successful exclusion in
+\code{audit/higher.py}, counting patterns with orbit multiplicity.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Test in the normalized coefficient chart & $n=3$ & $n=4$\\
+\midrule
+Unit ideal from the discriminants &132&16\\
+Forced vanishing at a required mark &37&4\\
+Forced vanishing of the resultant of the pair &27&0\\
+Unit ideal after inverting required mark values &4&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last test reduce the product $D$ of the nonvanishing factors
+modulo the ideal and adjoin $ZD-1$ in one new variable. The resultant
+test is in a finite chart. At least one leading coefficient remains
+nonzero for a coprime pair, so a drop of degree in the other polynomial
+creates no false zero. This proves the two exclusions.
+
+\lead{Independent interpolation check}
+The kernel computation instead splits two of the fibres. In degree three
+choose two prescribed matches $i\mapsto j$ and $k\mapsto l$ with
+$o_j=o_l=1$. There are always at least two. Write
+$H_j=S_i L^2$, $H_l=S_k R^2$ for linear forms, allowing nonzero
+constant scalings. At each remaining match $u\mapsto v$ one prescribes
+\[
+       \frac{L(A_u)^2}{R(A_u)^2}
+       =\frac{[B_v,B_j][A_u,A_k]}{[B_v,B_l][A_u,A_i]}
+\]
+before the scalings. For five matches there are three such prescriptions.
+Absorb the first square root into the scalings. The other two square
+roots $X,Y$ satisfy $X^2=s$, $Y^2=t$ with nonzero Gaussian rational
+$s,t$. Use the basis $1,X,Y,XY$, retaining all four sign choices.
+Interpolation at the first two prescriptions leaves a binary parameter.
+The third is one linear equation on it. If its two coefficients vanish
+the linear forms are proportional, which is disallowed. Otherwise
+substitute the signed pair of coefficients spanning its kernel.
+
+For each remaining discriminant multiply by the four basis vectors and
+take the coefficient rows. The product of the required nonzero factors
+belongs to their span, checked by annihilation on the linear kernel.
+The factors are the two interpolation coordinates, the difference of
+the first two assigned ratios, and $L(A_k),R(A_i)$. Thus any common
+zero is inadmissible. For four matches all are fixed. The two prescribed
+square roots can be taken in $\Q(i,\sqrt2)$, since
+$[B_u,B_j]/[A_u,A_j]$ has square root
+$\overline{[A_u,A_j]}/|[A_u,A_j]|$. The remaining parameter is
+univariate after setting one nonzero coordinate to one.
+
+In degree four use $H_a=R^2$ and $H_b=S_a S_b L^2$, with $L$ linear.
+At the other three marks the ratio $R(A_j)/L(A_j)$ must equal
+\[
+        \pm[A_j,A_b]\frac{|[A_j,A_a]|}{|[A_j,A_b]|}.
+\]
+Indeed its square is obtained by taking the ratio of the two target
+brackets at $B_j$. Fix one sign and interpolate $R$ from the three
+values. One coefficient ratio of $L$ remains. For these univariate
+tests take a gcd of the required discriminants. It is constant or
+divides a power of the polynomial required to be nonzero, with exponent
+at most the gcd degree. A nonvanishing condition identically zero also
+excludes a case. The tests use pseudo-division over $\Z[i,\sqrt2]$.
+
+\subsection{Degree five}
+All matches are fixed, and at least three fibres have exactly one
+odd point. Fix three such labels $J=\{a,b,c\}$. Up to square symmetries
+the possibilities are $\{0,1,2\}$, $\{0,1,4\}$ and $\{0,3,4\}$.
+Write
+\[
+ F(A_i)=w_i^2 B_i,\quad w_i\ne0,\qquad
+ H_j=S_j R_j^2\quad(j\in J),\qquad \deg R_j=2.
+\]
+For $i\ne j$ this prescribes
+\[
+ R_j(A_i)=\varepsilon_{ji}
+        \frac{\overline{[A_i,A_j]}}{|[A_i,A_j]|}\,w_i,\qquad
+           \varepsilon_{ji}\in\{1,-1\}.
+\]
+Changing the signs of the three quadratics and five weights makes
+seven signs positive. Explicitly take all of row $a$, entries $a,c$
+of row $b$ and entry $a$ of row $c$. This is a spanning tree on the
+three row and five column vertices. Thus $2^5=32$ choices remain per
+triple.
+
+For each row, interpolate its binary quadratic at three of the four
+specified marks. Agreement at the fourth is a linear equation on the
+five weights. Four of the $96$ cases force a zero weight. In all others
+the linear kernel has dimension two. A remaining necessary relation is
+\begin{equation}\label{eq:sixth}
+ [B_c,B_b]H_a+[B_a,B_c]H_b-[B_a,B_b]H_c=0 .
+\end{equation}
+It holds at the five marks by construction. Evaluate at $[2:1]$ to
+obtain a binary quadratic in coordinates $s,t$ on the kernel. The
+six tests suffice for a binary quintic. In each case the resulting
+nonzero quadratic is divisible by at least one of the linear weight
+functions. This is checked by substitution, or by multiplying back.
+That root is inadmissible. For the other root one checks the remaining
+two fibres using
+\[
+ [B_a,B_b]H_j=[B_j,B_b]H_a+[B_a,B_j]H_b.
+\]
+If all weights are nonzero, both residual quartics $H_j/S_j$ for
+$j\notin J$ have nonzero discriminant. In fact the mark $A_j$
+is a simple point of $H_j$, since its multiplicity must be odd and a
+higher odd multiplicity would leave a repeated root. Thus $o_j=5$
+for both labels, contradicting $o=9$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Triple & Forced zero weight & Both roots invalid & Two simple residual quartics\\
+\midrule
+$\{0,1,2\}$&4&16&12\\
+$\{0,1,4\}$&0&16&16\\
+$\{0,3,4\}$&0&16&16\\
+\bottomrule
+\end{tabular}
+\end{center}
+For clarity, on coefficients $(a,b,c,d,e)$ in descending order the
+last nonvanishing test is $4I^3-J^2\ne0$, where
+\[
+ I=12ae-3bd+c^2,\qquad
+ J=72ace+9bcd-27ad^2-27b^2e-2c^3.
+\]
+This is $27$ times the discriminant. All interpolations use
+$\Q(i,\sqrt2)$. The kernel calculations clear the three denominators
+of each interpolation term by a common factor of eight. The table
+completes the proof of Proposition~\ref{prop:allgraphs}. In particular a
+further low-genus curve meeting $U_\Sq$ must have both base degrees
+at least two.

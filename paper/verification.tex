@@ -1,0 +1,348 @@
+\section{Proof map and independent checks}
+\label{sec:check}
+The three statements on the first page also appear in the repository
+overview and in the documentation of the three Lean theorems. Their
+formal types specify the exact deductions. The text comparison is a
+check against editorial drift. It does not turn a geometric argument
+into a formal proof. We detail the division of work here.
+
+\subsection{Equations, geometry and symmetric forms}
+\lead{Algebra}
+The files \code{Equations}, \code{Affine}, \code{Infinity},
+\code{SquareJacobian} and \code{SquareCounts} work with coordinate
+tuples and explicit linear dependencies of Jacobian rows. The counts
+are cardinalities in disjoint normalized charts over a field of
+characteristic zero containing square roots of $-1$ and $2$.
+They are independent of the Chern formulas.
+\code{Local} checks the node charts, tangent systems and diagonal
+pencil test. In \code{LocalTypes} these checks are attached to every
+singular point in the four charts. The two generators of the dihedral action, their
+relations and conjugation on sign changes use direct substitutions.
+The commutator argument is in \code{Fundamental}. In \code{Cube}
+and \code{Automorphisms}, the balanced quartic, sign-cube test and
+quadratic form give a unique encoding and the converse for all 128
+maps. The passage from the complete canonical system to these
+linear conditions is in Proposition~\ref{prop:aut}.
+
+\lead{Resolution}
+The passage from Jacobian rank to singular schemes, local parameters
+and exceptional divisors is given in Sections~\ref{sec:models}
+and~\ref{sec:grid}. The formal input \code{Resolution} records the
+intersection, adjunction, Euler and cohomology data. The deductions
+include minimality, Noether arithmetic and both integer thresholds.
+For a second check \code{geometry.py} forms the homogeneous Jacobians
+\emph{before} slicing. In the affine charts the number of distinct
+exhibited solutions equals the length of the minor ideal on the
+complete intersection. Nondegeneracy is tested on the tangent kernel.
+At infinity on $X_\Sq$ the slice of the Jacobian scheme is nonreduced.
+The code uses support and a blow-up calculation there. It independently
+expands the Chern classes of the two smooth comparison surfaces.
+
+\lead{Differentials}
+\code{Differentials} and \code{Synthesis} separate the numerical
+criteria, [B], [BTV] and the jet input [V]. The inputs include
+bounded-degree rigidity and the geometric interpretation of the
+intersection inequalities. In \code{Extremal}, block divisibility
+in a polynomial ring proves the local weight constraint.
+\code{FibreInput} records the section expansion and divisor degrees,
+and \code{ProductInput} gives the alternative intersection argument.
+In particular no jet result is used for the vanishing calculation.
+
+\lead{Total degree}
+\code{Simplex}, \code{SimplexMoments}, \code{JetMoment}, \code{JetBoxes},
+\code{JetRounding} and \code{JetPositive} prove the finite sum estimates
+including all boundary and harmonic-sum errors. \code{JetProjection}
+proves the pole budgets, slope contradiction and stabilization of
+codimensions. \code{JetLength} proves the weighted monomial bound.
+\code{JetSlice} combines the length inequalities, cancels the slot
+products and evaluates the $83$ terms by kernel reduction.
+\code{JetCollection} deduces the total degree and finiteness assertions.
+
+The inputs \code{Filtration}, \code{Cluster}, \code{Reduction} and
+\code{Forget} specify the Riemann--Roch and restriction estimates,
+the two local length inequalities before numerical simplification,
+the coverage of both generic fibres with the common specialization,
+and the degree and genus relations on forgetting centres.
+The flag, Witt differentiation and projection, the geometric
+normal-coordinate argument and the intersection bound are proved
+in Section~\ref{sec:jet}. See also \code{jets.py} for the intersection
+matrix, local determinants and independent numerical checks.
+
+\subsection{Curve calculations and rational exclusions}
+\lead{The cover}
+The function field, inertia and Riemann--Hurwitz formula are proved
+or invoked in the text. \code{Covers} formalizes the resulting branch
+test and genus arithmetic. \code{Graphs} checks the finite list with
+Gaussian integer brackets and binary sign subgroups.
+\code{curves.py} computes the maps independently.
+The graph and conic calculations use the exact linear systems and
+orbit tests in \code{conics.py}, \code{orbits.py}, \code{higher.py},
+\code{quintic.py} and \code{biquadratic.py}. These also supply
+comparisons with the finite Lean tables. The reduction from curves to
+marked incidence patterns and the geometric interpretation of discarded
+or surviving systems are arguments in the text.
+
+\lead{Arithmetic}
+The rational obstructions are algebraic. In particular the gap
+argument in \code{Descent} includes its height descent and terminal
+cases. \code{Point.excludes} applies the exclusions to every symmetry
+translate of the indicated equations, and \code{Sextic} treats the
+additional plane sextic. For cubics and quartics the geometry of real
+and conjugate branches, interpolation, case reductions and the large
+resultants are external to the Lean kernel. See
+\code{plane\_cubics.py} and \code{plane\_quartics.py} for the exact
+eliminations. The latter script compares the residual polynomials
+with \code{QuarticWitnesses}. The absence of rational roots is checked
+in Lean. \code{SmallPlane.Atlas} is the geometric decomposition with
+the reduction to the specified terminal obstructions. The formal
+conclusion through degree five uses this decomposition and a separate finiteness input
+for the high-genus pieces.
+\code{ThirdCritical} and \code{ThirdProjection} check the further
+branch-value test, slot enumeration, cubic normal form and the
+terminal arithmetic in Section~\ref{sec:third}. The two norm
+resultants and interpolation eliminations there are computed in
+\code{third.py}. In Section~\ref{sec:fivegrid} the Gaussian
+quartic obstruction, the two secant identities and the terminal
+order and branch inequalities are in \code{GaussianQuartic} and
+\code{QuinticGrid}. The seven signs, linear kernels, trigonal
+discriminant and singularity computations are checked by
+\code{quintic\_grid.py}.
+
+The remaining quintics use \code{FiveDirections} and \code{FivePairs}.
+They verify the two-direction inverse, conic substitution, corner
+arithmetic, linear eigenspace calculation, paired identities,
+tangent and residual order tests, and deduction from the ranks of
+coefficient matrices by finite-dimensional linear algebra. The
+geometric reductions, rotation lift, discriminant and rank inputs are
+external to these Lean proofs. See \code{quintic\_paired.py} and
+\code{quintic\_single.py} for the exact polynomial and matrix checks.
+
+\lead{Divisors}
+\code{Picard}, \code{Complement}, \code{Canonical}, \code{DegreeSix}
+and \code{Pencil} check the finite character, incidence, elimination,
+binary rank, orbit and pencil calculations. The matching scripts are
+\code{picard.py}, \code{complement.py}, \code{canonical.py} and
+\code{degree\_six.py}. In particular the Smith calculation and
+the binary rank calculation are distinct checks.
+\code{BinaryRank} proves for any binary row list that the number
+of distinct subset sums is two raised to the output of the elimination.
+It proves preservation of the span and independence by distinct
+leading bits. \code{Lattice} uses this result for the pivot volume
+and the four graded ranks. From \code{Picard.Input} it derives both
+ranks of the Picard group, saturation and the signed discriminant.
+The input records the geometric decomposition, specialization at
+good reduction, Galois action, determinant and homology comparisons.
+The divisor geometry, presentation of the complement and isogeny
+interpretation are in Section~\ref{sec:pic}.
+
+The additional arithmetic argument in
+Section~\ref{sec:octics} uses \code{Octic} for the parity sieve,
+\code{OcticAlgebra} for the polynomial identities and modular witnesses,
+and \code{octics.py} for the branch discriminants.
+\code{Census} counts separate families of labels from the graph,
+conic and orbit tables. The input \code{Charts} identifies these
+families with curves and gives their affine tests. The conclusions
+include the two counts and absence of affine signed rational points
+on the union. \code{ThroughEight} uses the density and projection data
+of \code{Census.Descent}. The input for octics includes the geometric
+reduction to the terminal net and pencil tests. With [F] and the
+plane-curve input above, the proof gives finiteness through canonical
+degree eight.
+
+\lead{Seven or more centres}
+\code{Eight} derives the eight-label equality and the numerical
+consequence of the arc count. \code{EightProfiles} checks the
+fibre counts and \code{EightAlgebra} checks the cubic ratio, quartic
+identities, degree and Gaussian cross-ratio obstructions. The
+normalization data, geodesic construction and reduction to the
+column ratios, conic map and quotient are the geometric inputs in
+\code{Eight.Geometry}, proved in Section~\ref{sec:seven}.
+\code{seven.py} independently enumerates the profiles and checks the
+discriminant and cross-ratio calculation.
+
+\code{Many} proves the projection degree restriction from the
+ramification, unmatched visits and singularity bounds in
+\code{Visits}. It checks the genus table and the numerical constraints
+on overlaps. The reflection geometry is in Section~\ref{sec:many}.
+\code{Cross} proves infinitude in the two-axis example by constructing
+an injective sequence. \code{Hyperbola} uses that sequence to prove
+infinitude for the six-centre hyperbola. The classifier in \code{many.py} compares
+orbit counts with an independent computation of branch masks.
+
+\lead{Ends of affine curves}
+\code{Cusps} derives the width from the two cycles, bounds the
+fixed cosets by counting quadratic roots, and proves the pole orders.
+The input \code{Cusps.Cover} records the equivariant finite action
+after reduction. Uniformization, the Laurent expansions and the
+matrix argument producing this action are in Section~\ref{sec:ends}.
+\code{Ends} proves the two ramification equalities, the leading sign
+test and the census under the stated incidence data.
+\code{ends.py} checks the unequal pole example and the matrix formulas.
+Its tests at small primes are illustrative.
+
+\subsection{Uniform bounds}
+\code{Heights} uses the empty-marking form of [C].
+\code{Fibres} deduces the genera from the cover data in the table,
+retains the factor $2g-3$ and proves the coordinate height estimate
+given the coefficient and embedding estimates.
+\code{ChowFamily} transfers it through a finite collection of
+normalization and finite-projection estimates, and separates per-curve
+finiteness from finiteness at bounded cost. \code{Effective} proves
+termination by descent for the specified reduction interface and
+verifies its recursive bound. The construction of the strata, their
+height comparisons and the applicability of [V] are the content of
+Sections~\ref{sec:uniform} and~\ref{sec:effective}. \code{Plane}
+and \code{GeneralHeight} use a separate plane-height interface [M].
+The sign-fibre bijection in \code{Signs} is over $\Q$. The deductions
+in \code{SurfaceCount} and \code{SurfaceRefined} require a surface
+cover with the degree and orbit information established using [L].
+In \code{SurfaceDegree}, for an infinite orbit of total degree $16u$
+we assign $4u$ to each of its four chosen indices and zero to the
+other members. The same total is used in \eqref{eq:weighted}.
+\code{SurfaceDegree} proves the weighted count from the individual
+piece estimates and the total degree. The inputs charge only distinct
+curve components on that cover.
+The file \code{Moving} gives the uniform slope calculation, the
+conversion of [P] into a common annihilator and the recursion for
+the discriminant term of Section~\ref{sec:moving}. The geometric
+construction of the relative torsion locus and the height plan is
+in that section. The file \code{Radical} proves the logarithmic
+degree comparison, cancellation and the Northcott deduction under the
+reduction input from Section~\ref{sec:radical}. None of these
+interfaces is installed as a global assumption.
+
+\lead{Reading the computation}
+The file \code{D19.lean} imports the formal development.
+\code{audit/Kernel.lean} inspects the transitive dependencies of all
+declarations in these modules, including private declarations. Its
+allow-list consists of propositional extensionality, classical choice
+and quotient soundness. \code{audit/run.py} runs the symbolic checks
+and examples serially. The Python computations use exact arithmetic.
+They are a separate verification layer. The repository gives commands
+for rebuilding the proofs and this document.
+
+\clearpage
+\subsection{Index of formal conclusions}
+The three main statements are
+\newcommand{\formal}[3]{\href{https://github.com/MewBeyond/unit-square-rational-distance/blob/main/#1.lean\#L#2}{\code{#3}}}%
+\formal{D19}{16}{theorem1},
+\formal{D19}{47}{theorem2} and
+\formal{D19}{118}{theorem3}.
+The names below are relative to the namespace \code{D19}.
+Select a name for its Lean source or a section number for the
+mathematical argument. Read the hypotheses when reusing a result.
+For instance, \code{Square.counts} works directly with the equations.
+Applying \code{Census.totals} to a surface further requires the
+identifications in \code{Census.Charts}.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Conclusion & Lean identifier & Section\\
+\midrule
+Four Jacobian charts & \formal{D19/SquareCounts}{70}{Square.counts} & \ref{sec:models}\\
+Local equations and rank & \formal{D19/LocalTypes}{119}{Square.types} & \ref{sec:models}\\
+Chern numbers & \formal{D19/Invariants}{100}{resolve} & \ref{sec:grid}\\
+Automorphism coding & \formal{D19/Automorphisms}{115}{Aut.complete} & \ref{sec:grid}\\
+Strict Chern threshold & \formal{D19/Invariants}{137}{chern\_threshold} & \ref{sec:aqh}\\
+Nodal threshold & \formal{D19/Invariants}{158}{btv\_threshold} & \ref{sec:aqh}\\
+Minimality and finiteness & \formal{D19/Synthesis}{60}{minimal\_AQH} & \ref{sec:aqh}\\
+Regular tensors & \formal{D19/Extremal}{193}{Extremal.vanish\_four} & \ref{sec:aqh}\\
+Witt section estimate & \formal{D19/JetPositive}{77}{Jet.positive\_sum} & \ref{sec:jet}\\
+Sum of 83 terms & \formal{D19/JetSlice}{22}{Jet.two\_slices} & \ref{sec:jet}\\
+Total degree & \formal{D19/JetCollection}{124}{Jet.total\_degree} & \ref{sec:jet}\\
+\midrule
+Graph patterns & \formal{D19/Graphs}{85}{Graphs.classification} & \ref{sec:counting}\\
+Rational exclusions & \formal{D19/Synthesis}{22}{Point.excludes} & \ref{sec:arith}\\
+Binary elimination & \formal{D19/BinaryRank}{243}{Complement.rank\_correct} & \ref{sec:pic}\\
+Integral index and discriminant & \formal{D19/Lattice}{145}{Picard.saturation} & \ref{sec:pic}\\
+Curve counts & \formal{D19/Census}{118}{Census.totals} & \ref{sec:six}\\
+Canonical degree at most eight & \formal{D19/ThroughEight}{130}{Census.through\_eight} & \ref{sec:octics}\\
+Plane degree at most five & \formal{D19/SmallPlane}{130}{SmallPlane.through\_five} & \ref{sec:five}\\
+Seven centres & \formal{D19/EightAlgebra}{105}{Eight.graph} & \ref{sec:seven}\\
+Six-centre example & \formal{D19/Hyperbola}{32}{Hyperbola.infinite} & \ref{sec:many}\\
+Cusp orders & \formal{D19/Cusps}{128}{Cusps.orders} & \ref{sec:ends}\\
+Two ends & \formal{D19/Ends}{111}{Ends.census} & \ref{sec:ends}\\
+\midrule
+Pencil genera & \formal{D19/Fibres}{33}{Fibres.table} & \ref{sec:uniform}\\
+Degree and genus factor & \formal{D19/Fibres}{66}{Heights.weighted} & \ref{sec:uniform}\\
+Coordinate sections & \formal{D19/Fibres}{87}{Heights.coordinate} & \ref{sec:uniform}\\
+Chow height transfer & \formal{D19/ChowFamily}{32}{Heights.chow\_family} & \ref{sec:uniform}\\
+Chow form estimate & \formal{D19/Plane}{55}{Plane.chow\_bound} & \ref{sec:numeric}\\
+Plane equation bound & \formal{D19/GeneralHeight}{53}{Plane.any\_component} & \ref{sec:numeric}\\
+Count outside infinite images & \formal{D19}{169}{surfaceSupplement} & \ref{sec:list}\\
+Moving centres & \formal{D19}{183}{movingSupplement} & \ref{sec:moving}\\
+Denominator primes & \formal{D19/Radical}{76}{Radical.fixed\_primes} & \ref{sec:radical}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section*{References and external inputs}
+\markright{References and external inputs}
+\pdfbookmark[1]{References and external inputs}{refs}
+\small
+\refitem{G}{R.\ K.\ Guy, \emph{Unsolved Problems in Number Theory},
+3rd ed., Springer, 2004, D19.}
+\refitem{CTZ}{P.\ Corvaja, A.\ Turchet and U.\ Zannier,
+\emph{Rational distances from given points in the plane},
+\href{https://arxiv.org/abs/2403.02030v2}{arXiv:2403.02030v2},
+especially \S 7. See also the
+\href{https://doi.org/10.1007/s10711-025-01019-0}{published version}.}
+\refitem{J}{Y.\ Ji, \emph{Several special cases of a square problem},
+\href{https://arxiv.org/abs/2105.05250}{arXiv:2105.05250}.}
+\refitem{B}{F.\ A.\ Bogomolov, \emph{Families of curves on a surface
+of general type}, Dokl.\ Akad.\ Nauk SSSR \textbf{236} (1977), 1041--1044.}
+\refitem{BTV}{N.\ Bruin, J.\ Thomas and A.\ Várilly-Alvarado,
+\emph{Explicit computation of symmetric differentials and its application
+to quasi-hyperbolicity},
+\href{https://arxiv.org/abs/1912.08908v3}{arXiv:1912.08908v3}.}
+\refitem{GFU}{N.\ García-Fritz and G.\ Urzúa, \emph{Families of explicit
+quasi-hyperbolic and hyperbolic surfaces},
+\href{https://arxiv.org/abs/1804.07671v1}{arXiv:1804.07671v1}.}
+\refitem{ST}{M.\ Stoll and D.\ Testa, \emph{Curves on the surface of
+cuboids}, \href{https://arxiv.org/abs/1009.0388v3}{arXiv:1009.0388v3}.}
+\refitem{FS}{E.\ Freitag and R.\ Salvati Manni, \emph{Parametrization
+of the box variety by theta functions},
+\href{https://arxiv.org/abs/1303.6495}{arXiv:1303.6495}.}
+\refitem{EC}{J.\ H.\ Silverman, \emph{The Arithmetic of Elliptic Curves},
+2nd ed., Springer, 2009. A.\ V.\ Sutherland,
+\href{https://math.mit.edu/classes/18.783/2021/LectureNotes13.pdf}{MIT 18.783, Lecture 13}
+(2021), for the ordinary endomorphism algebra, and
+\href{https://math.mit.edu/classes/18.783/2022/LectureSlides23.pdf}{Lecture 23}
+(2022), for the Weil pairing.}
+\refitem{Cr}{J.\ E.\ Cremona, \href{https://johncremona.github.io/papers/r34jcm.pdf}{\emph{Reduction of binary cubic and quartic forms}}, for the binary quartic invariants.}
+\refitem{F}{G.\ Faltings, \emph{Endlichkeitssätze für abelsche
+Varietäten über Zahlkörpern}, Invent.\ Math.\ \textbf{73} (1983), 349--366.}
+\refitem{Mz}{B.\ Mazur, \emph{Modular curves and the Eisenstein ideal},
+Publ.\ Math.\ IHÉS \textbf{47} (1977), 33--186.}
+
+\refitem{CV}{P.\ L.\ Clark and J.\ Voight,
+\href{https://jvoight.github.io/articles/triangle-031622.pdf}{\emph{Algebraic curves uniformized by congruence subgroups of triangle groups}},
+Section 2, for the triangle group construction.}
+\refitem{P}{P.\ Parent, \emph{Bornes effectives pour la torsion
+des courbes elliptiques sur les corps de nombres},
+\href{https://arxiv.org/abs/alg-geom/9611022}{arXiv:alg-geom/9611022},
+Corollaire 1.8.}
+
+\medskip
+\noindent\textbf{Preprints and formal inputs.}
+We use the following results with the hypotheses stated in the paper.
+Links identify the versions used. The last three links point to proof
+wrappers in the readable edition of the Alpöge--Anonymous--Claude
+development maintained by A.\ V.\ Sutherland. We use their statements
+as external inputs. This project does not import or rebuild that
+development.
+\refitem{C}{OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{\emph{The abc conjecture}},
+11 December 2026, Lemma 3.4, Theorem C and the discussion of effectivity on p.~4.}
+\refitem{V}{OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{\emph{Vojta's conjecture and strong Bombieri--Lang}},
+11 December 2026, Theorem A and Sections 12, 14.}
+\refitem{M}{\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/11-abc-roth-subspace-class-groups/src/Statements/MordellPlaneCurvesProved.lean}{\code{MordellPlaneCurvesProof.theoremProved}},
+the affine plane height bound.}
+\refitem{U}{\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/03-effective-mordell-skolem-ridout/src/Statements/UniformMordellCountSharpProvedC.lean}{\code{UniformMordellCountSharpProofC.theoremProved}},
+the count clause.}
+\refitem{L}{\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/04-bombieri-lang-heights-hypersurfaces/src/Statements/UniformBombieriLangProved.lean}{\code{UniformBombieriLangProof.theoremProved}},
+the Lang clause.}

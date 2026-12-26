@@ -1,0 +1,14 @@
+/.lake/
+__pycache__/
+*.pyc
+*.aux
+*.out
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.xdv
+*.bbl
+*.blg
+.DS_Store
